@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (2026-12-18)
+## 2.0.0 (2026-12-19)
 
 A rewrite of the original prototype into an installable, tested application.
 

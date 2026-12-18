@@ -88,6 +88,15 @@ def test_whitespace_around_numbers_counts_as_a_change():
     assert result.steps[0].status == "applied" and result.steps[0].cells_changed == 2
 
 
+def test_type_change_alone_counts_as_applied():
+    """'1.5' -> 1.5 changes no value, but the column type changed, so the step was applied."""
+    df = pd.DataFrame({"x": ["1.5", "2", None]})
+    _, result = apply_plan(df, plan({"operation": "to_numeric", "column": "x"}))
+    step = result.steps[0]
+    assert step.status == "applied" and step.cells_changed == 0
+    assert "Converted from text to numbers" in step.message
+
+
 def test_input_frame_is_untouched(messy_df):
     before = messy_df.copy()
     apply_plan(

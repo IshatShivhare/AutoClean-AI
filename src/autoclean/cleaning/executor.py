@@ -134,6 +134,7 @@ def _diff(
 
     result.message = _message(op, step, before, after, result)
     changed = result.cells_changed or result.filled or result.new_missing or len(removed_rows)
+    changed = changed or result.dtype_before != result.dtype_after
     dropped = column and column in before.columns and column not in after.columns
     if not changed and not dropped:
         result.status = "unchanged"
