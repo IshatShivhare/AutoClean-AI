@@ -263,10 +263,10 @@ function fixCard(suggestion, index, plan) {
       checkbox,
       h("label", { for: `fix-${index}`, class: "fix-title" },
         h("span", { class: suggestion.column ? "fix-column" : "fix-column is-table" }, suggestion.column ?? "Whole table"),
-        h("span", { class: "fix-issue" }, suggestion.issue))),
+        h("span", { class: "fix-issue" }, suggestion.issue),
+        suggestion.severity === "high" ? h("span", { class: "visually-hidden" }, " (important)") : null)),
     h("div", { class: "fix-body" },
-      h("label", { class: "field", for: `fix-op-${index}` }, "Fix"),
-      select,
+      h("div", { class: "fix-method" }, h("label", { for: `fix-op-${index}` }, "Fix"), select),
       paramsBox,
       suggestion.reasoning ? h("p", { class: "fix-why" }, suggestion.reasoning) : null,
       h("p", { class: "fix-source" }, suggestion.source === "ai" ? "Suggested by Gemini, checked against your data" : "Found by the built-in checks")));

@@ -3,9 +3,9 @@
   <div class="tiles">
     {{ m.tile("Best model", best.name) }}
     {{ m.tile(r.metric_label ~ (" (cross-validated)" if best.cv_mean is not none else " (test)"),
-              fmt_num(primary),
-              ("± " ~ fmt_num(best.cv_std) ~ " across " ~ r.cv_folds ~ " folds") if best.cv_std is not none else None) }}
-    {{ m.tile(r.metric_label ~ " on held-out test rows", fmt_num(best.test.get(r.primary_metric))) }}
+              fmt_metric(primary),
+              ("± " ~ fmt_metric(best.cv_std) ~ " across " ~ r.cv_folds ~ " folds") if best.cv_std is not none else None) }}
+    {{ m.tile(r.metric_label ~ " on held-out test rows", fmt_metric(best.test.get(r.primary_metric))) }}
     {{ m.tile("Rows", fmt_int(r.rows_train) ~ " / " ~ fmt_int(r.rows_test), "train / test") }}
     {{ m.tile("Features", fmt_int(r.n_features_out), "from " ~ fmt_int(r.n_features_in) ~ " columns") }}
   </div>
@@ -31,9 +31,9 @@
       {% for s in scores %}
         <tr class="{{ 'best' if s.key == r.best_model else '' }}">
           <td>{{ s.name }}{% if s.error %} <span class="status status-error">failed</span>{% endif %}</td>
-          <td class="num">{{ fmt_num(s.cv_mean) }}{% if s.cv_std is not none %} <span class="ac-muted">± {{ fmt_num(s.cv_std) }}</span>{% endif %}</td>
+          <td class="num">{{ fmt_metric(s.cv_mean) }}{% if s.cv_std is not none %} <span class="ac-muted">± {{ fmt_metric(s.cv_std) }}</span>{% endif %}</td>
           <td>{{ meter(s.cv_mean if s.cv_mean is not none else s.test.get(r.primary_metric)) }}</td>
-          {% for key in test_keys %}<td class="num">{{ fmt_num(s.test.get(key)) }}</td>{% endfor %}
+          {% for key in test_keys %}<td class="num">{{ fmt_metric(s.test.get(key)) if key in ("f1_macro", "accuracy", "balanced_accuracy", "roc_auc", "r2") else fmt_num(s.test.get(key)) }}</td>{% endfor %}
           <td class="num">{{ "%.1f" | format(s.fit_seconds) }}</td>
         </tr>
         {% if s.error %}<tr><td colspan="{{ 4 + test_keys | length }}" class="ac-muted">{{ s.error }}</td></tr>{% endif %}

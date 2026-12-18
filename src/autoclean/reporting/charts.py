@@ -65,7 +65,7 @@ def _hit(x, y, w, h, tip: str) -> str:
     tip = escape(tip)
     return (
         f'<rect class="hit" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
-        f'tabindex="0" data-tip="{tip}"><title>{tip}</title></rect>'
+        f'tabindex="-1" data-tip="{tip}"><title>{tip}</title></rect>'
     )
 
 

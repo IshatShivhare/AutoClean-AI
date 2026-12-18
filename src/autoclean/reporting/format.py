@@ -35,6 +35,11 @@ def fmt_num(value, digits: int = 3) -> str:
     return f"{number:.{digits}g}"
 
 
+def fmt_metric(value, digits: int = 3) -> str:
+    """Model scores with a fixed number of decimals so columns line up."""
+    return f"{float(value):.{digits}f}" if _finite(value) else "—"
+
+
 def fmt_pct(value, digits: int = 0) -> str:
     """0.123 -> '12%'; tiny non-zero shares show as '<1%'."""
     if not _finite(value):

@@ -15,7 +15,7 @@ from autoclean.cleaning.models import CleaningResult
 from autoclean.ml.models import MLPlan, TrainingResult
 from autoclean.profiling import ColumnProfile, DatasetProfile
 from autoclean.reporting import charts
-from autoclean.reporting.format import fmt_bytes, fmt_int, fmt_num, fmt_pct, truncate
+from autoclean.reporting.format import fmt_bytes, fmt_int, fmt_metric, fmt_num, fmt_pct, truncate
 
 INFERRED_LABELS = {
     "numeric": "numbers stored as text",
@@ -60,6 +60,7 @@ def _env() -> Environment:
         fmt_int=fmt_int,
         fmt_num=fmt_num,
         fmt_pct=fmt_pct,
+        fmt_metric=fmt_metric,
         fmt_bytes=fmt_bytes,
         truncate=truncate,
         metric_label=lambda key: METRIC_LABELS.get(key, key),
