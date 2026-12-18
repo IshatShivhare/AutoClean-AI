@@ -44,7 +44,18 @@ def _suggest(
     )
 
 
-def _numeric_missing(cp: ColumnProfile) -> Suggestion:
+def _expected_missing(cp: ColumnProfile) -> tuple[int, float, str]:
+    """Missing values once placeholders and unreadable values are turned into missing."""
+    count = cp.missing + cp.placeholder_count + cp.unparseable
+    total = cp.count + cp.missing
+    share = count / total if total else 0.0
+    issue = f"{count:,} missing value(s) ({share:.0%})"
+    if count > cp.missing:
+        issue += ", counting placeholders and values that cannot be converted"
+    return count, share, issue
+
+
+def _numeric_missing(cp: ColumnProfile, count: int, share: float, issue: str) -> Suggestion:
     stats = cp.numeric
     skewed = bool(stats and stats.skew is not None and abs(stats.skew) > 1)
     has_outliers = bool(stats and stats.outliers)
@@ -66,31 +77,31 @@ def _numeric_missing(cp: ColumnProfile) -> Suggestion:
     return _suggest(
         "missing",
         cp.name,
-        f"{cp.missing:,} missing value(s) ({cp.missing_pct:.0%})",
+        issue,
         operation,
         why,
         alternatives=alternatives,
         alt_params={"fill_constant": {"value": 0}},
-        severity="high" if cp.missing_pct > 0.2 else "medium",
-        affected=cp.missing,
+        severity="high" if share > 0.2 else "medium",
+        affected=count,
     )
 
 
 def _missing(cp: ColumnProfile) -> Suggestion | None:
-    if not cp.missing or cp.kind in ("empty",):
+    count, share, issue = _expected_missing(cp)
+    if not count or cp.kind in ("empty",):
         return None
-    issue = f"{cp.missing:,} missing value(s) ({cp.missing_pct:.0%})"
-    if cp.missing_pct >= _HIGH_MISSING:
+    if share >= _HIGH_MISSING:
         return _suggest(
             "missing",
             cp.name,
             issue,
             "drop_column",
-            f"{cp.missing_pct:.0%} of the values are missing, so filling them would mostly invent data.",
+            f"{share:.0%} of the values are missing, so filling them would mostly invent data.",
             alternatives=["fill_mode", "fill_constant", "drop_missing_rows"],
             alt_params={"fill_constant": {"value": "Unknown"}},
             severity="high",
-            affected=cp.missing,
+            affected=count,
         )
     if cp.kind == "identifier":
         return _suggest(
@@ -100,12 +111,12 @@ def _missing(cp: ColumnProfile) -> Suggestion | None:
             "drop_missing_rows",
             "Rows without an identifier cannot be matched to anything else.",
             severity="medium",
-            affected=cp.missing,
+            affected=count,
         )
     if cp.is_numeric_like:
-        return _numeric_missing(cp)
+        return _numeric_missing(cp, count, share, issue)
     if cp.kind == "datetime" or cp.inferred in ("datetime", "epoch_s", "epoch_ms"):
-        operation = "drop_missing_rows" if cp.missing_pct <= 0.05 else "fill_forward"
+        operation = "drop_missing_rows" if share <= 0.05 else "fill_forward"
         return _suggest(
             "missing",
             cp.name,
@@ -113,9 +124,9 @@ def _missing(cp: ColumnProfile) -> Suggestion | None:
             operation,
             "Dates are hard to guess; dropping a few rows is usually safer than inventing dates.",
             alternatives=["drop_missing_rows", "fill_forward", "fill_backward", "fill_mode"],
-            affected=cp.missing,
+            affected=count,
         )
-    if cp.missing_pct < 0.3:
+    if share < 0.3:
         return _suggest(
             "missing",
             cp.name,
@@ -124,7 +135,7 @@ def _missing(cp: ColumnProfile) -> Suggestion | None:
             "Few values are missing, so the most common value is a reasonable default.",
             alternatives=["fill_constant", "drop_missing_rows", "fill_forward"],
             alt_params={"fill_constant": {"value": "Unknown"}},
-            affected=cp.missing,
+            affected=count,
         )
     return _suggest(
         "missing",
@@ -135,7 +146,7 @@ def _missing(cp: ColumnProfile) -> Suggestion | None:
         alternatives=["fill_mode", "drop_missing_rows", "drop_column"],
         params={"value": "Unknown"},
         severity="high",
-        affected=cp.missing,
+        affected=count,
     )
 
 

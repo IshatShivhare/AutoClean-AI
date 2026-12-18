@@ -98,6 +98,7 @@ class ColumnProfile(BaseModel):
     inferred: Inferred | None = None
     inferred_ratio: float | None = None
     unparseable_examples: list[str] = Field(default_factory=list)
+    unparseable: int = 0
     dayfirst: bool = False
     placeholder_count: int = 0
     placeholder_values: list[str] = Field(default_factory=list)
@@ -265,6 +266,8 @@ def _infer_text(values: pd.Series, cp: ColumnProfile) -> None:
     if ratio >= 0.9 and not leading_zero_codes:
         cp.inferred, cp.inferred_ratio = "numeric", round(ratio, 3)
         cp.unparseable_examples = sample[~numeric_ok].head(3).tolist()
+        all_ok = texts.map(parse_number).notna() & texts.str.contains(r"\d", regex=True)
+        cp.unparseable = int((~all_ok).sum())
         return
 
     dateish = sample[sample.str.contains(_DATE_HINT)]
@@ -276,6 +279,7 @@ def _infer_text(values: pd.Series, cp: ColumnProfile) -> None:
         if ratio >= 0.8:
             cp.inferred, cp.inferred_ratio = "datetime", round(ratio, 3)
             cp.unparseable_examples = sample[dates.isna()].head(3).tolist()
+            cp.unparseable = int(texts.isin(set(sample[dates.isna()])).sum())
             first = sample.str.extract(r"^(\d{1,2})[/.-](\d{1,2})[/.-]\d{2,4}")
             cp.dayfirst = bool((pd.to_numeric(first[0], errors="coerce") > 12).any())
 
@@ -322,8 +326,6 @@ def _warnings(cp: ColumnProfile) -> list[str]:
         return ["Column is empty"]
     if cp.kind == "constant":
         out.append("Same value in every row")
-    if cp.missing:
-        out.append(f"{cp.missing_pct:.0%} missing")
     if cp.inferred == "numeric":
         out.append("Numbers stored as text")
     elif cp.inferred == "datetime":
@@ -338,7 +340,7 @@ def _warnings(cp: ColumnProfile) -> list[str]:
         out.append(f"{cp.whitespace_issues} value(s) with extra spaces")
     if cp.variant_groups:
         out.append(f"{len(cp.variant_groups)} label(s) spelled several ways")
-    if cp.numeric and cp.numeric.outliers and cp.kind != "identifier":
+    if cp.numeric and cp.numeric.outliers and cp.kind != "identifier" and cp.unique > 10:
         out.append(f"{cp.numeric.outliers} outlier(s)")
     if cp.numeric and cp.numeric.skew is not None and abs(cp.numeric.skew) > 2:
         out.append("Highly skewed")
@@ -391,6 +393,17 @@ def profile_column(name: str, series: pd.Series, total_rows: int) -> ColumnProfi
         _infer_text(non_missing, cp)
         if cp.inferred == "numeric":
             cp.numeric = _numeric_summary(non_missing.map(parse_number))
+        elif cp.inferred == "datetime":
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                parsed = pd.to_datetime(
+                    non_missing.map(lambda v: str(v).strip()),
+                    errors="coerce",
+                    format="mixed",
+                    dayfirst=cp.dayfirst,
+                )
+            if parsed.notna().any():
+                cp.datetime = _datetime_summary(parsed)
         elif cp.inferred is None and cp.kind in ("categorical", "text"):
             cp.variant_groups = _variant_groups(non_missing)
 

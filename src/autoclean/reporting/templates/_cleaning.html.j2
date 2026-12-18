@@ -1,0 +1,45 @@
+{% import "_macros.html.j2" as m %}
+<div class="cleaning">
+  <div class="tiles">
+    {{ m.tile("Rows", fmt_int(result.rows_after), "was " ~ fmt_int(result.rows_before)) }}
+    {{ m.tile("Columns", fmt_int(result.columns_after), "was " ~ fmt_int(result.columns_before)) }}
+    {{ m.tile("Missing cells", fmt_int(result.missing_after), "was " ~ fmt_int(result.missing_before)) }}
+    {{ m.tile("Steps applied", fmt_int(result.applied) ~ " of " ~ fmt_int(result.steps | length),
+              (fmt_int(result.failed) ~ " skipped or failed") if result.failed else None) }}
+  </div>
+
+  {% if comparison %}
+  <h3 class="ac-section-title">Before and after</h3>
+  <div class="panel">
+    <table class="data-table">
+      <thead><tr><th scope="col">Check</th><th class="num" scope="col">Before</th><th class="num" scope="col">After</th></tr></thead>
+      <tbody>
+      {% for label, before, after in comparison %}
+        <tr><td>{{ label }}</td><td class="num">{{ before }}</td><td class="num">{{ after }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <h3 class="ac-section-title">What each step changed</h3>
+  <ol class="step-list">
+  {% for step in result.steps %}
+    <li>
+      <span class="step-num">{{ loop.index }}</span>
+      <div>
+        <span class="status status-{{ step.status }}">{{ step.status | capitalize }}</span>
+        <strong>{{ step.label }}</strong>{% if step.column %} <span class="ac-muted">in</span> {{ step.column }}{% endif %}
+        <p class="step-msg">{{ step.message }}</p>
+        {% if step.examples %}
+        <ul class="step-examples" aria-label="Examples of changed values">
+          {% for ex in step.examples %}
+          <li><span class="row-no">row {{ fmt_int(ex.row) }}</span> {{ m.proof(ex) }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+</div>

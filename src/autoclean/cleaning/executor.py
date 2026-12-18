@@ -50,6 +50,22 @@ def _same_number(before: str, after: str) -> bool:
         return False
 
 
+def _kind_name(dtype: str | None) -> str:
+    """Plain-language name for a pandas dtype."""
+    name = (dtype or "").lower()
+    if name.startswith("datetime"):
+        return "dates"
+    if name in ("bool", "boolean"):
+        return "true/false"
+    if name.startswith(("int", "uint")):
+        return "whole numbers"
+    if name.startswith("float"):
+        return "numbers"
+    if name in ("object", "str", "string") or name.startswith("string"):
+        return "text"
+    return name or "unknown"
+
+
 def _plural(count: int, word: str) -> str:
     return f"{count:,} {word}{'' if count == 1 else 's'}"
 
@@ -128,9 +144,10 @@ def _message(
             else "No duplicate rows found."
         )
     parts: list[str] = []
-    if op.category == "types" and r.dtype_before != r.dtype_after:
-        parts.append(f"converted from {r.dtype_before} to {r.dtype_after}")
-    if r.cells_changed:
+    converted = op.category == "types" and r.dtype_before != r.dtype_after
+    if converted:
+        parts.append(f"converted from {_kind_name(r.dtype_before)} to {_kind_name(r.dtype_after)}")
+    if r.cells_changed and not converted:
         parts.append(f"changed {_plural(r.cells_changed, 'value')}")
     if r.filled:
         parts.append(f"filled {_plural(r.filled, 'missing value')}")

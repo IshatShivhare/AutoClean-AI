@@ -62,6 +62,9 @@ def test_placeholder_whitespace_empty_and_high_missing():
     assert found[("placeholders", "city")].params == {"tokens": ["-", "?"]}
     assert found[("whitespace", "city")].operation == "strip_whitespace"
     assert found[("structure", "empty")].operation == "drop_column"
+    # Placeholders become missing in an earlier step, so a fill step must follow.
+    city_missing = found[("missing", "city")]
+    assert city_missing.affected == 2 and "placeholders" in city_missing.issue
     assert found[("missing", "sparse")].operation == "drop_column"
     assert ("missing", "empty") not in found
 

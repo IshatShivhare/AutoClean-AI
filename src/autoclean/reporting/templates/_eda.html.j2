@@ -1,0 +1,74 @@
+{% import "_macros.html.j2" as m %}
+<div class="eda">
+  <div class="tiles">
+    {{ m.tile("Rows", fmt_int(profile.rows), ("statistics from a sample of " ~ fmt_int(profile.sampled_rows)) if profile.sampled_rows else None) }}
+    {{ m.tile("Columns", fmt_int(profile.columns)) }}
+    {{ m.tile("Missing cells", fmt_int(profile.missing_cells), fmt_pct(profile.missing_pct, 1) ~ " of all cells") }}
+    {{ m.tile("Duplicate rows", fmt_int(profile.duplicate_rows)) }}
+    {{ m.tile("In memory", fmt_bytes(profile.memory_bytes)) }}
+  </div>
+
+  {% if profile.warnings %}
+  <ul class="notes">{% for w in profile.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <p class="ac-muted">Column kinds:
+    {% for kind, count in kinds %}<span class="kind">{{ kind }}</span> {{ count }}{% if not loop.last %}, {% endif %}{% endfor %}
+  </p>
+
+  {% if missing_svg %}
+  <h3 class="ac-section-title">Missing values by column</h3>
+  <div class="panel">
+    {{ m.chart(missing_svg, ["Column", "Missing", "Share"], missing_rows) }}
+  </div>
+  {% endif %}
+
+  {% if corr_svg %}
+  <h3 class="ac-section-title">How numeric columns move together</h3>
+  <p class="ac-lede">Blue cells rise together, red cells move in opposite directions. Pairs close to ±1 carry nearly the same information.</p>
+  <div class="panel">
+    <div class="chart-block">
+      {{ corr_svg }}
+      {{ charts.diverging_legend() }}
+      <details class="table-view">
+        <summary>Show the strongest pairs as a table</summary>
+        <table class="data-table">
+          <thead><tr><th scope="col">Columns</th><th class="num" scope="col">Correlation</th></tr></thead>
+          <tbody>
+          {% for a, b, value in corr_pairs %}
+            <tr><td>{{ a }} × {{ b }}</td><td class="num">{{ "%.2f" | format(value) }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+  {% endif %}
+
+  <h3 class="ac-section-title">Columns</h3>
+  <div class="columns-grid">
+  {% for view in columns %}
+    {% set c = view.c %}
+    <article class="col-card">
+      <header>
+        <h4>{{ c.name }}</h4>
+        <span class="kind">{{ c.kind }}</span>
+      </header>
+      <dl>
+        <div><dt>Missing</dt><dd>{{ fmt_int(c.missing) }}{% if c.missing %} <span class="ac-muted">({{ fmt_pct(c.missing_pct) }})</span>{% endif %}</dd></div>
+        <div><dt>Distinct</dt><dd>{{ fmt_int(c.unique) }}</dd></div>
+        <div><dt>Stored as</dt><dd>{{ c.dtype }}</dd></div>
+        {% for label, value in view.stats or [] %}
+        <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% if c.warnings %}
+      <ul class="chips">{% for w in c.warnings %}<li class="chip chip-warn">{{ w }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if view.svg %}
+        {{ m.chart(view.svg, view.headers, view.rows) }}
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</div>

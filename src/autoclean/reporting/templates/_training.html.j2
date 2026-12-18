@@ -1,0 +1,94 @@
+{% import "_macros.html.j2" as m %}
+<div class="training">
+  <div class="tiles">
+    {{ m.tile("Best model", best.name) }}
+    {{ m.tile(r.metric_label ~ (" (cross-validated)" if best.cv_mean is not none else " (test)"),
+              fmt_num(primary),
+              ("± " ~ fmt_num(best.cv_std) ~ " across " ~ r.cv_folds ~ " folds") if best.cv_std is not none else None) }}
+    {{ m.tile(r.metric_label ~ " on held-out test rows", fmt_num(best.test.get(r.primary_metric))) }}
+    {{ m.tile("Rows", fmt_int(r.rows_train) ~ " / " ~ fmt_int(r.rows_test), "train / test") }}
+    {{ m.tile("Features", fmt_int(r.n_features_out), "from " ~ fmt_int(r.n_features_in) ~ " columns") }}
+  </div>
+
+  {% if r.warnings %}
+  <ul class="notes">{% for w in r.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h3 class="ac-section-title">Model comparison</h3>
+  <p class="ac-lede">Each model is scored with {{ r.metric_label }} on {{ "cross-validation over the training rows" if r.cv_folds else "the test rows" }}; the baseline shows what you get without learning anything.</p>
+  <div class="panel scroll-x">
+    <table class="data-table leaderboard">
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th class="num" scope="col">{{ r.metric_label }} (CV)</th>
+          <th scope="col"><span class="visually-hidden">Score bar</span></th>
+          {% for key in test_keys %}<th class="num" scope="col">{{ metric_label(key) }} (test)</th>{% endfor %}
+          <th class="num" scope="col">Seconds</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for s in scores %}
+        <tr class="{{ 'best' if s.key == r.best_model else '' }}">
+          <td>{{ s.name }}{% if s.error %} <span class="status status-error">failed</span>{% endif %}</td>
+          <td class="num">{{ fmt_num(s.cv_mean) }}{% if s.cv_std is not none %} <span class="ac-muted">± {{ fmt_num(s.cv_std) }}</span>{% endif %}</td>
+          <td>{{ meter(s.cv_mean if s.cv_mean is not none else s.test.get(r.primary_metric)) }}</td>
+          {% for key in test_keys %}<td class="num">{{ fmt_num(s.test.get(key)) }}</td>{% endfor %}
+          <td class="num">{{ "%.1f" | format(s.fit_seconds) }}</td>
+        </tr>
+        {% if s.error %}<tr><td colspan="{{ 4 + test_keys | length }}" class="ac-muted">{{ s.error }}</td></tr>{% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if importance_svg %}
+  <h3 class="ac-section-title">Which columns the best model relies on</h3>
+  <p class="ac-lede">How much {{ r.metric_label }} drops when a column's values are shuffled. Near zero means the model barely uses it.</p>
+  <div class="panel">
+    {{ m.chart(importance_svg, ["Column", "Score drop", "Spread (±)"], importance_rows) }}
+  </div>
+  {% endif %}
+
+  {% if cm_svg %}
+  <h3 class="ac-section-title">Where the best model gets it wrong</h3>
+  <p class="ac-lede">Rows are the actual class, columns the predicted class, counted on the held-out test rows. The diagonal is correct.</p>
+  <div class="panel">
+    <div class="chart-block">
+      {{ cm_svg }}
+      <details class="table-view">
+        <summary>Show data as a table</summary>
+        <table class="data-table">
+          <thead><tr><th scope="col">Actual \ predicted</th>{% for label in r.class_labels %}<th class="num" scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+          <tbody>
+          {% for row in r.confusion_matrix %}
+            <tr><th scope="row">{{ r.class_labels[loop.index0] }}</th>{% for n in row %}<td class="num">{{ fmt_int(n) }}</td>{% endfor %}</tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if plan %}
+  <h3 class="ac-section-title">How each column was prepared</h3>
+  <div class="panel scroll-x">
+    <table class="data-table">
+      <thead><tr><th scope="col">Column</th><th scope="col">Used</th><th scope="col">Missing values</th><th scope="col">Encoding</th><th scope="col">Scaling</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+      {% for f in plan.features %}
+        <tr>
+          <td>{{ f.name }} <span class="kind">{{ f.kind }}</span></td>
+          <td>{{ "Yes" if f.include else "No" }}</td>
+          <td>{{ f.imputer if f.include else "" }}</td>
+          <td>{{ (f.encoder if f.encoder != "none" else ("date parts" if f.kind == "datetime" else "")) if f.include else "" }}</td>
+          <td>{{ f.scaler if f.include and f.scaler != "none" else "" }}</td>
+          <td class="ac-muted">{{ f.reason }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>

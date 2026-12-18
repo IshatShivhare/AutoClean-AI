@@ -1,0 +1,42 @@
+{% macro tile(label, value, note=None) -%}
+<div class="tile">
+  <div class="tile-label">{{ label }}</div>
+  <div class="tile-value">{{ value }}</div>
+  {% if note %}<div class="tile-note">{{ note }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro table_view(headers, rows, summary="Show data as a table") -%}
+<details class="table-view">
+  <summary>{{ summary }}</summary>
+  <table class="data-table">
+    <thead><tr>{% for h in headers %}<th{% if not loop.first %} class="num"{% endif %} scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>{% for cell in row %}<td{% if not loop.first %} class="num"{% endif %}>{{ cell }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</details>
+{%- endmacro %}
+
+{% macro chart(svg, headers, rows) -%}
+<div class="chart-block">
+  {{ svg }}
+  {{ table_view(headers, rows) }}
+</div>
+{%- endmacro %}
+
+{% macro proof(example) -%}
+<span class="proof">
+  {% if example.kind == "removed" %}
+    <del>{{ example.before if example.before is not none else "row" }}</del><span class="missing">row removed</span>
+  {% elif example.kind == "filled" %}
+    <span class="missing">missing</span><ins>{{ example.after }}</ins>
+  {% elif example.kind == "missing" %}
+    <del>{{ example.before }}</del><span class="missing">now missing</span>
+  {% else %}
+    <del>{{ example.before }}</del><ins>{{ example.after }}</ins>
+  {% endif %}
+</span>
+{%- endmacro %}

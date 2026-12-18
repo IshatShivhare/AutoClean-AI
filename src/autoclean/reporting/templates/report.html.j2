@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ name }} — AutoClean report</title>
+  <style>{{ css }}</style>
+</head>
+<body class="report-body">
+  <main class="report">
+    <header class="report-head">
+      <h1>{{ name }}</h1>
+      <p>Data quality and modelling report, generated {{ generated }} with AutoClean AI {{ version }}.</p>
+    </header>
+
+    {% if notes %}
+    <section class="report-section">
+      <ul class="notes">{% for n in notes %}<li>{{ n }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    <section class="report-section">
+      <h2>The data as uploaded</h2>
+      {{ raw_eda }}
+    </section>
+
+    {% if cleaning %}
+    <section class="report-section">
+      <h2>Cleaning</h2>
+      {{ cleaning }}
+    </section>
+    {% endif %}
+
+    {% if clean_eda %}
+    <section class="report-section">
+      <h2>The data after cleaning</h2>
+      {{ clean_eda }}
+    </section>
+    {% endif %}
+
+    {% if training %}
+    <section class="report-section">
+      <h2>Model</h2>
+      {{ training }}
+    </section>
+    {% endif %}
+  </main>
+  <script>{{ js }}</script>
+</body>
+</html>
