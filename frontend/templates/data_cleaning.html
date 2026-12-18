@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Data Cleaning - AutoClean AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f7f9fb 0%, #eceef0 100%);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Header */
+        .header {
+            border-bottom: 1px solid #e0e3e5;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .file-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #222a3e;
+        }
+
+        .file-name {
+            font-weight: 500;
+            color: #191c1e;
+            letter-spacing: -0.025em;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #f2f4f6, #eceef0);
+            color: #191c1e;
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            border-radius: 9999px;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .export-btn {
+            background: linear-gradient(135deg, #222a3e, #384055);
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 4px rgba(34, 42, 62, 0.2);
+        }
+
+        .export-btn:hover {
+            background: linear-gradient(135deg, #384055, #6d28d9);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(34, 42, 62, 0.3);
+        }
+
+        .export-btn:disabled {
+            background: linear-gradient(135deg, #9ca3af, #44474c);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, #44474c, #4b5563);
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 4px rgba(107, 114, 128, 0.2);
+        }
+
+        .home-btn:hover {
+            background: linear-gradient(135deg, #4b5563, #374151);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(107, 114, 128, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Data Table */
+        .data-table-container {
+            border-radius: 0.75rem;
+            border: 1px solid #e0e3e5;
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #f2f4f6, #eceef0);
+            border-bottom: 1px solid #e0e3e5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .table-title {
+            font-size: 0.875rem;
+            color: #191c1e;
+            font-weight: 600;
+        }
+
+        .table-info {
+            font-size: 0.75rem;
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+        }
+
+        .scroll-area {
+            height: 320px;
+            overflow-y: auto;
+        }
+
+        .table {
+            width: 100%;
+        }
+
+        .table thead {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 1px solid #e0e3e5;
+        }
+
+        .table th {
+            text-align: left;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.75rem;
+            color: #44474c;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table td {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        .table td.empty {
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid #f3f4f6;
+            transition: background-color 0.2s;
+        }
+
+        .table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        /* Suggestions */
+        .suggestions-container {
+            border-radius: 0.75rem;
+            border: 1px solid #e0e3e5;
+            background: white;
+            overflow: hidden;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .suggestions-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+            border-bottom: 1px solid #e0e3e5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .suggestions-title {
+            font-size: 0.875rem;
+            color: #384055;
+            font-weight: 600;
+        }
+
+        .suggestions-count {
+            font-size: 0.75rem;
+            color: #505f76;
+            background: rgba(34, 42, 62, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+        }
+
+        .apply-all-btn {
+            font-size: 0.875rem;
+            color: #222a3e;
+            background: rgba(34, 42, 62, 0.1);
+            border: 1px solid rgba(34, 42, 62, 0.2);
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .apply-all-btn:hover {
+            color: white;
+            background: #222a3e;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(34, 42, 62, 0.3);
+        }
+
+        .suggestions-list {
+            flex: 1;
+            overflow-y: auto;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .suggestion-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid #f3f4f6;
+            background: linear-gradient(135deg, #ffffff, #fefbff);
+        }
+
+        .suggestion-item:hover {
+            background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+            transform: translateX(4px);
+        }
+
+        .suggestion-item.selected {
+            background: linear-gradient(135deg, #f2f4f6, #eceef0);
+            border-left: 4px solid #f59e0b;
+            transform: translateX(2px);
+        }
+
+        .suggestion-item.applied {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-left: 4px solid #10b981;
+        }
+
+        .suggestion-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .suggestion-checkbox {
+            margin-top: 0.125rem;
+        }
+
+        .suggestion-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #d1d5db;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .suggestion-checkbox input[type="checkbox"]:checked {
+            background: #10b981;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .suggestion-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .suggestion-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.375rem;
+        }
+
+        .column-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.375rem;
+            background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+            color: #384055;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(34, 42, 62, 0.2);
+        }
+
+        .issue-icon {
+            width: 14px;
+            height: 14px;
+            color: #f59e0b;
+        }
+
+        .issue-text {
+            font-size: 0.75rem;
+            color: #44474c;
+            background: rgba(245, 158, 11, 0.1);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+        }
+
+        .action-text {
+            font-size: 0.875rem;
+            color: #191c1e;
+            font-weight: 500;
+        }
+
+        /* Activity Log */
+        .activity-log {
+            border-radius: 0.75rem;
+            border: 1px solid #e0e3e5;
+            background: white;
+            overflow: hidden;
+            position: sticky;
+            top: 6rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .log-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-bottom: 1px solid #e0e3e5;
+        }
+
+        .log-title {
+            font-size: 0.875rem;
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .log-content {
+            height: calc(100vh - 200px);
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #fefbff);
+        }
+
+        .log-entry {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background: white;
+            border: 1px solid #f3f4f6;
+            transition: all 0.2s;
+        }
+
+        .log-entry:hover {
+            transform: translateX(4px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .log-dot {
+            margin-top: 0.25rem;
+        }
+
+        .log-dot.success {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .log-dot.processing {
+            width: 14px;
+            height: 14px;
+            color: #222a3e;
+            animation: spin 1s linear infinite;
+        }
+
+        .log-dot.error {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .log-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .log-action {
+            font-size: 0.875rem;
+            color: #191c1e;
+            margin-bottom: 0.125rem;
+            font-weight: 500;
+        }
+
+        .log-timestamp {
+            font-size: 0.75rem;
+            color: #44474c;
+            background: rgba(107, 114, 128, 0.1);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            display: inline-block;
+        }
+
+        /* Loading */
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            flex-direction: column;
+            color: #44474c;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f4f6;
+            border-top: 5px solid #222a3e;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .activity-log {
+                position: static;
+            }
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:disabled {
+            background: linear-gradient(135deg, #9ca3af, #44474c);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="file-info">
+                    <div class="file-dot"></div>
+                    <span class="file-name">data.csv</span>
+                    </div>
+                <div class="badge" id="issuesBadge">
+                    0 issues
+                </div>
+                </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="home-btn" onclick="window.location.href='/'">
+                    <i class="fas fa-home"></i>
+                    Home
+                </button>
+                <button class="export-btn" onclick="downloadCleanedData()" id="downloadBtn" disabled>
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+                <button id="prepareMLBtn" class="btn-success" onclick="goToMLPreparation()" disabled>
+                    <i class="fas fa-robot"></i> 
+                    Prepare for ML
+                </button>
+            </div>
+                </div>
+            </div>
+
+    <div class="main-content">
+        <div class="content-grid">
+            <!-- Main Content -->
+            <div class="space-y-6">
+                <!-- Data Table -->
+                <div class="data-table-container">
+                    <div class="table-header">
+                        <span class="table-title">Data Preview</span>
+                        <span class="table-info" id="tableInfo">Loading...</span>
+        </div>
+                    <div class="scroll-area">
+                        <table class="table">
+                            <thead id="tableHead">
+                                <!-- Headers will be populated dynamically -->
+                            </thead>
+                            <tbody id="dataTableBody">
+                                <!-- Data will be populated dynamically -->
+                            </tbody>
+                        </table>
+            </div>
+        </div>
+
+                <!-- Suggestions -->
+                <div class="suggestions-container">
+                    <div class="suggestions-header">
+                        <div>
+                            <span class="suggestions-title">Suggestions</span>
+                            <span class="suggestions-count" id="suggestionsCount">0/0 applied</span>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="apply-all-btn" onclick="applySelectedSuggestions()" id="applySelectedBtn" style="display: none;">
+                                Apply Selected
+            </button>
+                            <button class="apply-all-btn" onclick="applyAllSuggestions()" id="applyAllBtn" style="display: none;">
+                                Apply All
+            </button>
+        </div>
+        </div>
+                    <div class="suggestions-list" id="suggestionsList">
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p>Analyzing your data and generating suggestions...</p>
+            </div>
+        </div>
+        </div>
+    </div>
+
+            <!-- Activity Log -->
+            <div class="activity-log">
+                <div class="log-header">
+                    <span class="log-title">Activity Log</span>
+                </div>
+                <div class="log-content" id="logContent">
+                    <!-- Activity log entries will be added dynamically here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fileId = '{{ file_id }}';
+        let originalSuggestions = [];
+        let appliedSuggestions = 0;
+        let totalSuggestions = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchFilePreview();
+            fetchSuggestions();
+        });
+
+        function fetchFilePreview() {
+            fetch(`/api/file-preview/${fileId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.text(); // Get as text first to debug
+                })
+                .then(text => {
+                    console.log('Raw response:', text);
+                    try {
+                        const data = JSON.parse(text);
+                        if (data.success) {
+                            displayFilePreview(data);
+                        } else {
+                            console.error('Error loading file preview:', data.error);
+                            showNotification('Error loading file preview: ' + data.error, 'error');
+                        }
+                    } catch (parseError) {
+                        console.error('JSON parse error:', parseError);
+                        console.error('Response text:', text);
+                        showNotification('Error parsing file preview data: ' + parseError.message, 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching file preview:', error);
+                    showNotification('Error loading file preview: ' + error.message, 'error');
+                });
+        }
+
+        function displayFilePreview(data) {
+            // Update table info
+            const tableInfo = document.getElementById('tableInfo');
+            tableInfo.textContent = `${data.file_size_mb} MB · ${data.total_rows} rows`;
+
+            // Create table headers
+            const tableHead = document.getElementById('tableHead');
+            const headerRow = document.createElement('tr');
+            data.columns.forEach(column => {
+                const th = document.createElement('th');
+                th.textContent = column;
+                headerRow.appendChild(th);
+            });
+            tableHead.appendChild(headerRow);
+
+            // Create table body
+            const tableBody = document.getElementById('dataTableBody');
+            tableBody.innerHTML = '';
+            
+            data.preview_data.forEach(row => {
+                const tr = document.createElement('tr');
+                data.columns.forEach(column => {
+                    const td = document.createElement('td');
+                    const value = row[column];
+                    // Handle empty, null, or undefined values
+                    if (value === null || value === undefined || value === '' || value === 'nan' || value === 'None') {
+                        td.textContent = '';
+                        td.classList.add('empty');
+                    } else {
+                        td.textContent = value;
+                    }
+                    tr.appendChild(td);
+                });
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function fetchSuggestions() {
+            const container = document.getElementById('suggestionsList');
+            const applyAllBtn = document.getElementById('applyAllBtn');
+
+            fetch(`/api/ai-suggestions/${fileId}`)
+                .then(response => response.json())
+                .then(suggestions => {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    if (suggestions.error) {
+                        showNotification(suggestions.error, 'error');
+                        return;
+                    }
+                    originalSuggestions = suggestions;
+                    totalSuggestions = suggestions.length;
+                    renderSuggestions(suggestions);
+                    updateUI();
+                })
+                .catch(error => {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    container.innerHTML = `<p style="color: #44474c; text-align: center;">Failed to load AI suggestions. Please try again.</p>`;
+                    showNotification('Error fetching suggestions: ' + error.message, 'error');
+                });
+        }
+
+        function renderSuggestions(suggestions) {
+            const container = document.getElementById('suggestionsList');
+            container.innerHTML = '';
+
+            if (suggestions.length === 0) {
+                container.innerHTML = `<p style="color: #44474c; text-align: center;">No specific cleaning suggestions were identified. Your data looks great!</p>`;
+                return;
+            }
+
+            suggestions.forEach((suggestion, index) => {
+                const suggestionItem = document.createElement('div');
+                suggestionItem.className = 'suggestion-item';
+                suggestionItem.dataset.index = index;
+
+                let actionHtml = '';
+                // Check if options exist and is a non-empty array
+                if (suggestion.options && suggestion.options.length > 0) {
+                    // Add the main recommendation to the options list if it's not already there
+                    const allOptions = [suggestion.recommendation, ...suggestion.options.filter(opt => opt !== suggestion.recommendation)];
+                    
+                    actionHtml = `
+                        <select id="action-select-${index}" class="action-select" style="margin-top: 0.5rem; width: 100%; padding: 0.5rem; border-radius: 0.375rem; border: 1px solid #d1d5db;">
+                            ${allOptions.map(option => `
+                                <option value="${option}" ${option === suggestion.recommendation ? 'selected' : ''}>
+                                    ${option.replace(/_/g, ' ')}
+                                </option>
+                            `).join('')}
+                        </select>
+                    `;
+                } else {
+                    actionHtml = `<div class="action-text">${suggestion.recommendation.replace(/_/g, ' ')}</div>`;
+                }
+
+                suggestionItem.innerHTML = `
+                    <div class="suggestion-content">
+                        <div class="suggestion-checkbox">
+                            <input type="checkbox" id="suggestion-${index}" onchange="toggleSuggestion(${index})">
+                            </div>
+                        <div class="suggestion-details">
+                            <div class="suggestion-header">
+                                <span class="column-badge">${suggestion.column_name}</span>
+                                <i class="fas fa-exclamation-circle issue-icon"></i>
+                                <span class="issue-text">${suggestion.problem}</span>
+                            </div>
+                            ${actionHtml}
+                            </div>
+                        </div>
+                    `;
+                
+                container.appendChild(suggestionItem);
+            });
+        }
+
+        function toggleSuggestion(index) {
+            const checkbox = document.getElementById(`suggestion-${index}`);
+            const suggestionItem = checkbox.closest('.suggestion-item');
+            
+            if (checkbox.checked) {
+                suggestionItem.classList.add('selected');
+                suggestionItem.classList.remove('applied');
+            } else {
+                suggestionItem.classList.remove('selected');
+                suggestionItem.classList.remove('applied');
+            }
+            
+            updateUI();
+        }
+
+        function applySelectedSuggestions() {
+            const checkedCount = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            if (checkedCount === 0) {
+                showNotification('Please select at least one suggestion to apply', 'error');
+                return;
+            }
+            
+            // Mark selected suggestions as applied
+            const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            checkedBoxes.forEach(checkbox => {
+                const suggestionItem = checkbox.closest('.suggestion-item');
+                suggestionItem.classList.add('applied');
+                suggestionItem.classList.remove('selected');
+                
+                // Add individual log entry for each applied suggestion
+                const index = parseInt(checkbox.id.split('-')[1]);
+                addLogEntry(`${originalSuggestions[index].recommendation.replace(/_/g, ' ')} in ${originalSuggestions[index].column_name}`, 'success');
+            });
+            
+            appliedSuggestions = checkedCount;
+            addLogEntry(`Applied ${checkedCount} selected cleaning suggestions`, 'success');
+            updateUI();
+            
+            // Actually apply the cleaning plan
+            applyCleaningPlan();
+        }
+
+        function applyAllSuggestions() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                if (!checkbox.checked) {
+                    checkbox.checked = true;
+                    const suggestionItem = checkbox.closest('.suggestion-item');
+                    suggestionItem.classList.add('selected');
+                }
+            });
+            
+            // Mark all suggestions as applied
+            checkboxes.forEach(checkbox => {
+                const suggestionItem = checkbox.closest('.suggestion-item');
+                suggestionItem.classList.add('applied');
+                suggestionItem.classList.remove('selected');
+                
+                // Add individual log entry for each applied suggestion
+                const index = parseInt(checkbox.id.split('-')[1]);
+                addLogEntry(`${originalSuggestions[index].recommendation.replace(/_/g, ' ')} in ${originalSuggestions[index].column_name}`, 'success');
+            });
+            
+            appliedSuggestions = totalSuggestions;
+            addLogEntry('Applied all cleaning suggestions', 'success');
+            updateUI();
+            
+            // Actually apply the cleaning plan
+            applyCleaningPlan();
+        }
+
+        function applyCleaningPlan() {
+            const cleaningPlan = [];
+            
+            originalSuggestions.forEach((suggestion, index) => {
+                const checkbox = document.getElementById(`suggestion-${index}`);
+                if (checkbox && checkbox.checked) {
+                    const actionSelect = document.getElementById(`action-select-${index}`);
+                    const selectedAction = actionSelect ? actionSelect.value : (suggestion.action_type || suggestion.recommendation);
+
+                    cleaningPlan.push({
+                        action_type: selectedAction,
+                        column_name: suggestion.column_name,
+                        params: suggestion.params || {}
+                    });
+                }
+            });
+
+            if (cleaningPlan.length === 0) {
+                showNotification('No suggestions selected to apply', 'error');
+                return;
+            }
+
+            showNotification('Applying cleaning suggestions...', 'success');
+
+            fetch(`/api/clean-data/${fileId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ cleaning_plan: cleaningPlan })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Data cleaned successfully!', 'success');
+                    document.getElementById('downloadBtn').disabled = false;
+                    document.getElementById('prepareMLBtn').disabled = false;
+                    // Update the activity log with real cleaning results
+                    updateActivityLogWithResults(data.log);
+                } else {
+                    showNotification(data.error || 'Cleaning failed.', 'error');
+                }
+            })
+            .catch(error => {
+                showNotification('An error occurred: ' + error.message, 'error');
+            });
+        }
+
+        function updateActivityLogWithResults(logs) {
+            const logContent = document.getElementById('logContent');
+            logContent.innerHTML = '';
+            
+            logs.forEach(log => {
+                const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+                const logEntry = document.createElement('div');
+                logEntry.className = 'log-entry';
+                
+                const dotClass = log.operation === 'error' ? 'error' : 'success';
+                const iconHtml = log.operation === 'error' ? '<i class="fas fa-exclamation-circle"></i>' : '';
+                
+                logEntry.innerHTML = `
+                    <div class="log-dot ${dotClass}">${iconHtml}</div>
+                    <div class="log-details">
+                        <div class="log-action">${log.message}</div>
+                        <div class="log-timestamp">${timestamp}</div>
+                    </div>
+                `;
+                
+                logContent.insertBefore(logEntry, logContent.firstChild);
+            });
+        }
+
+        function updateUI() {
+            const issuesBadge = document.getElementById('issuesBadge');
+            const suggestionsCount = document.getElementById('suggestionsCount');
+            const applySelectedBtn = document.getElementById('applySelectedBtn');
+            const applyAllBtn = document.getElementById('applyAllBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const prepareMLBtn = document.getElementById('prepareMLBtn');
+
+            const checkedCount = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const appliedCount = document.querySelectorAll('.suggestion-item.applied').length;
+
+            issuesBadge.textContent = `${totalSuggestions - appliedCount} issues`;
+            suggestionsCount.textContent = `${appliedCount}/${totalSuggestions} applied`;
+
+            if (checkedCount > 0) {
+                applySelectedBtn.style.display = 'block';
+            } else {
+                applySelectedBtn.style.display = 'none';
+            }
+
+            if (checkedCount < totalSuggestions) {
+                applyAllBtn.style.display = 'block';
+            } else {
+                applyAllBtn.style.display = 'none';
+            }
+
+            // Enable download only if cleaning has been applied
+            if (appliedCount > 0) {
+                downloadBtn.disabled = false;
+                prepareMLBtn.disabled = false;
+            } else {
+                downloadBtn.disabled = true;
+                prepareMLBtn.disabled = true;
+            }
+        }
+
+        function addLogEntry(action, status) {
+            const logContent = document.getElementById('logContent');
+            const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+            
+                const logEntry = document.createElement('div');
+                logEntry.className = 'log-entry';
+                
+            const dotClass = status === 'success' ? 'success' : 'processing';
+            const iconHtml = status === 'success' ? '' : '<i class="fas fa-spinner"></i>';
+
+                logEntry.innerHTML = `
+                <div class="log-dot ${dotClass}">${iconHtml}</div>
+                <div class="log-details">
+                    <div class="log-action">${action}</div>
+                    <div class="log-timestamp">${timestamp}</div>
+                    </div>
+            `;
+            
+            logContent.insertBefore(logEntry, logContent.firstChild);
+        }
+
+        function downloadCleanedData() {
+            window.open(`/api/download-cleaned/${fileId}`, '_blank');
+        }
+
+        function goToMLPreparation() {
+            window.location.href = '/ml-preparation';
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+    <!-- Notification Styles -->
+    <style>
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-success {
+            background: linear-gradient(135deg, #10B981, #059669);
+        }
+        
+        .notification-error {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+        }
+        
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+    </style>
+</body>
+</html>

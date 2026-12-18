@@ -1,0 +1,33 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Runtime data (uploads, generated reports, job state)
+data/
+uploads/
+backend/uploads/
+eda_report.html
+*.db
+*.db-journal
+
+# OS
+.DS_Store
+Thumbs.db
