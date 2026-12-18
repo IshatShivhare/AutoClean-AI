@@ -81,9 +81,13 @@
         <tr>
           <td>{{ f.name }} <span class="kind">{{ f.kind }}</span></td>
           <td>{{ "Yes" if f.include else "No" }}</td>
-          <td>{{ f.imputer if f.include else "" }}</td>
-          <td>{{ (f.encoder if f.encoder != "none" else ("date parts" if f.kind == "datetime" else "")) if f.include else "" }}</td>
-          <td>{{ f.scaler if f.include and f.scaler != "none" else "" }}</td>
+          {% if f.include %}
+          <td>{{ plan_label(f.imputer) }}</td>
+          <td>{{ "Date parts" if f.kind == "datetime" else plan_label(f.encoder) }}</td>
+          <td>{{ plan_label(f.scaler) }}</td>
+          {% else %}
+          <td></td><td></td><td></td>
+          {% endif %}
           <td class="ac-muted">{{ f.reason }}</td>
         </tr>
       {% endfor %}

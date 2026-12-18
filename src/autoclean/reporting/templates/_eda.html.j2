@@ -67,6 +67,8 @@
       {% endif %}
       {% if view.svg %}
         {{ m.chart(view.svg, view.headers, view.rows) }}
+      {% elif c.kind == "identifier" %}
+        <p class="ac-muted">Looks like an ID: (almost) every row has its own value, so it is left as is and not used for modelling.</p>
       {% endif %}
     </article>
   {% endfor %}

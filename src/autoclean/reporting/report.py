@@ -24,6 +24,18 @@ INFERRED_LABELS = {
     "epoch_ms": "Unix timestamps (ms)",
     "boolean": "yes/no values",
 }
+PLAN_LABELS = {
+    "mean": "Mean",
+    "median": "Median",
+    "most_frequent": "Most common",
+    "constant": "Fixed value",
+    "onehot": "One column per category",
+    "ordinal": "Number per category",
+    "target": "Target encoding",
+    "standard": "Standard",
+    "robust": "Robust",
+    "minmax": "0 to 1",
+}
 METRIC_LABELS = {
     "f1_macro": "Macro F1",
     "accuracy": "Accuracy",
@@ -51,6 +63,7 @@ def _env() -> Environment:
         fmt_bytes=fmt_bytes,
         truncate=truncate,
         metric_label=lambda key: METRIC_LABELS.get(key, key),
+        plan_label=lambda key: PLAN_LABELS.get(key, "") if key and key != "none" else "—",
         inferred_label=lambda key: INFERRED_LABELS.get(key or "", key),
     )
     return env

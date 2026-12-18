@@ -164,8 +164,9 @@ def validate_plan(plan: MLPlan, df: pd.DataFrame) -> tuple[MLPlan, list[str]]:
             fixes.append(f"'{spec.name}' has missing values; filling with {spec.imputer}.")
         if spec.kind in ("categorical", "boolean") and spec.imputer in ("mean", "median"):
             spec.imputer = "most_frequent"
-        if spec.kind == "datetime" and not spec.date_parts:
-            spec.date_parts = list(DEFAULT_DATE_PARTS)
+        if spec.kind == "datetime":
+            spec.imputer = "median"  # date parts are always filled with their median
+            spec.date_parts = spec.date_parts or list(DEFAULT_DATE_PARTS)
         features.append(spec)
     if not any(f.include for f in features):
         raise MLDataError("Select at least one feature column.")

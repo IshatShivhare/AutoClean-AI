@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}How AutoClean works{% endblock %}
+{% block body_class %}page-about{% endblock %}
+
+{% block main %}
+<article class="prose">
+  <h1>How AutoClean works</h1>
+  <p class="lede">AutoClean turns a messy table into data you can analyse, and shows its working at every step. It never changes anything you have not approved.</p>
+
+  <h2>1. Profile</h2>
+  <p>Every column is read and classified: numbers, categories, dates, yes/no values, identifiers or free text. The profile notes missing values, duplicates, outliers, numbers or dates stored as text, placeholder values such as “N/A” or “-”, stray spaces, and labels written several ways.</p>
+
+  <h2>2. Suggest</h2>
+  <p>Deterministic rules turn the profile into proposed fixes, ordered so that each step prepares the next: placeholders become missing values before the missing values are filled, text becomes numbers before outliers are measured.</p>
+  <p>If AI assistance is switched on, Gemini reviews those suggestions. It can choose a different method, explain the reasoning, or merge labels that mean the same thing (for example “US” and “United States”). Its answer is checked against the real columns, values and allowed operations; anything that does not fit is discarded.</p>
+
+  <h2>3. Clean</h2>
+  <p>You review each fix, change it or leave it out. The approved steps always run on the original upload, so applying again never compounds earlier edits. The result lists what each step changed, with examples.</p>
+
+  <h2>4. Model</h2>
+  <p>Choose a column to predict. Each remaining column gets a preparation plan (how to fill gaps, encode categories, scale numbers and split dates) that you can edit. The data is split before anything is fitted, so test scores are honest, and every model is compared with a baseline that learns nothing.</p>
+
+  <h2>5. Export</h2>
+  <p>Download the cleaned data, a self-contained HTML report, the cleaning plan, a Python script that repeats the cleaning with pandas, and the fitted scikit-learn pipeline with model-ready train and test files.</p>
+
+  <h2>What leaves your computer</h2>
+  <ul>
+    <li>Files are stored on the server that runs AutoClean, visible only to the browser that uploaded them, and deleted after {{ retention_hours }} hours.</li>
+    <li>With AI assistance on, Gemini receives column names and summary statistics. Example values are sent only if you tick that option.</li>
+    <li>With AI assistance off, nothing is sent anywhere.</li>
+  </ul>
+
+  <h2>The team</h2>
+  <ul class="team">
+    <li><span class="avatar" aria-hidden="true">IS</span><span><strong>Ishat Shivhare</strong><br>Founder and lead developer</span></li>
+    <li><span class="avatar" aria-hidden="true">VY</span><span><strong>Vivek Yadav</strong><br>Data science</span></li>
+    <li><span class="avatar" aria-hidden="true">SY</span><span><strong>Suyash Yadav</strong><br>Engineering</span></li>
+    <li><span class="avatar" aria-hidden="true">AN</span><span><strong>Ayush Narayane</strong><br>Engineering</span></li>
+  </ul>
+</article>
+{% endblock %}

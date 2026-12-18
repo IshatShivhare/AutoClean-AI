@@ -144,7 +144,7 @@
 .proof { font-family: var(--mono); font-size: var(--step--1); display: inline-flex; gap: 0.375rem; align-items: baseline; flex-wrap: wrap; }
 .proof del { color: var(--strike); text-decoration-thickness: 1.5px; }
 .proof ins { color: var(--accent); text-decoration: none; font-weight: 600; }
-.proof ins::before { content: "‸"; margin-right: 0.125rem; font-family: var(--font); }
+.proof ins::before { content: "‸"; margin-right: 0.15rem; font-family: var(--font); font-size: 1.25em; line-height: 0; font-weight: 700; }
 .proof .missing { font-family: var(--font); font-style: italic; color: var(--ink-2); }
 
 .status { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--step--1); font-weight: 600; }

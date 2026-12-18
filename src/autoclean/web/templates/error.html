@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}: AutoClean AI{% endblock %}
+
+{% block main %}
+<section class="prose error-page">
+  <h1>{% if code == 404 %}Not found{% else %}Something went wrong{% endif %}</h1>
+  <p>{{ message }}</p>
+  <p><a class="btn btn-primary" href="{{ url_for('pages.index') }}">Go to your projects</a></p>
+</section>
+{% endblock %}

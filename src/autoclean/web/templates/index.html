@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}AutoClean AI: clean data you can trust{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block main %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Find what’s wrong with your data. Approve every fix.</h1>
+    <p class="hero-lede">
+      Upload a spreadsheet and AutoClean marks up the problems the way an editor marks up a draft:
+      numbers saved as text, the same label spelled four ways, placeholders posing as values,
+      duplicates and outliers. You decide what changes. You leave with clean data, a report of every
+      edit and a baseline model.
+    </p>
+  </div>
+
+  <figure class="specimen" aria-labelledby="specimen-caption">
+    <table>
+      <thead>
+        <tr><th scope="col">country</th><th scope="col">monthly_spend</th><th scope="col">joined</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="proof"><del>U.S.A</del><ins>USA</ins></span></td>
+          <td><span class="proof"><del>$210,000</del><ins>210000</ins></span></td>
+          <td>2020-05-30</td>
+        </tr>
+        <tr>
+          <td><span class="proof"><del>␣Canada␣</del><ins>Canada</ins></span></td>
+          <td>75.00</td>
+          <td><span class="proof"><del>Mar 3, 2023</del><ins>2023-03-03</ins></span></td>
+        </tr>
+        <tr>
+          <td>Mexico</td>
+          <td><span class="proof"><del>N/A</del><ins>145.00</ins></span></td>
+          <td><span class="proof"><del>12/05/2022</del><ins>2022-12-05</ins></span></td>
+        </tr>
+        <tr class="struck-row">
+          <td><span class="proof"><del>USA</del></span></td>
+          <td><span class="proof"><del>150.50</del></span></td>
+          <td><span class="proof"><del>2022-01-15</del><span class="missing">duplicate row removed</span></span></td>
+        </tr>
+      </tbody>
+    </table>
+    <figcaption id="specimen-caption">Every change is shown like this before you accept it, and listed in the report afterwards.</figcaption>
+  </figure>
+</section>
+
+<section class="start" aria-labelledby="upload-title">
+  <div class="upload-panel">
+    <h2 id="upload-title">Start with a file</h2>
+    <div class="dropzone" data-dropzone tabindex="0" role="button" aria-describedby="dropzone-hint">
+      <p class="dropzone-main">Drop a file here or <span class="link-like">choose one from your computer</span></p>
+      <p class="dropzone-hint" id="dropzone-hint">CSV, TSV, Excel, JSON, JSON Lines, XML or Parquet, up to {{ max_upload_mb }} MB.</p>
+      <input type="file" id="file-input" class="visually-hidden" tabindex="-1"
+             accept=".csv,.tsv,.txt,.xlsx,.xls,.json,.jsonl,.ndjson,.xml,.parquet">
+    </div>
+    <div class="upload-progress" data-upload-progress hidden>
+      <div class="meter-track"><div class="meter-fill" data-upload-fill></div></div>
+      <p data-upload-message role="status">Uploading…</p>
+    </div>
+
+    <fieldset class="options">
+      <legend>AI assistance</legend>
+      <label class="check">
+        <input type="checkbox" id="opt-ai" {% if ai_available %}checked{% else %}disabled{% endif %}>
+        <span>Ask Gemini to review the suggestions</span>
+      </label>
+      <p class="hint">
+        {% if ai_available %}Gemini receives column names and summary statistics, never whole rows. Rule-based checks run either way.
+        {% else %}Not available: this server has no Gemini API key. The rule-based checks still find and fix most problems.{% endif %}
+      </p>
+      <label class="check">
+        <input type="checkbox" id="opt-samples" {% if not ai_available %}disabled{% endif %}>
+        <span>Also share up to 30 example values from each text column</span>
+      </label>
+      <p class="hint">Lets Gemini merge labels such as “US” and “United States”. Leave this off for personal or confidential data.</p>
+    </fieldset>
+
+    <p class="sample-line">No file to hand? <button type="button" class="link-button" data-sample>Open the sample customer file</button>: 812 rows of churn data with typical problems.</p>
+  </div>
+
+  <div class="projects" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Your projects</h2>
+    <p class="hint">Only this browser can see them.</p>
+    <ul class="project-list" data-projects aria-live="polite"></ul>
+    <p class="empty" data-projects-empty hidden>Nothing here yet. Your uploads will appear in this list.</p>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+  <h2 id="how-title">Four steps, in order</h2>
+  <ol class="how-steps">
+    <li>
+      <h3>Explore</h3>
+      <p>A profile of every column: types, gaps, distributions, correlations and anything suspicious.</p>
+    </li>
+    <li>
+      <h3>Clean</h3>
+      <p>Proposed fixes with the reason for each. Untick, change the method or edit the mapping, then apply.</p>
+    </li>
+    <li>
+      <h3>Model</h3>
+      <p>Pick what to predict. Review how each column is prepared, then compare baseline models fairly.</p>
+    </li>
+    <li>
+      <h3>Export</h3>
+      <p>Clean data, the report, a Python script that repeats the cleaning, and the trained pipeline.</p>
+    </li>
+  </ol>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

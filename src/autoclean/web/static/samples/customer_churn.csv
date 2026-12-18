@@ -1,0 +1,813 @@
+customer_id,signup_date,region,contract,payment_method,tenure_months,monthly_charges,support_calls,churn
+CU-10411,2019-12-25,West,Two year,Electronic check,59.0,$78.18,5.0,No
+CU-10123,23 Jan 2019,North,One year,Card,18.0,$106.39,1.0,No
+CU-10025,25 Sep 2019,EAST,One year,Mailed check,20.0,$52.77,0.0,No
+CU-10191,2023-08-02,South,Month-to-month,Bank transfer,24.0,$82.80,2.0,Yes
+CU-10046,2024-03-11,South,Month-to-month,Bank transfer,18.0,$50.91,3.0,Yes
+CU-10420,2022-11-20,South,One year,Electronic check,70.0,$93.81,0.0,No
+CU-10365,2024-06-08,North,month to month,Mailed check,63.0,$65.81,0.0,No
+CU-10589,2024-02-16,North,month to month,Mailed check,16.0,$71.22,1.0,No
+CU-10470,2019-08-13,North,Two year,Mailed check,,$69.89,0.0,No
+CU-10268,2019-07-15,South,One year,Card,29.0,$86.84,1.0,No
+CU-10502,2024-03-15,West,Month-to-month,Electronic check,29.0,$53.78,3.0,Yes
+CU-10201,2023-07-25,West,Month-to-month,Bank transfer,39.0,$61.11,0.0,No
+CU-10183,2021-02-04,South,Month-to-month,Bank transfer,65.0,$52.56,2.0,No
+CU-10514,2023-07-13,North,One year,Card,35.0,$50.63,5.0,No
+CU-10711,2021-01-11,South,Two year,Card,57.0,$130.70,0.0,No
+CU-10004,2020-07-31,West,Month-to-month,Card,53.0,$80.95,3.0,Yes
+CU-10783,2019-01-19,North,One year,Bank transfer,11.0,$55.61,1.0,No
+CU-10324,06 Jan 2023,North,One year,Card,22.0,$55.94,0.0,no
+CU-10444,2024-03-28,West,Two year,Card,8.0,$72.68,2.0,No
+CU-10239,2023-12-15,East,Month-to-month,Bank transfer,,$32.68,2.0,Yes
+CU-10483,2023-11-18,North,One year,Card,26.0,$36.52,3.0,No
+CU-10096,2020-02-15,East,One year,Bank transfer,,$47.83,0.0,No
+CU-10576,2023-02-20,EAST,One year,Mailed check,3.0,$61.61,2.0,No
+CU-10192,2021-10-28,South,One year,Electronic check,30.0,$108.93,2.0,Yes
+CU-10293,14 Sep 2023,East,Two year,Electronic check,22.0,$76.47,2.0,No
+CU-10521,2020-11-24,East,Two year,Electronic check,52.0,$97.38,1.0,No
+CU-10642,2021-07-11,North,Month-to-month,Electronic check,2.0,$74.04,1.0,Yes
+CU-10553,2022-02-21,North,Two year,Card,,$73.48,2.0,No
+CU-10307,2020-08-01,East,Month-to-month,Electronic check,40.0,$84.33,3.0,Yes
+CU-10723,31 Mar 2022,South,One year,Electronic check,70.0,$64.16,2.0,No
+CU-10664,2021-04-27,West,Month-to-month,-,23.0,$66.14,3.0,No
+CU-10641,2019-12-16,East,One year,Electronic check,,$62.40,0.0,No
+CU-10095,2022-06-24,West,One year,Mailed check,31.0,$18.00,0.0,No
+CU-10447,2019-10-12,West,One year,Card,61.0,$65.77,1.0,No
+CU-10087,2022-09-22,East,Month-to-month,Electronic check,22.0,$75.87,3.0,
+CU-10177,2023-03-26,South,One year,Mailed check,58.0,$95.64,0.0,No
+CU-10292,2020-04-14,North,Two year,Mailed check,65.0,,2.0,No
+CU-10171,2019-12-28,West,Month-to-month,Mailed check,1.0,$86.11,4.0,Yes
+CU-10461,2019-12-13,East,Two year,Card,19.0,$93.14,1.0,No
+CU-10776,2023-09-18,North,One year,Card,52.0,$91.63,0.0,No
+CU-10512,2023-11-30,North,Month-to-month,Mailed check,48.0,$71.31,2.0,No
+CU-10149,2023-01-16,North,Month-to-month,Card,23.0,$41.53,1.0,Yes
+CU-10026,2024-05-07,North,Month-to-month,Bank transfer,11.0,$59.13,2.0,Yes
+CU-10482,2019-05-16,West,Month-to-month,Card,18.0,$70.41,0.0,No
+CU-10648,2021-06-25,East,One year,Electronic check,19.0,$59.84,3.0,No
+CU-10255,2019-01-13,East,Month-to-month,Mailed check,,$82.65,0.0,
+CU-10144,2024-06-10,South,One year,Bank transfer,2.0,$64.01,2.0,No
+CU-10676,2023-07-31,South,Month-to-month,Card,46.0,$76.57,0.0,No
+CU-10652,2023-02-06,North,One year,Card,12.0,$75.20,4.0,Yes
+CU-10535,24 Dec 2023,South,Month-to-month,Card,45.0,$117.85,2.0,Yes
+CU-10430,2019-04-20,South,One year,Card,42.0,$82.46,2.0,No
+CU-10440,10 Jul 2020,East,Two year,Mailed check,14.0,$97.70,0.0,no
+CU-10092,2021-02-18,East,One year,Mailed check,56.0,$64.19,5.0,No
+CU-10158,01 Aug 2021,North,Month-to-month,Mailed check,47.0,$57.49,3.0,Yes
+CU-10129,2022-08-15,North,Month-to-month,Mailed check,62.0,$95.81,4.0,Yes
+CU-10381,04 Jul 2021,North,Month-to-month,Mailed check,54.0,$105.66,1.0,No
+CU-10200,2023-05-15,East,Month-to-month,Bank transfer,2.0,$91.14,1.0,No
+CU-10701,2021-01-25,East,One year,Electronic check,11.0,$54.12,1.0,No
+CU-10405,2022-03-15,North,Month-to-month,Card,5.0,$103.08,2.0,No
+CU-10073,2024-06-09,East,Month-to-month,Electronic check,62.0,$74.20,3.0,Yes
+CU-10457,2022-04-11,East,Two year,Card,4.0,$84.88,0.0,No
+CU-10288,2019-11-29,East,Month-to-month,Bank transfer,3.0,$79.28,0.0,No
+CU-10784,2019-09-29,East,Month-to-month,Mailed check,52.0,$91.28,0.0,No
+CU-10355,2020-03-20,West,Month-to-month,Card,38.0,$40.01,,Yes
+CU-10143,2019-01-06,East,Two year,Mailed check,52.0,$60.70,1.0,No
+CU-10217,2021-02-19,South,Month-to-month,Bank transfer,54.0,$53.20,1.0,No
+CU-10272,2019-01-22,East,One year,Bank transfer,28.0,$72.93,1.0,Yes
+CU-10309,16 Aug 2023,East,Month-to-month,Mailed check,66.0,$72.22,3.0,No
+CU-10595,2019-06-14,South,Month-to-month,Mailed check,62.0,$94.25,2.0,Yes
+CU-10372,2020-02-28,North,Month-to-month,Card,42.0,$65.68,0.0,Yes
+CU-10760,2020-03-03,East,Month-to-month,Electronic check,32.0,$56.37,2.0,Yes
+CU-10629,2022-04-20,East,Month-to-month,-,,$61.07,2.0,Yes
+CU-10433,2019-11-06,South,Month-to-month,Electronic check,29.0,$101.68,3.0,No
+CU-10647,2022-11-21,South,One year,Card,10.0,$73.63,1.0,Yes
+CU-10278,2020-09-17,East,Month-to-month,Bank transfer,27.0,$55.51,2.0,No
+CU-10770,2024-01-07,East,Month-to-month,Card,37.0,$44.26,1.0,Yes
+CU-10544,2021-10-02, East ,One year,Bank transfer,3.0,$87.57,2.0,No
+CU-10282,2023-01-06,East,Month-to-month,Card,30.0,$76.74,1.0,Yes
+CU-10758,2019-07-27, East ,One year,Card,71.0,$94.25,2.0,No
+CU-10382,2022-05-15,West,Month-to-month,Bank transfer,38.0,$57.75,2.0,Yes
+CU-10374,2023-05-30,East,Month-to-month,Card,24.0,$49.75,3.0,Yes
+CU-10571,2022-05-09,East,Month-to-month,Bank transfer,21.0,$40.93,1.0,Yes
+CU-10741,2019-05-31,East,Month-to-month,Mailed check,46.0,$100.07,3.0,Yes
+CU-10063,06 Jul 2023,East,Month-to-month,Bank transfer,44.0,$54.15,1.0,Yes
+CU-10187,01 Jan 2021,North,One year,Electronic check,63.0,$68.22,0.0,No
+CU-10666,12 Jan 2019,East,Month-to-month,Electronic check,15.0,$67.27,2.0,Yes
+CU-10643,2020-10-11,North,month to month,Card,67.0,$99.44,0.0,No
+CU-10750,2020-01-14,North,Month-to-month,Card,45.0,$37.33,2.0,Yes
+CU-10508,2019-08-16,South,Two year,Bank transfer,58.0,$66.08,0.0,No
+CU-10599,20 Sep 2023,East,One year,Electronic check,12.0,$89.38,0.0,No
+CU-10613,2023-08-30,North,Month-to-month,Bank transfer,40.0,$56.69,3.0,No
+CU-10376,2022-01-15,North,Month-to-month,Bank transfer,53.0,$76.22,2.0,Yes
+CU-10611,2020-08-30,East,Month-to-month,Card,34.0,$80.29,2.0,Yes
+CU-10419,2019-12-24,South,Month-to-month,Card,22.0,$101.22,2.0,Yes
+CU-10148,2020-10-10,East,One year,Electronic check,9.0,$71.28,1.0,No
+CU-10344,2023-02-16,North,Two year,Electronic check,10.0,$64.77,3.0,Yes
+CU-10060,23 Mar 2024,South,Month-to-month,Electronic check,9.0,$85.42,3.0,Yes
+CU-10566,2019-10-01,East,One year,Card,60.0,$57.91,4.0,No
+CU-10039,2021-10-03,West,Month-to-month,Bank transfer,7.0,$31.74,0.0,No
+CU-10569,2020-08-17,South,Month-to-month,Card,1.0,$81.72,4.0,Yes
+CU-10398,2022-07-07,West,Two year,Card,60.0,$84.13,3.0,No
+CU-10352,2024-05-24,East,Month-to-month,Card,35.0,$92.01,2.0,Yes
+CU-10297,2023-02-14,East,Month-to-month,Electronic check,30.0,$82.23,,Yes
+CU-10394,2020-09-26,WEST,Two year,Card,33.0,$23.82,0.0,No
+CU-10066,2021-08-10,West,Month-to-month,Bank transfer,,$89.21,4.0,Yes
+CU-10188,27 Dec 2021,East,One year,Card,37.0,$27.67,2.0,No
+CU-10479,2023-08-25,East,Month-to-month,Card,68.0,$80.75,3.0,No
+CU-10475,2023-09-10,North,Two year,Electronic check,10.0,$32.36,2.0,No
+CU-10299,2019-09-03,North,Month-to-month,Card,19.0,$86.81,1.0,Yes
+CU-10777,2020-10-12,North,Two year,Electronic check,,$54.65,1.0,Yes
+CU-10164,2023-06-19,West,One year,Mailed check,,$31.72,3.0,No
+CU-10265,22 Dec 2020,West,Two year,Bank transfer,3.0,$18.00,2.0,No
+CU-10646,2019-06-12, North ,Two year,Bank transfer,6.0,$122.59,3.0,Yes
+CU-10317,2023-06-11,South,Month-to-month,Bank transfer,52.0,$36.58,0.0,No
+CU-10638,2021-06-09,North,One year,Card,62.0,$18.00,1.0,No
+CU-10523,2022-03-04,North,Two year,Card,17.0,$29.93,2.0,No
+CU-10550,20 Jan 2024,North,Two year,Mailed check,43.0,$92.18,1.0,No
+CU-10557,2021-07-31,South,Two year,Card,5.0,$45.19,1.0,No
+CU-10121,05 Jan 2023,West,Month-to-month,Electronic check,34.0,$33.61,2.0,No
+CU-10662,2024-05-06,East,Month-to-month,-,22.0,$58.53,2.0,No
+CU-10135,2020-10-10,West,Two year,Card,54.0,$89.45,0.0,No
+CU-10179,2020-03-11,South,One year,Electronic check,31.0,$65.58,1.0,No
+CU-10271,2022-05-16,South,Month-to-month,Card,41.0,$83.50,,Yes
+CU-10214,2019-03-26,South,Month-to-month,Card,23.0,$67.49,2.0,Yes
+CU-10782,2022-06-11,North,One year,Card,40.0,"$9,999.00",2.0,No
+CU-10329,2022-12-10,West,Month-to-month,Bank transfer,40.0,$76.41,0.0,Yes
+CU-10442,2020-06-10,East,Two year,Bank transfer,10.0,$93.49,1.0,No
+CU-10289,2019-08-19,West,Month-to-month,Electronic check,54.0,$42.31,2.0,No
+CU-10240,02 Dec 2020,North,Month-to-month,Bank transfer,14.0,$92.39,1.0,Yes
+CU-10495,2021-11-03,North,Two year,Bank transfer,25.0,$55.34,2.0,Yes
+CU-10732,2023-02-06,West,Month-to-month,Card,34.0,$62.90,2.0,Yes
+CU-10274,2023-11-09,South,One year,Bank transfer,38.0,$101.89,5.0,No
+CU-10556,2020-07-27,West,month to month,Card,26.0,$73.15,4.0,Yes
+CU-10011,2023-05-26,South,Month-to-month,Mailed check,43.0,$38.00,2.0,No
+CU-10694,2022-12-26,North,Month-to-month,Bank transfer,62.0,$95.59,0.0,No
+CU-10568,2023-03-20,South,Two year,Card,,$34.91,2.0,no
+CU-10334,2019-10-06,South,One year,Bank transfer,56.0,$66.97,2.0,No
+CU-10622,2019-11-04,East,Month-to-month,Mailed check,49.0,$45.28,1.0,No
+CU-10168,2022-03-12,North,Month-to-month,Bank transfer,52.0,$28.88,1.0,No
+CU-10797,27 Feb 2020,North,Month-to-month,Mailed check,8.0,$69.37,1.0,No
+CU-10522,2022-12-15,North,Month-to-month,Electronic check,,,1.0,Yes
+CU-10656,2022-07-18,East,Month-to-month,Card,37.0,$96.51,1.0,Yes
+CU-10472,2023-02-14,South,One year,Card,62.0,$136.38,1.0,No
+CU-10022,2021-07-28,North,One year,Electronic check,38.0,$85.49,1.0,No
+CU-10598,2024-03-03,North,Month-to-month,Mailed check,60.0,$72.88,2.0,Yes
+CU-10395,2024-01-14,North,One year,Mailed check,69.0,$66.43,3.0,No
+CU-10107,2021-12-10,West,Month-to-month,Bank transfer,32.0,$31.69,0.0,Yes
+CU-10541,2020-04-08,North,Month-to-month,Card,37.0,$47.94,1.0,Yes
+CU-10584,2021-07-28,South,Month-to-month,Electronic check,30.0,$75.28,0.0,No
+CU-10006,2019-12-31,West,Month-to-month,Electronic check,13.0,$87.34,2.0,Yes
+CU-10484,2022-01-13,East,Month-to-month,Bank transfer,68.0,$84.96,0.0,No
+CU-10542,2021-09-10,South,Month-to-month,Electronic check,,$76.25,3.0,Yes
+CU-10392,2024-01-15,North,One year,Card,28.0,$45.69,1.0,No
+CU-10431,2022-04-24,South,Month-to-month,Card,30.0,$83.06,2.0,Yes
+CU-10588,2019-04-01,West,Month-to-month,Electronic check,8.0,$97.63,2.0,Yes
+CU-10340,2024-02-09,North,Month-to-month,Mailed check,45.0,$68.27,2.0,Yes
+CU-10341,2021-05-20,WEST,Month-to-month,Electronic check,52.0,$53.48,2.0,Yes
+CU-10746,2021-01-06,West,One year,Electronic check,15.0,$53.80,2.0,No
+CU-10069,2021-07-21,South,Month-to-month,Bank transfer,40.0,$85.87,2.0,Yes
+CU-10490,2019-05-10,North,Two year,Electronic check,31.0,$44.75,3.0,No
+CU-10002,2023-06-05,WEST,One year,Card,41.0,$55.20,0.0,No
+CU-10665,2021-07-10,East,One year,Mailed check,55.0,$20.71,2.0,Yes
+CU-10210,2023-05-30,North,Month-to-month,Bank transfer,65.0,$65.01,1.0,No
+CU-10128,2023-08-16,West,month to month,Electronic check,53.0,$65.09,3.0,Yes
+CU-10775,2019-08-15,West,Two year,Electronic check,42.0,$62.21,4.0,No
+CU-10736,2021-08-21,North,Month-to-month,Electronic check,43.0,$40.15,0.0,No
+CU-10548,2023-05-20,South,Month-to-month,Card,19.0,$58.28,2.0,Yes
+CU-10306,2023-07-16,South,Month-to-month,Bank transfer,,$47.54,3.0,No
+CU-10033,2019-01-24,East,Two year,Bank transfer,44.0,$52.12,1.0,No
+CU-10353,2024-04-18,South,Month-to-month,Card,,$73.52,3.0,Yes
+CU-10737,2024-01-08,South,One year,Card,22.0,$28.40,1.0,No
+CU-10082,2019-05-29,East,Two year,Mailed check,57.0,$115.13,1.0,No
+CU-10169,2021-04-10,South,Month-to-month,Bank transfer,10.0,$96.58,1.0,No
+CU-10780,2022-04-21,South,One year,Electronic check,43.0,$79.29,0.0,No
+CU-10798,2023-07-08,North,Month-to-month,Mailed check,25.0,$29.19,2.0,Yes
+CU-10153,2024-02-18,South,Month-to-month,Mailed check,16.0,$49.12,1.0,No
+CU-10325,2019-11-13,East,Two year,Mailed check,42.0,$71.35,0.0,No
+CU-10519,2023-10-05,South,Two year,Bank transfer,40.0,$81.19,1.0,No
+CU-10316,2022-11-20,West,Month-to-month,Electronic check,20.0,$23.82,0.0,Yes
+CU-10120,2020-01-29,East,Month-to-month,Bank transfer,55.0,$93.97,3.0,No
+CU-10528,2022-11-02,South,Month-to-month,Mailed check,52.0,$78.59,2.0,No
+CU-10602,08 Jun 2019,North,Month-to-month,Card,52.0,$69.25,1.0,No
+CU-10070,2020-10-20,North,Two year,Electronic check,67.0,$82.52,3.0,no
+CU-10719,2021-10-31,South,Month-to-month,Electronic check,,$68.99,0.0,
+CU-10088,2021-04-09,North,Month-to-month,Electronic check,45.0,,2.0,No
+CU-10202,2023-09-15,North,One year,Bank transfer,7.0,$83.71,2.0,Yes
+CU-10360,24 Sep 2019,South,One year,Card,50.0,$63.35,1.0,No
+CU-10247,2020-11-13,South,Month-to-month,Mailed check,49.0,$82.89,2.0,No
+CU-10361,2019-07-09,North,Month-to-month,Mailed check,55.0,$59.16,2.0,No
+CU-10298,2021-12-06,East,Month-to-month,Mailed check,31.0,$30.71,0.0,No
+CU-10409,2022-09-26,South,Month-to-month,Mailed check,38.0,$81.58,2.0,No
+CU-10057,2019-12-06,NORTH,Month-to-month,Electronic check,7.0,$88.01,2.0,Yes
+CU-10117,2023-04-11,North,Month-to-month,Electronic check,28.0,$49.13,1.0,No
+CU-10093,2019-09-25,East,Month-to-month,Mailed check,,$64.72,4.0,Yes
+CU-10258,26 Dec 2023,North,Month-to-month,Card,36.0,$86.82,1.0,No
+CU-10074,2021-02-10,East,Month-to-month,Electronic check,55.0,$67.68,2.0,Yes
+CU-10620,2023-07-21,South,Month-to-month,Electronic check,61.0,$105.79,0.0,yes
+CU-10615,23 Oct 2022,East,Month-to-month,Card,,$105.27,0.0,Yes
+CU-10698,2020-06-07,West,Month-to-month,Electronic check,56.0,$60.29,0.0,No
+CU-10773,2020-01-17,West,Month-to-month,Bank transfer,,$73.54,1.0,No
+CU-10250,2019-04-23,North,Month-to-month,Electronic check,47.0,$101.06,1.0,No
+CU-10731,2021-01-09,West,One year,Mailed check,3.0,$58.30,1.0,Yes
+CU-10253,2021-10-06,West,Month-to-month,Mailed check,30.0,$27.99,3.0,Yes
+CU-10257,2019-05-24,East,One year,Electronic check,17.0,$102.36,0.0,Yes
+CU-10259,2022-01-14,West,One year,Mailed check,50.0,$108.58,1.0,No
+CU-10554,2020-05-17,West,Month-to-month,Bank transfer,53.0,$62.07,1.0,Yes
+CU-10150,2019-12-21,South,Month-to-month,Mailed check,42.0,$84.68,0.0,Yes
+CU-10494,2020-11-04,North,Month-to-month,Card,36.0,$73.33,0.0,Yes
+CU-10351,2022-04-29,East,One year,Electronic check,9.0,$87.80,1.0,No
+CU-10180,2019-11-16,West,Month-to-month,Electronic check,68.0,$74.66,1.0,No
+CU-10747,2020-05-29,East,Two year,Card,22.0,$83.03,2.0,No
+CU-10492,2019-06-06,East,One year,Bank transfer,69.0,$89.89,1.0,No
+CU-10685,2020-02-14,East,Month-to-month,Electronic check,12.0,$76.18,3.0,Yes
+CU-10593,2020-01-05,South,Month-to-month,Bank transfer,17.0,$48.29,2.0,Yes
+CU-10243,2021-02-02, East ,One year,Card,53.0,$22.61,2.0,No
+CU-10349,2020-12-04,South,Month-to-month,Bank transfer,6.0,$71.49,1.0,Yes
+CU-10232,2019-09-23,East,Month-to-month,Mailed check,,$92.80,1.0,No
+CU-10221,16 Jun 2024,South,Month-to-month,Card,49.0,$99.83,2.0,No
+CU-10610,2023-06-13,WEST,One year,Card,35.0,$51.22,5.0,No
+CU-10754,2020-08-10,West,Month-to-month,Electronic check,11.0,$102.99,1.0,Yes
+CU-10635,2021-01-26,South,Two year,Card,47.0,$92.52,1.0,No
+CU-10562,2024-01-07,East,Two year,Bank transfer,67.0,$77.00,2.0,No
+CU-10021,2020-04-29,SOUTH,Month-to-month,Electronic check,43.0,$25.65,0.0,Yes
+CU-10189,2020-03-21,North,Month-to-month,Mailed check,20.0,$121.15,2.0,Yes
+CU-10056,2022-06-28,East,Month-to-month,Bank transfer,3.0,$41.33,4.0,Yes
+CU-10331,02 Jan 2023,North,month to month,Card,,$68.87,2.0,no
+CU-10531,2024-05-17,West,One year,Mailed check,17.0,$58.40,2.0,No
+CU-10607,2019-08-09,North,Month-to-month,Mailed check,49.0,$83.14,0.0,No
+CU-10118,12 Aug 2021,East,One year,Card,14.0,$64.61,1.0,No
+CU-10691,2023-07-28,North,Two year,Electronic check,28.0,$78.12,3.0,Yes
+CU-10423,2022-09-21,West,Two year,Electronic check,44.0,$38.36,1.0,No
+CU-10789,2023-01-04,East,Month-to-month,Bank transfer,63.0,$82.51,2.0,Yes
+CU-10669,2019-03-08,South,Month-to-month,Card,46.0,$48.38,3.0,Yes
+CU-10097,2019-10-21,West,Two year,Mailed check,1.0,$75.66,2.0,No
+CU-10488,12 Mar 2019,West,Month-to-month,Mailed check,27.0,$72.80,0.0,Yes
+CU-10473,2019-01-06,South,Month-to-month,Bank transfer,21.0,$42.86,2.0,Yes
+CU-10779,2022-08-20, South ,One year,Electronic check,63.0,$79.26,4.0,Yes
+CU-10749,2019-05-31,North,Month-to-month,Mailed check,53.0,$19.02,3.0,Yes
+CU-10448,2019-05-31,North,One year,Bank transfer,11.0,$104.79,2.0,No
+CU-10109,2019-08-25,East,Month-to-month,Bank transfer,22.0,"$9,999.00",5.0,Yes
+CU-10540,2024-05-19,South,Month-to-month,Electronic check,,$43.88,0.0,Yes
+CU-10155,2023-12-18,East,One year,Card,68.0,$86.26,0.0,No
+CU-10127,2020-07-27,West,Month-to-month,Mailed check,66.0,$18.00,1.0,No
+CU-10687,2020-07-28,North,Month-to-month,Mailed check,34.0,$79.52,2.0,Yes
+CU-10407,17 Oct 2022,South,Two year,Mailed check,42.0,$78.30,2.0,no
+CU-10207,2022-03-13,South,One year,Bank transfer,10.0,$29.40,1.0,Yes
+CU-10062,2020-05-20,West,Month-to-month,Bank transfer,,$110.98,2.0,Yes
+CU-10049,03 Feb 2020, North ,Two year,Bank transfer,45.0,$76.21,2.0,No
+CU-10530,2019-01-06,North,Two year,Bank transfer,56.0,$90.68,2.0,No
+CU-10137,2023-10-13,NORTH,Month-to-month,Bank transfer,49.0,$77.19,1.0,No
+CU-10456,2023-04-06,North,Month-to-month,Bank transfer,57.0,$53.04,2.0,No
+CU-10763,2022-05-17,North,Month-to-month,-,18.0,$64.76,0.0,No
+CU-10757,2021-10-11,South,Month-to-month,Mailed check,45.0,,0.0,No
+CU-10311,2019-05-14,North,One year,Card,16.0,$82.32,4.0,Yes
+CU-10020,2022-08-08,North,Two year,Electronic check,55.0,$77.34,1.0,Yes
+CU-10104,2023-06-12,EAST,One year,Bank transfer,68.0,$68.15,0.0,Yes
+CU-10397,2019-06-26, East ,Month-to-month,Card,64.0,$58.54,0.0,No
+CU-10771,2023-05-11,North,Two year,Card,5.0,$81.67,2.0,Yes
+CU-10220,2021-03-26,North,Two year,Bank transfer,44.0,$64.50,4.0,No
+CU-10481,2022-01-07, West ,Month-to-month,Electronic check,31.0,$109.99,0.0,Yes
+CU-10510,2020-08-26,South,Two year,Electronic check,70.0,$62.98,2.0,Yes
+CU-10627,2021-03-11, South ,One year,Mailed check,68.0,$95.88,1.0,No
+CU-10618,26 Oct 2020,North,One year,Mailed check,66.0,$49.77,2.0,No
+CU-10712,2020-10-19,West,One year,Card,31.0,$94.38,0.0,No
+CU-10223,2020-07-27,North,Month-to-month,Bank transfer,39.0,$82.38,1.0,Yes
+CU-10539,2020-05-14,East,Month-to-month,Mailed check,1.0,$80.42,1.0,Yes
+CU-10733,2019-12-09,East,Two year,Electronic check,66.0,$56.10,0.0,No
+CU-10564,2023-11-01,West,Two year,Electronic check,70.0,$78.86,2.0,No
+CU-10639,2023-09-23,West,One year,Bank transfer,50.0,$37.81,3.0,No
+CU-10205,2023-07-20,West,Two year,Electronic check,54.0,$102.50,3.0,No
+CU-10753,2022-10-21,SOUTH,Month-to-month,Mailed check,50.0,$130.70,2.0,Yes
+CU-10785,2022-03-09,West,One year,Bank transfer,22.0,$29.31,3.0,No
+CU-10424,2019-10-29,West,One year,Mailed check,18.0,$41.93,2.0,No
+CU-10434,2020-09-27,East,Month-to-month,-,55.0,$40.48,2.0,No
+CU-10061,2019-04-11,South,Two year,Bank transfer,31.0,$117.49,0.0,No
+CU-10181,2021-05-18,West,One year,Bank transfer,55.0,$24.43,,No
+CU-10513,2023-12-06,South,Month-to-month,Electronic check,25.0,$70.25,6.0,Yes
+CU-10083,2019-07-09,East,Month-to-month,Bank transfer,70.0,$66.91,2.0,No
+CU-10124,2021-11-16,South,Month-to-month,Card,51.0,$55.36,0.0,Yes
+CU-10682,2024-02-09, East ,One year,Bank transfer,68.0,$82.31,,No
+CU-10295,2021-10-22,East,One year,Mailed check,53.0,$96.34,2.0,No
+CU-10077,2022-02-09,East,Two year,Bank transfer,27.0,$80.73,3.0,Yes
+CU-10184,2021-09-08,South,Two year,Mailed check,18.0,$105.85,3.0,Yes
+CU-10626,2020-07-24,North,Month-to-month,Bank transfer,15.0,$43.11,1.0,Yes
+CU-10485,2021-09-20,NORTH,Month-to-month,Bank transfer,56.0,$57.61,1.0,No
+CU-10727,2019-03-13,South,One year,Electronic check,58.0,$95.19,1.0,No
+CU-10165,2019-03-15,North,Month-to-month,Electronic check,69.0,"$9,999.00",3.0,No
+CU-10742,2023-10-11,East,Month-to-month,Card,20.0,$98.36,4.0,Yes
+CU-10640,2024-04-11, South ,Month-to-month,Electronic check,46.0,$30.24,1.0,Yes
+CU-10455,18 Jun 2019,West,One year,Card,13.0,$92.52,3.0,Yes
+CU-10115,2024-05-28,East,Month-to-month,Electronic check,18.0,$45.00,3.0,Yes
+CU-10170,2020-04-13,South,Month-to-month,Card,11.0,$83.36,1.0,Yes
+CU-10198,2023-08-26,South,Month-to-month,Mailed check,70.0,$42.05,1.0,No
+CU-10650,2019-02-09,North,Month-to-month,Mailed check,51.0,$33.75,2.0,No
+CU-10218,2024-04-14, South ,Two year,Mailed check,51.0,$84.00,2.0,No
+CU-10211,2023-02-21,South,Month-to-month,Electronic check,20.0,$41.97,3.0,Yes
+CU-10614,2019-09-22,North,Month-to-month,Electronic check,62.0,$31.75,0.0,No
+CU-10654,2021-03-27,South,One year,Electronic check,17.0,$92.72,1.0,No
+CU-10300,2019-04-06,East,Month-to-month,Mailed check,36.0,$49.62,2.0,No
+CU-10393,2021-09-29,South,One year,Electronic check,54.0,$74.13,1.0,No
+CU-10054,2022-07-20,West,Two year,Card,58.0,$40.98,0.0,No
+CU-10425,2020-08-26,South,Two year,Electronic check,71.0,$51.10,0.0,No
+CU-10369,14 Nov 2022,East,Month-to-month,Electronic check,49.0,$42.43,2.0,No
+CU-10399,2022-11-19,EAST,One year,Electronic check,31.0,$60.71,2.0,No
+CU-10497,2022-03-25,West,Month-to-month,Card,41.0,$35.82,2.0,Yes
+CU-10410,2024-04-23,South,Month-to-month,Electronic check,70.0,$35.66,2.0,No
+CU-10453,2022-02-26,West,Month-to-month,Electronic check,69.0,$50.99,0.0,No
+CU-10755,2020-07-06,East,Month-to-month,Bank transfer,31.0,,1.0,No
+CU-10375,2020-06-14,South,Month-to-month,Electronic check,46.0,$79.83,0.0,Yes
+CU-10458,2023-06-03,North,Month-to-month,Electronic check,34.0,$63.52,0.0,Yes
+CU-10503,2019-10-28,West,Month-to-month,Mailed check,14.0,$57.50,0.0,Yes
+CU-10279,2021-12-15,East,Month-to-month,Card,68.0,$113.64,3.0,
+CU-10254,2024-04-08,SOUTH,One year,Bank transfer,49.0,$88.49,1.0,No
+CU-10454,2021-03-16,South,Month-to-month,Mailed check,21.0,$75.52,2.0,Yes
+CU-10053,2021-05-09,NORTH,Month-to-month,Mailed check,26.0,$82.52,2.0,Yes
+CU-10432,2022-08-01,West,Month-to-month,Mailed check,24.0,$44.41,1.0,No
+CU-10628,2023-04-20,East,One year,Electronic check,39.0,$79.93,2.0,No
+CU-10230,2020-05-04,East,One year,Electronic check,60.0,$60.81,0.0,No
+CU-10671,2020-02-25,North,Two year,Electronic check,66.0,$34.81,1.0,No
+CU-10146,2021-01-01,South,One year,Electronic check,62.0,$18.00,3.0,No
+CU-10739,2019-02-03,South,Month-to-month,Mailed check,10.0,$108.72,1.0,Yes
+CU-10697,2022-09-25,West,Month-to-month,Bank transfer,49.0,$83.10,0.0,Yes
+CU-10526,2022-12-20,West,Month-to-month,Mailed check,60.0,$45.66,3.0,No
+CU-10086,2023-03-10,West,One year,Bank transfer,34.0,$102.24,3.0,Yes
+CU-10219,2021-11-28,North,Month-to-month,Bank transfer,53.0,$60.92,1.0,Yes
+CU-10296,2023-09-24,North,Month-to-month,Bank transfer,30.0,$50.90,2.0,No
+CU-10633,24 Apr 2024,East,One year,Bank transfer,66.0,$86.70,0.0,No
+CU-10044,2019-06-05,South,Two year,Card,,$79.47,2.0,No
+CU-10174,2021-12-02,North,One year,Mailed check,31.0,$18.00,1.0,No
+CU-10301,2019-04-30,East,One year,Electronic check,67.0,$94.44,0.0,No
+CU-10570,2021-09-02,West,Month-to-month,Bank transfer,46.0,$60.68,2.0,No
+CU-10387,2023-03-24,North,One year,Mailed check,61.0,$83.85,1.0,No
+CU-10139,2023-08-27,East,One year,Bank transfer,31.0,$94.32,1.0,No
+CU-10162,2023-05-31,East,Month-to-month,Bank transfer,31.0,$19.33,1.0,Yes
+CU-10581,2019-08-02,East,One year,Bank transfer,44.0,$24.11,3.0,Yes
+CU-10565,2023-06-02,West,Two year,Mailed check,19.0,$74.72,2.0,Yes
+CU-10667,2023-03-29,East,Month-to-month,Electronic check,33.0,$100.55,2.0,Yes
+CU-10463,2023-02-01,East,Month-to-month,Bank transfer,11.0,$57.65,4.0,Yes
+CU-10280,2022-07-02,WEST,Month-to-month,Electronic check,15.0,$73.78,1.0,Yes
+CU-10524,2022-08-01,South,Month-to-month,Bank transfer,25.0,$60.81,3.0,Yes
+CU-10203,2021-04-18,South,Month-to-month,Card,13.0,$107.67,1.0,Yes
+CU-10009,2020-06-17,East,One year,Electronic check,16.0,$109.58,0.0,Yes
+CU-10625,2019-06-18,North,Month-to-month,Mailed check,14.0,$60.95,1.0,No
+CU-10346,2021-10-11,South,Two year,Card,43.0,$74.34,0.0,Yes
+CU-10262,17 Jan 2019,North,Month-to-month,Bank transfer,21.0,$61.53,2.0,Yes
+CU-10270,2023-03-15,South,Month-to-month,Mailed check,70.0,$74.10,0.0,No
+CU-10390,2021-01-28,South,Month-to-month,Card,58.0,$67.76,3.0,No
+CU-10163,2019-05-28,North,One year,Electronic check,71.0,$86.41,2.0,No
+CU-10285,2023-06-30,East,One year,Mailed check,35.0,$73.64,,Yes
+CU-10573,01 Jan 2020,North,Month-to-month,Card,43.0,$57.90,3.0,Yes
+CU-10413,2019-06-27,East,Two year,Card,17.0,$113.49,2.0,No
+CU-10601,2021-12-10,East,Month-to-month,Electronic check,57.0,$18.00,2.0,No
+CU-10516,2021-02-20,NORTH,One year,Mailed check,9.0,$41.79,0.0,No
+CU-10339,19 Jun 2023,East,One year,Electronic check,58.0,$48.31,2.0,No
+CU-10318,2021-02-14,North,One year,Card,15.0,$51.69,1.0,No
+CU-10545,2022-12-19,South,Month-to-month,Mailed check,3.0,$53.07,3.0,Yes
+CU-10099,2022-05-21,East,One year,Mailed check,47.0,$58.21,3.0,No
+CU-10373,2022-07-05,North,One year,Card,61.0,$43.34,1.0,No
+CU-10291,2022-06-06,West,Month-to-month,Bank transfer,13.0,$88.32,1.0,Yes
+CU-10677,2023-08-27,West,One year,Bank transfer,51.0,$36.33,4.0,No
+CU-10477,02 Feb 2024,West,Month-to-month,Mailed check,,$103.11,1.0,Yes
+CU-10768,17 Dec 2021,South,One year,Card,40.0,$117.16,2.0,No
+CU-10315,2021-05-22, East ,One year,Card,63.0,$73.26,0.0,No
+CU-10532,2023-01-30,North,One year,Bank transfer,54.0,$70.79,2.0,No
+CU-10071,15 Jan 2022,East,Month-to-month,Bank transfer,1.0,$35.82,1.0,Yes
+CU-10166,2024-03-30,South,Month-to-month,Mailed check,59.0,$60.23,0.0,No
+CU-10161,2021-11-22,North,One year,Electronic check,24.0,$55.38,2.0,No
+CU-10130,2019-04-04,North,Two year,Card,69.0,$56.37,0.0,No
+CU-10330,20 Jan 2022,South,Month-to-month,Electronic check,11.0,$86.47,0.0,Yes
+CU-10136,2022-07-17,North,One year,Card,30.0,$61.11,2.0,No
+CU-10320,2022-03-30,North,Month-to-month,Mailed check,47.0,$73.60,0.0,No
+CU-10016,2023-10-14,East,One year,Mailed check,42.0,$70.76,0.0,No
+CU-10113,2021-04-29,South,Two year,Card,37.0,$58.06,0.0,No
+CU-10007,2020-09-28,North,Month-to-month,Bank transfer,44.0,$89.66,0.0,No
+CU-10195,2019-12-07,East,Two year,Bank transfer,12.0,$92.98,0.0,No
+CU-10500,2022-04-05,South,Month-to-month,Card,1.0,$57.27,2.0,Yes
+CU-10173,2023-12-06,West,One year,Card,18.0,$48.51,1.0,No
+CU-10294,2022-06-20,North,Two year,Mailed check,46.0,$39.15,3.0,No
+CU-10696,2024-01-24,South,Month-to-month,Card,,$66.34,2.0,Yes
+CU-10636,2020-09-20,East,Two year,Electronic check,,$69.31,1.0,No
+CU-10533,03 Sep 2020,East,Two year,Mailed check,3.0,$74.08,4.0,Yes
+CU-10067,2021-10-15,East,One year,Bank transfer,9.0,$68.60,3.0,Yes
+CU-10356,18 Oct 2023,West,One year,Card,70.0,$47.47,2.0,No
+CU-10781,2021-11-20,South,Month-to-month,Bank transfer,18.0,$102.91,1.0,yes
+CU-10204,2022-12-07,East,Month-to-month,Bank transfer,66.0,$98.47,0.0,No
+CU-10058,2019-02-15,East,Month-to-month,Mailed check,,$63.87,1.0,Yes
+CU-10689,26 Mar 2022,North,One year,Card,27.0,$86.35,2.0,No
+CU-10552,2019-04-28,South,Month-to-month,Mailed check,50.0,$37.80,2.0,Yes
+CU-10194,22 Jul 2022,West,One year,Card,5.0,$38.47,4.0,No
+CU-10304,2020-08-10,North,Month-to-month,Card,31.0,$40.41,3.0,No
+CU-10572,2020-09-19,West,Month-to-month,Bank transfer,71.0,$62.02,0.0,No
+CU-10725,2019-05-28,West,Month-to-month,Mailed check,53.0,$60.96,1.0,No
+CU-10347,2021-08-25,South,Month-to-month,Electronic check,21.0,$88.65,1.0,Yes
+CU-10199,2019-07-17,West,Two year,Card,2.0,$58.65,1.0,No
+CU-10740,2022-12-08,West,Month-to-month,Electronic check,15.0,$93.43,0.0,No
+CU-10402,2020-10-18,South,Month-to-month,-,21.0,$60.39,2.0,Yes
+CU-10003,2024-01-11,East,Month-to-month,Mailed check,68.0,$114.52,1.0,No
+CU-10645,2019-10-14,East,month to month,Electronic check,13.0,$38.32,0.0,Yes
+CU-10396,2019-04-18,East,Month-to-month,-,42.0,$31.11,0.0,No
+CU-10437,2020-07-12,West,month to month,Electronic check,34.0,$107.50,2.0,Yes
+CU-10358,2021-10-13,East,Month-to-month,Card,62.0,$87.56,2.0,Yes
+CU-10276,29 Oct 2022,North,Month-to-month,Card,61.0,$67.93,6.0,Yes
+CU-10266,2020-10-01,SOUTH,Two year,Electronic check,71.0,$101.03,3.0,No
+CU-10237,2023-10-04,NORTH,Month-to-month,Mailed check,26.0,$79.01,1.0,yes
+CU-10229,2022-06-18,South,Two year,Bank transfer,62.0,$43.27,1.0,No
+CU-10357,2021-02-09,East,Month-to-month,Electronic check,24.0,$78.18,2.0,Yes
+CU-10616,2023-11-26,East,Month-to-month,Electronic check,71.0,$92.33,0.0,No
+CU-10582,2023-09-13,North,One year,Electronic check,59.0,$74.50,2.0,No
+CU-10709,2022-03-19,South,Month-to-month,Card,47.0,$78.99,0.0,No
+CU-10373,2022-07-05,North,One year,Card,61.0,$43.34,1.0,No
+CU-10449,2023-08-03, North ,One year,Bank transfer,40.0,$18.78,1.0,No
+CU-10681,2024-04-09,North,One year,Electronic check,65.0,$77.31,4.0,No
+CU-10480,2022-08-24,West,Month-to-month,Bank transfer,50.0,$54.88,3.0,Yes
+CU-10116,2022-08-26,West,Month-to-month,Mailed check,23.0,$63.74,1.0,No
+CU-10222,2023-08-01,East,Month-to-month,Electronic check,55.0,$60.29,0.0,No
+CU-10105,2019-09-05,EAST,Month-to-month,Bank transfer,45.0,$59.61,2.0,Yes
+CU-10655,2019-02-18, West ,Two year,Mailed check,60.0,$87.13,1.0,No
+CU-10200,2023-05-15,East,Month-to-month,Bank transfer,2.0,$91.14,1.0,No
+CU-10793,2019-06-01,North,Month-to-month,Mailed check,9.0,$86.69,1.0,No
+CU-10658,2020-04-23,North,Month-to-month,Card,23.0,$55.70,2.0,No
+CU-10342,2023-11-05,West,Two year,Electronic check,38.0,$57.82,3.0,Yes
+CU-10717,2023-10-20,North,Month-to-month,Card,71.0,$25.81,2.0,No
+CU-10734,27 Aug 2023,South,One year,Bank transfer,22.0,$65.31,2.0,No
+CU-10624,2020-12-01,East,One year,Bank transfer,44.0,$69.13,3.0,Yes
+CU-10679,2024-04-12,North,Two year,Electronic check,56.0,$92.72,2.0,No
+CU-10391,2024-04-02,North,Month-to-month,Bank transfer,2.0,$67.69,1.0,No
+CU-10549,2022-03-16,North,Month-to-month,Bank transfer,5.0,$69.42,1.0,No
+CU-10371,2023-04-16,North,Month-to-month,Mailed check,26.0,$56.94,1.0,Yes
+CU-10626,2020-07-24,North,Month-to-month,Bank transfer,15.0,$43.11,1.0,Yes
+CU-10287,2023-04-24,East,Month-to-month,Mailed check,60.0,$100.75,0.0,No
+CU-10034,2019-04-06,East,Month-to-month,Card,53.0,$54.67,1.0,No
+CU-10537,12 Apr 2019,East,Two year,Bank transfer,45.0,$97.46,2.0,Yes
+CU-10464,2019-09-04,North,Month-to-month,Bank transfer,58.0,$82.37,2.0,No
+CU-10277,22 Mar 2019,South,Two year,Bank transfer,30.0,$85.30,3.0,No
+CU-10014,2024-05-07,North,Month-to-month,Mailed check,17.0,$86.25,0.0,Yes
+CU-10790,2020-10-03,East,One year,Mailed check,11.0,$71.91,3.0,No
+CU-10319,2022-09-02,West,Month-to-month,Mailed check,49.0,$39.84,2.0,No
+CU-10591,2019-03-28,East,Month-to-month,Mailed check,30.0,$87.66,1.0,Yes
+CU-10612,2022-05-26,South,Month-to-month,Bank transfer,46.0,$69.53,1.0,Yes
+CU-10098,2022-11-06,East,Month-to-month,Card,,$66.20,2.0,No
+CU-10726,2022-08-23,East,Month-to-month,Card,10.0,$72.21,2.0,Yes
+CU-10348,2023-08-27,East,Month-to-month,Electronic check,44.0,$53.30,2.0,Yes
+CU-10536,2022-01-06,EAST,One year,Bank transfer,38.0,$63.70,1.0,No
+CU-10094,2024-01-23,South,One year,Card,20.0,$56.42,2.0,Yes
+CU-10031,2020-05-01,North,month to month,Mailed check,24.0,$126.93,1.0,Yes
+CU-10708,2021-06-13, South ,One year,Card,,$76.07,3.0,No
+CU-10333,2021-07-08, NORTH ,Month-to-month,Mailed check,35.0,$110.31,2.0,Yes
+CU-10561,2020-12-03,East,Two year,Electronic check,,$72.23,2.0,No
+CU-10474,2021-06-05,North,One year,Bank transfer,53.0,$56.03,1.0,No
+CU-10175,2020-09-10,South,One year,Mailed check,,$75.69,1.0,No
+CU-10600,2021-12-31,West,Two year,Card,12.0,$116.67,2.0,Yes
+CU-10525,11 Jul 2022,SOUTH,Two year,Card,56.0,$109.11,1.0,Yes
+CU-10281,2021-07-09,North,Two year,Bank transfer,2.0,$77.17,0.0,No
+CU-10517,2022-01-28,West,Month-to-month,Bank transfer,62.0,$27.52,2.0,No
+CU-10106,2022-05-28,West,Month-to-month,Electronic check,68.0,$46.54,1.0,Yes
+CU-10267,2019-01-12,East,One year,Bank transfer,35.0,$46.39,1.0,No
+CU-10586,2023-07-23,East,Month-to-month,Electronic check,12.0,$19.35,5.0,Yes
+CU-10436,2023-11-28,East,Month-to-month,Electronic check,61.0,$77.27,1.0,No
+CU-10251,2022-09-13,South,Two year,Electronic check,,$95.94,2.0,Yes
+CU-10377,2022-09-03,North,Month-to-month,Card,49.0,$56.32,3.0,Yes
+CU-10759,2021-05-22,East,Month-to-month,Card,61.0,$30.03,3.0,No
+CU-10378,2020-01-23,South,Month-to-month,Bank transfer,13.0,$76.19,0.0,Yes
+CU-10389,2022-10-24,East,One year,Bank transfer,,,3.0,No
+CU-10543,2019-01-05,North,Month-to-month,Mailed check,67.0,$44.76,,Yes
+CU-10008,29 Jul 2022,North,Two year,Mailed check,8.0,$101.68,2.0,no
+CU-10327,2023-03-02,North,Month-to-month,Card,15.0,$78.41,0.0,Yes
+CU-10235,2022-12-28,South,Month-to-month,Card,5.0,$83.06,0.0,Yes
+CU-10012,2022-10-14,West,One year,Card,64.0,$18.00,2.0,No
+CU-10791,2020-02-15,East,One year,Electronic check,47.0,$90.42,0.0,No
+CU-10678,2023-07-05,North,Month-to-month,Bank transfer,42.0,$67.43,0.0,No
+CU-10649,2023-11-01,North,Month-to-month,Mailed check,21.0,$59.89,1.0,Yes
+CU-10700,2020-05-31,South,Two year,-,7.0,$65.13,2.0,No
+CU-10476,2023-11-15,East,Month-to-month,Electronic check,20.0,$56.50,0.0,Yes
+CU-10467,02 Dec 2021,North,Month-to-month,Card,25.0,$80.13,2.0,No
+CU-10209,2023-05-07,East,Month-to-month,Mailed check,15.0,$75.88,4.0,Yes
+CU-10281,2021-07-09,North,Two year,Bank transfer,2.0,$77.17,0.0,No
+CU-10574,04 Apr 2019,North,Month-to-month,Card,57.0,$85.93,0.0,yes
+CU-10213,2021-07-20,North,Two year,Electronic check,42.0,$41.33,,Yes
+CU-10279,2021-12-15,East,Month-to-month,Card,68.0,$113.64,3.0,
+CU-10445,2019-04-27,West,Month-to-month,Electronic check,,$81.58,1.0,Yes
+CU-10563,01 Dec 2022,South,One year,Card,2.0,$43.31,2.0,Yes
+CU-10101,2019-09-25,West,Month-to-month,Mailed check,29.0,$84.19,2.0,No
+CU-10310,2022-02-22,North,Month-to-month,-,71.0,$75.84,3.0,Yes
+CU-10422,2022-09-07,South,Month-to-month,Bank transfer,63.0,$54.06,2.0,No
+CU-10594,2022-09-29,North,Month-to-month,Bank transfer,63.0,$36.89,0.0,No
+CU-10055,2020-05-13,North,One year,Mailed check,67.0,$46.41,1.0,No
+CU-10421,2024-01-07,West,One year,Mailed check,29.0,$26.74,3.0,No
+CU-10068,2024-01-10,South,Two year,Card,48.0,$41.50,1.0,No
+CU-10041,2024-04-01,South,Month-to-month,Electronic check,43.0,$38.80,,Yes
+CU-10085,2023-09-27,North,Month-to-month,Mailed check,4.0,$102.42,3.0,Yes
+CU-10613,2023-08-30,North,Month-to-month,Bank transfer,40.0,$56.69,3.0,No
+CU-10400,2023-01-24,South,One year,Bank transfer,62.0,$55.40,,No
+CU-10668,2023-10-19,North,Month-to-month,Bank transfer,20.0,$22.53,3.0,Yes
+CU-10538,2019-10-05,East,One year,Card,44.0,$58.03,1.0,No
+CU-10427,2022-06-15,South,Month-to-month,Bank transfer,13.0,$69.70,2.0,Yes
+CU-10429,2019-05-27,South,One year,Bank transfer,50.0,$58.45,2.0,No
+CU-10417,2022-05-22,West,Two year,Bank transfer,71.0,$23.97,0.0,No
+CU-10597,2022-05-23,South,Month-to-month,Bank transfer,20.0,$42.82,3.0,Yes
+CU-10134,2022-09-17,North,Two year,Card,22.0,$91.60,2.0,No
+CU-10196,2022-01-03,South,Month-to-month,Bank transfer,48.0,$69.57,,No
+CU-10405,2022-03-15,North,Month-to-month,Card,5.0,$103.08,2.0,No
+CU-10216,2020-09-03,West,Month-to-month,Electronic check,28.0,$48.40,3.0,Yes
+CU-10284,2019-09-29,North,Month-to-month,Bank transfer,2.0,$40.24,1.0,No
+CU-10147,2021-02-11,South,Month-to-month,Bank transfer,69.0,$64.42,0.0,Yes
+CU-10336,2020-01-30,North,One year,Electronic check,17.0,$69.34,1.0,No
+CU-10466,2023-09-22,North,Month-to-month,Electronic check,25.0,$28.53,3.0,Yes
+CU-10111,2020-12-29,East,Month-to-month,Card,20.0,$65.23,1.0,Yes
+CU-10663,2022-01-10,East,Month-to-month,Electronic check,,$82.52,2.0,Yes
+CU-10707,2020-08-22,South,Two year,Bank transfer,61.0,$51.78,6.0,No
+CU-10154,2021-12-02,East,One year,Card,58.0,$25.24,1.0,No
+CU-10674,2019-08-02,South,Two year,Card,43.0,$35.03,2.0,No
+CU-10305,2023-03-14,South,One year,Mailed check,,,4.0,No
+CU-10729,2019-12-18,East,Month-to-month,Electronic check,,$93.39,2.0,No
+CU-10499,2019-05-19,North,One year,Card,17.0,$47.61,0.0,Yes
+CU-10290,2021-05-16,North,One year,Bank transfer,3.0,$81.09,1.0,Yes
+CU-10388,2023-08-13,WEST,One year,Card,35.0,$73.54,2.0,No
+CU-10359,2020-08-13,South,One year,Bank transfer,15.0,$58.02,1.0,No
+CU-10406,2024-01-20,East,One year,Mailed check,67.0,$82.72,0.0,No
+CU-10364,2023-10-26,North,Month-to-month,Electronic check,54.0,$33.41,2.0,No
+CU-10606,2024-03-17,North,Month-to-month,Mailed check,21.0,$70.53,2.0,Yes
+CU-10112,2023-11-19,North,Month-to-month,Bank transfer,47.0,$62.21,3.0,No
+CU-10102,2023-01-05,North,One year,Bank transfer,16.0,$88.00,2.0,No
+CU-10414,2024-04-12,North,Month-to-month,Card,42.0,$26.21,1.0,No
+CU-10190,2022-09-16,South,One year,Electronic check,13.0,$44.61,1.0,No
+CU-10722,2019-03-21,South,Month-to-month,Electronic check,42.0,$104.99,,No
+CU-10559,2023-04-28,West,month to month,Bank transfer,15.0,$96.04,0.0,No
+CU-10052,22 May 2020,East,Month-to-month,Card,35.0,$36.97,5.0,Yes
+CU-10028,2024-01-26,West,Two year,Card,29.0,$40.26,3.0,No
+CU-10065,2022-02-14,North,Month-to-month,Electronic check,28.0,$79.99,2.0,Yes
+CU-10019,2019-02-26,East,Month-to-month,Card,42.0,$61.19,2.0,Yes
+CU-10712,2020-10-19,West,One year,Card,31.0,$94.38,0.0,No
+CU-10308,2022-05-29,North,One year,-,45.0,$76.72,1.0,No
+CU-10386,2020-06-22,North,Month-to-month,Mailed check,31.0,$39.34,1.0,No
+CU-10354,2022-05-13,South,One year,Bank transfer,61.0,$88.49,0.0,No
+CU-10592,2020-03-23,West,Month-to-month,Bank transfer,48.0,$48.16,0.0,No
+CU-10159,2024-06-01,North,One year,Electronic check,4.0,$60.94,1.0,No
+CU-10186,2019-06-20,South,One year,Bank transfer,7.0,$105.58,2.0,Yes
+CU-10244,2021-05-21,East,One year,Bank transfer,71.0,$55.18,3.0,No
+CU-10634,2021-12-16,West,One year,Electronic check,59.0,$57.02,2.0,No
+CU-10728,2022-06-11,North,Month-to-month,Mailed check,31.0,$70.09,4.0,Yes
+CU-10157,2020-10-13,East,One year,Electronic check,71.0,$64.96,2.0,No
+CU-10126,2020-11-15,South,Month-to-month,Bank transfer,5.0,$46.31,2.0,No
+CU-10322,2021-12-21,North,Month-to-month,Electronic check,7.0,$57.81,2.0,No
+CU-10631,05 Aug 2022,East,Month-to-month,Card,37.0,$51.83,,Yes
+CU-10212,2023-04-04,South,Month-to-month,Mailed check,2.0,$29.86,1.0,Yes
+CU-10103,2019-11-12,North,Two year,Mailed check,9.0,$48.27,1.0,No
+CU-10551,2019-07-11,East,Month-to-month,Electronic check,31.0,$140.81,2.0,Yes
+CU-10520,2019-03-22,West,One year,Bank transfer,39.0,,4.0,No
+CU-10721,2023-09-25,North,Month-to-month,Mailed check,62.0,$23.74,2.0,Yes
+CU-10228,2023-04-23,South,Month-to-month,Card,,$56.81,1.0,Yes
+CU-10743,2022-11-25,North,Month-to-month,Bank transfer,3.0,$50.87,4.0,Yes
+CU-10182,2019-05-11,NORTH,Month-to-month,Card,5.0,$51.81,3.0,No
+CU-10567,2020-05-02,East,Month-to-month,Card,28.0,$95.37,,Yes
+CU-10587,2021-10-18,West,One year,Electronic check,42.0,$29.07,0.0,No
+CU-10197,2020-04-20,South,Two year,Mailed check,40.0,$38.54,0.0,No
+CU-10462,2021-02-19,South,Two year,Bank transfer,22.0,$39.60,0.0,Yes
+CU-10451,2024-03-18, North ,Month-to-month,Bank transfer,28.0,$101.09,2.0,No
+CU-10774,2021-06-01,South,Month-to-month,Bank transfer,29.0,$95.80,2.0,Yes
+CU-10724,2020-10-09,West,One year,Mailed check,22.0,$90.29,4.0,No
+CU-10486,2022-03-05,North,Two year,Bank transfer,24.0,$81.05,2.0,Yes
+CU-10050,2020-01-15,South,month to month,Bank transfer,28.0,$84.72,1.0,No
+CU-10415,2019-10-13,West,Month-to-month,Mailed check,33.0,$95.93,1.0,Yes
+CU-10366,2022-12-27,South,Month-to-month,Mailed check,,$26.05,0.0,No
+CU-10534,2020-04-22,West,Month-to-month,-,,$94.46,2.0,Yes
+CU-10234,19 Nov 2020,West,Two year,Bank transfer,9.0,$39.15,2.0,No
+CU-10489,2021-09-23,South,Month-to-month,Mailed check,37.0,$69.76,3.0,Yes
+CU-10401,2019-08-26,South,One year,Bank transfer,60.0,$79.21,0.0,No
+CU-10438,2020-03-22,East,Month-to-month,Card,13.0,$58.14,2.0,Yes
+CU-10527,2019-07-02,SOUTH,Two year,Mailed check,59.0,$34.86,3.0,No
+CU-10368,2022-09-11,North,Two year,Electronic check,,$51.87,0.0,No
+CU-10151,2021-08-11,SOUTH,Month-to-month,Bank transfer,63.0,$69.96,0.0,No
+CU-10766,2019-10-30,North,Month-to-month,Mailed check,36.0,$70.95,1.0,No
+CU-10764,2019-10-04,NORTH,One year,Electronic check,69.0,$81.52,1.0,No
+CU-10029,2019-04-05,North,Month-to-month,Electronic check,18.0,$62.40,2.0,Yes
+CU-10238,2024-05-11,East,Month-to-month,Card,29.0,$56.44,2.0,Yes
+CU-10799,28 Mar 2024,South,Month-to-month,Mailed check,51.0,$120.72,2.0,Yes
+CU-10323,2022-04-29,South,Month-to-month,Card,39.0,$56.59,1.0,No
+CU-10756,2021-05-06,South,One year,Mailed check,58.0,$18.00,1.0,No
+CU-10686,2023-11-16,East,Month-to-month,Card,40.0,$43.17,1.0,No
+CU-10379,2024-01-16,North,Month-to-month,Electronic check,7.0,$71.94,2.0,Yes
+CU-10558,2021-10-28, West ,Month-to-month,Bank transfer,53.0,$64.41,0.0,No
+CU-10515,24 Feb 2023,West,One year,Card,52.0,$91.01,1.0,No
+CU-10030,2021-06-30,North,Month-to-month,Card,48.0,$41.89,1.0,No
+CU-10787,2023-01-21,East,Month-to-month,Card,25.0,$136.19,2.0,Yes
+CU-10350,2023-06-25,West,Month-to-month,Card,27.0,$131.20,1.0,Yes
+CU-10761,2023-11-23,South,Month-to-month,Card,51.0,$58.17,2.0,No
+CU-10609,2019-06-23,South,Month-to-month,Card,30.0,$75.79,1.0,No
+CU-10051,2020-08-12,South,One year,Mailed check,12.0,$60.50,0.0,No
+CU-10507,2021-08-10,North,One year,Electronic check,60.0,$52.63,3.0,No
+CU-10036,2024-01-05,West,One year,Electronic check,26.0,$18.00,0.0,No
+CU-10078,2021-01-17,West,Month-to-month,Electronic check,10.0,$64.97,1.0,Yes
+CU-10013,2021-08-31,South,Month-to-month,Mailed check,26.0,$58.71,1.0,No
+CU-10058,2019-02-15,East,Month-to-month,Mailed check,,$63.87,1.0,Yes
+CU-10575,2019-01-11,East,One year,-,44.0,$30.40,2.0,No
+CU-10233,2019-01-02,West,One year,Bank transfer,47.0,$89.79,1.0,No
+CU-10617,2024-05-23,East,Two year,Mailed check,68.0,$86.83,3.0,No
+CU-10695,2019-03-16,East,Month-to-month,Mailed check,47.0,$98.41,1.0,No
+CU-10412,2024-02-13,North,Month-to-month,Electronic check,,$39.88,4.0,No
+CU-10478,2024-05-25,North,Month-to-month,Electronic check,43.0,$66.93,1.0,No
+CU-10193,2022-07-24,South,Two year,Card,4.0,$55.16,2.0,Yes
+CU-10384,2020-05-20,South,Two year,Mailed check,2.0,$77.45,0.0,No
+CU-10404,2019-10-10,South,One year,Bank transfer,55.0,$57.37,5.0,No
+CU-10590,2023-05-21,South,One year,Bank transfer,8.0,$45.34,3.0,No
+CU-10045,2020-01-16,South,One year,Card,37.0,$78.26,1.0,No
+CU-10487,2021-01-05,South,Month-to-month,Electronic check,67.0,$69.82,1.0,No
+CU-10024,2019-12-15,North,Month-to-month,Bank transfer,37.0,$64.20,2.0,No
+CU-10471,2024-03-07,East,Month-to-month,Electronic check,61.0,$43.15,2.0,Yes
+CU-10256,2023-04-04,West,Month-to-month,Mailed check,9.0,$124.52,4.0,Yes
+CU-10560,2023-04-14,East,One year,Bank transfer,8.0,$18.00,0.0,No
+CU-10702,2020-04-14,East,One year,Card,31.0,$66.72,2.0,No
+CU-10738,2022-02-07,North,month to month,Electronic check,12.0,$67.82,1.0,No
+CU-10491,2019-03-28,West,One year,Bank transfer,58.0,$30.43,2.0,
+CU-10547,2020-04-12,North,Month-to-month,Mailed check,10.0,$64.28,5.0,Yes
+CU-10246,24 May 2019, West ,Month-to-month,Bank transfer,39.0,$59.27,2.0,
+CU-10122,2022-07-21,South,One year,Card,,$67.10,1.0,No
+CU-10578,2020-05-21, South ,Two year,Mailed check,28.0,$104.03,2.0,No
+CU-10206,2023-03-23,NORTH,Month-to-month,Mailed check,38.0,$97.57,1.0,Yes
+CU-10176,2021-07-20,West,Two year,Electronic check,,$99.22,1.0,No
+CU-10670,2021-12-18,North,Two year,Card,63.0,$67.03,2.0,No
+CU-10000,2020-10-13,NORTH,Month-to-month,Electronic check,65.0,$46.99,1.0,no
+CU-10226,2023-02-07,North,Month-to-month,Card,58.0,$70.87,1.0,Yes
+CU-10769,2019-09-08,South,One year,Card,45.0,$44.84,5.0,No
+CU-10249,2023-10-28,West,Two year,Bank transfer,,$59.44,0.0,Yes
+CU-10469,2022-02-22,East,Month-to-month,Bank transfer,26.0,$62.94,2.0,Yes
+CU-10108,2019-06-23,West,Two year,Electronic check,5.0,$65.25,3.0,No
+CU-10426,2022-09-23,South,Month-to-month,-,57.0,$110.69,2.0,Yes
+CU-10005,2019-12-20,North,Two year,Card,17.0,$78.89,0.0,No
+CU-10260,19 Jan 2023,East,Two year,Mailed check,16.0,$42.91,0.0,No
+CU-10762,05 Jun 2024,South,Month-to-month,Mailed check,68.0,$69.84,2.0,No
+CU-10313,22 Aug 2021,South,Two year,Electronic check,65.0,$108.95,1.0,No
+CU-10596,2022-12-12,East,One year,Card,50.0,$113.07,1.0,No
+CU-10059,2021-01-30,West,month to month,Card,49.0,$18.00,0.0,No
+CU-10345,27 Jun 2020,West,Two year,Bank transfer,55.0,$95.33,1.0,No
+CU-10047,2019-05-02,North,Month-to-month,Mailed check,49.0,$88.94,1.0,yes
+CU-10706,2020-01-10,North,One year,Card,52.0,$39.44,3.0,No
+CU-10302,2021-05-18,West,Month-to-month,Electronic check,18.0,$110.79,2.0,Yes
+CU-10714,2023-06-17,North,Month-to-month,Mailed check,12.0,$85.08,2.0,Yes
+CU-10632,2023-01-18,East,Month-to-month,Mailed check,21.0,$65.75,3.0,No
+CU-10286,2019-06-23,North,Month-to-month,Card,32.0,$76.90,2.0,No
+CU-10730,2022-11-20,West,Two year,Bank transfer,37.0,$66.17,0.0,No
+CU-10692,2020-11-10,East,Month-to-month,Bank transfer,62.0,$100.06,3.0,No
+CU-10312,2020-05-29,East,Month-to-month,Electronic check,44.0,$84.04,2.0,Yes
+CU-10788,2019-06-12,South,Month-to-month,Mailed check,60.0,$83.00,1.0,Yes
+CU-10786,2020-12-05,North,Month-to-month,Card,71.0,$93.88,1.0,No
+CU-10675,2021-02-14,North,Month-to-month,Mailed check,9.0,$73.78,1.0,No
+CU-10459,2020-11-07,East,Two year,Mailed check,65.0,$63.74,0.0,No
+CU-10710,2022-04-26,South,Month-to-month,Card,51.0,$69.53,3.0,Yes
+CU-10460,2021-09-02,East,Two year,Electronic check,35.0,$64.80,2.0,No
+CU-10383,2023-11-19,North,One year,Mailed check,,$77.42,4.0,Yes
+CU-10017,2022-02-20,West,Month-to-month,Card,34.0,$59.60,4.0,Yes
+CU-10651,2020-02-26,West,Month-to-month,Bank transfer,11.0,$81.48,1.0,Yes
+CU-10042,2022-05-02,East,Month-to-month,Electronic check,17.0,$66.97,2.0,Yes
+CU-10713,2020-11-15,West,One year,Bank transfer,45.0,$65.74,2.0,No
+CU-10748,2020-08-13,South,Month-to-month,Electronic check,8.0,$31.10,2.0,No
+CU-10720,2022-07-31,South,Month-to-month,Bank transfer,3.0,$118.99,3.0,Yes
+CU-10778,2023-08-07,North,Month-to-month,Mailed check,15.0,$85.92,2.0,No
+CU-10511,2021-09-04, NORTH ,Month-to-month,Bank transfer,9.0,$108.21,0.0,Yes
+CU-10076,2021-02-23,West,Month-to-month,Card,11.0,$86.83,2.0,Yes
+CU-10141,2021-07-22,South,Month-to-month,Bank transfer,11.0,$93.64,1.0,No
+CU-10767,2021-02-26,North,One year,Bank transfer,63.0,$87.29,2.0,No
+CU-10585,2021-08-06,South,One year,Bank transfer,47.0,$49.32,3.0,No
+CU-10684,2023-10-10,North,Two year,Mailed check,52.0,$90.50,2.0,No
+CU-10152,2020-07-31,South,Month-to-month,Mailed check,21.0,$78.48,1.0,No
+CU-10032,2020-05-27,NORTH,Month-to-month,Bank transfer,,$57.90,2.0,Yes
+CU-10015,2024-03-05,North,One year,Electronic check,23.0,$77.08,0.0,
+CU-10435,2022-06-18,East,Two year,Bank transfer,19.0,$59.81,1.0,No
+CU-10498,2023-11-21,East,One year,Card,62.0,$99.95,0.0,No
+CU-10619,2021-08-22,West,Month-to-month,Bank transfer,19.0,"$9,999.00",0.0,No
+CU-10505,2020-03-02,North,Two year,Bank transfer,19.0,$64.66,1.0,Yes
+CU-10403,2021-01-10,East,Month-to-month,Card,2.0,$57.04,1.0,No
+CU-10659,2019-10-17,West,Month-to-month,Card,6.0,$65.18,1.0,Yes
+CU-10450,25 Apr 2020,SOUTH,One year,Bank transfer,31.0,$44.35,1.0,No
+CU-10035,27 Aug 2019,East,Month-to-month,Mailed check,30.0,$42.13,2.0,No
+CU-10225,2023-01-11,North,One year,Card,25.0,$75.90,4.0,No
+CU-10172,2022-05-10,North,Month-to-month,Electronic check,52.0,$98.06,1.0,Yes
+CU-10241,2023-10-15,South,Month-to-month,-,26.0,$78.86,1.0,No
+CU-10529,2020-06-10,South,One year,Electronic check,29.0,$97.64,1.0,yes
+CU-10343,2024-03-23,North,One year,Card,7.0,$97.24,3.0,No
+CU-10156,2024-04-29,East,Month-to-month,Mailed check,3.0,$82.26,2.0,Yes
+CU-10752,2020-05-24,East,Month-to-month,-,3.0,$96.59,1.0,Yes
+CU-10715,2019-10-15,South,Month-to-month,Electronic check,56.0,$99.75,1.0,No
+CU-10718,2020-10-14,NORTH,Two year,Electronic check,65.0,$70.07,1.0,No
+CU-10506,2019-08-21,East,One year,Card,36.0,$51.27,4.0,No
+CU-10794,2019-09-13,West,Month-to-month,Mailed check,38.0,$64.12,1.0,No
+CU-10555,2021-09-17,West,Two year,Bank transfer,62.0,$44.36,0.0,No
+CU-10215,2020-05-27,South,Month-to-month,Electronic check,58.0,$39.80,2.0,Yes
+CU-10208,2024-06-19,West,Month-to-month,Card,45.0,$97.35,1.0,Yes
+CU-10064,2022-11-26,South,One year,Card,56.0,$69.63,2.0,No
+CU-10010,2020-04-19,East,Month-to-month,Electronic check,38.0,$59.68,2.0,No
+CU-10623,27 Dec 2020,East,Month-to-month,Electronic check,2.0,$66.84,2.0,Yes
+CU-10796,2023-04-27,East,Month-to-month,Card,28.0,$73.74,5.0,Yes
+CU-10178,2022-02-03,North,month to month,Card,2.0,$54.91,1.0,No
+CU-10252,2023-11-26,East,Two year,Mailed check,,$57.57,1.0,No
+CU-10605,2021-10-03,South,Month-to-month,Mailed check,,$75.60,1.0,No
+CU-10603,2019-03-05,North,Month-to-month,Bank transfer,55.0,$81.33,1.0,No
+CU-10261,2023-10-09,South,Two year,Electronic check,63.0,$72.73,0.0,No
+CU-10100,2023-06-07,North,Month-to-month,Card,1.0,$77.95,2.0,Yes
+CU-10167,2021-01-06,NORTH,Two year,Bank transfer,48.0,$73.87,2.0,No
+CU-10577,2022-04-30,South,Two year,Electronic check,44.0,$55.34,3.0,No
+CU-10314,2021-01-06,East,month to month,Mailed check,7.0,$67.04,0.0,No
+CU-10518,2021-09-19,North,One year,Bank transfer,18.0,$42.94,1.0,Yes
+CU-10705,2020-04-24,South,Month-to-month,Electronic check,29.0,$78.55,1.0,No
+CU-10661,2020-09-17,West,Month-to-month,Mailed check,23.0,$62.98,2.0,Yes
+CU-10644,2019-05-30,North,Month-to-month,Bank transfer,30.0,$65.80,0.0,Yes
+CU-10446,2021-05-19,East,Two year,Bank transfer,62.0,$88.44,0.0,No
+CU-10751,2020-11-07,South,Month-to-month,Mailed check,65.0,$73.78,0.0,No
+CU-10367,2020-10-22,East,Month-to-month,Mailed check,18.0,$44.25,2.0,Yes
+CU-10145,2019-08-27,East,Two year,Card,46.0,$46.60,1.0,No
+CU-10362,2019-08-21,South,Month-to-month,Bank transfer,67.0,$63.32,1.0,Yes
+CU-10660,2022-01-23,South,Month-to-month,Card,39.0,$36.49,2.0,No
+CU-10716,2019-12-29,South,Two year,-,48.0,$76.44,0.0,No
+CU-10745,2023-01-03,South,One year,Bank transfer,57.0,$18.00,1.0,No
+CU-10321,2023-01-26,West,Month-to-month,Mailed check,,$93.27,2.0,Yes
+CU-10185,14 Mar 2023,North,One year,Electronic check,22.0,$52.23,2.0,Yes
+CU-10653,2022-03-04,East,Two year,Bank transfer,,$104.38,,No
+CU-10132,2022-10-23,South,Month-to-month,Bank transfer,61.0,$73.99,2.0,No
+CU-10630,21 Aug 2020,South,Two year,Card,,$28.06,4.0,Yes
+CU-10119,2022-03-16,North,Month-to-month,Electronic check,67.0,$66.74,2.0,Yes
+CU-10795,2021-01-16,North,One year,Electronic check,28.0,$60.52,,No
+CU-10038,26 Aug 2020,East,Two year,Bank transfer,48.0,$75.29,2.0,Yes
+CU-10493,2019-03-02,North,Two year,Electronic check,19.0,$63.22,0.0,Yes
+CU-10744,2020-08-24,South,One year,Electronic check,67.0,$71.24,3.0,No
+CU-10338,05 Aug 2020,South,Month-to-month,Mailed check,14.0,$57.04,1.0,Yes
+CU-10084,2023-08-02,North,Month-to-month,Mailed check,62.0,$66.85,4.0,No
+CU-10224,2023-04-14,East,Month-to-month,-,48.0,$42.62,,Yes
+CU-10019,2019-02-26,East,Month-to-month,Card,42.0,$61.19,2.0,Yes
+CU-10072,2023-09-23,West,Month-to-month,Electronic check,67.0,$58.94,2.0,Yes
+CU-10418,2024-06-21,West,Two year,Card,15.0,$60.79,2.0,No
+CU-10075,04 Feb 2021,NORTH,One year,Card,57.0,$80.32,0.0,No
+CU-10380,2020-12-20,East,Two year,Bank transfer,12.0,$71.24,3.0,Yes
+CU-10385,19 Sep 2023,West,Month-to-month,Electronic check,53.0,$61.70,1.0,No
+CU-10452,2022-05-21,North,One year,Mailed check,34.0,$76.69,1.0,No
+CU-10264,2023-08-31,South,Two year,Card,68.0,$81.68,1.0,No
+CU-10040,2024-01-24,West,Month-to-month,Card,46.0,$67.96,3.0,Yes
+CU-10428,2019-05-30,North,Month-to-month,Card,43.0,$61.07,1.0,No
+CU-10160,2022-02-23,East,month to month,Card,,$64.31,2.0,Yes
+CU-10110,2019-09-14,South,Month-to-month,Card,5.0,$119.29,0.0,Yes
+CU-10303,2020-04-16,West,Month-to-month,Bank transfer,60.0,$96.52,1.0,No
+CU-10772,2020-07-16, East ,Month-to-month,Mailed check,,$113.94,2.0,Yes
+CU-10048,05 Aug 2019,EAST,Month-to-month,Mailed check,,$57.06,3.0,No
+CU-10509,2023-03-29,East,Month-to-month,Electronic check,57.0,$74.15,1.0,No
+CU-10018,2019-04-19,West,Two year,Bank transfer,3.0,$52.64,3.0,No
+CU-10043,2019-09-22,South,Month-to-month,Mailed check,8.0,$76.45,2.0,Yes
+CU-10273,2020-08-07,North,Month-to-month,Bank transfer,6.0,$45.39,2.0,No
+CU-10443,2020-03-15,North,One year,Card,36.0,$91.36,0.0,No
+CU-10090,2023-02-05,West,Month-to-month,Card,32.0,$81.70,2.0,Yes
+CU-10275,2021-12-09,East,Month-to-month,Card,52.0,$77.85,2.0,Yes
+CU-10672,2024-05-12,North,Month-to-month,Mailed check,61.0,$53.48,1.0,no
+CU-10114,23 Apr 2020,WEST,One year,Mailed check,43.0,$112.61,4.0,No
+CU-10328,2021-07-18,South,One year,Card,42.0,$75.38,2.0,No
+CU-10580,19 May 2019,East,One year,Bank transfer,13.0,$91.68,3.0,Yes
+CU-10465,2023-09-27,East,Month-to-month,Bank transfer,28.0,$37.22,2.0,Yes
+CU-10727,2019-03-13,South,One year,Electronic check,58.0,$95.19,1.0,No
+CU-10131,2019-09-17,North,Month-to-month,Bank transfer,,$23.28,1.0,No
+CU-10001,2024-02-10,South,Month-to-month,Card,3.0,$108.79,1.0,Yes
+CU-10699,2022-05-23,South,Month-to-month,Mailed check,47.0,$92.92,2.0,Yes
+CU-10227,2020-05-27,South,Month-to-month,Card,13.0,$72.21,0.0,Yes
+CU-10690,2021-07-12,West,month to month,Electronic check,8.0,,4.0,Yes
+CU-10693,2021-10-14,West,Two year,Electronic check,57.0,$72.68,1.0,No
+CU-10133,2024-03-04,North,One year,Bank transfer,64.0,$69.49,4.0,No
+CU-10735,2020-12-01,North,One year,Card,17.0,$100.90,2.0,No
+CU-10248,2024-06-02,North,Two year,Mailed check,37.0,$103.26,2.0,No
+CU-10283,2019-02-14,South,Month-to-month,Electronic check,30.0,,3.0,No
+CU-10496,2023-04-15,North,Month-to-month,Mailed check,10.0,$18.00,1.0,No
+CU-10680,13 May 2022,West,Month-to-month,Electronic check,32.0,$62.61,0.0,No
+CU-10335,2021-04-27,East,One year,Card,49.0,$87.21,4.0,No
+CU-10439,2022-01-11,East,Month-to-month,Mailed check,41.0,$73.31,1.0,No
+CU-10263,2022-05-05,South,Month-to-month,Mailed check,58.0,"$9,999.00",,No
+CU-10142,2021-05-27,East,Month-to-month,Card,64.0,$93.10,3.0,No
+CU-10245,2019-10-21,East,Month-to-month,-,25.0,$39.64,4.0,Yes
+CU-10027,2022-01-27,East,Two year,Mailed check,7.0,$42.85,1.0,Yes
+CU-10441,2022-11-05,North,Month-to-month,Mailed check,28.0,$81.40,1.0,No
+CU-10138,02 Mar 2021,North,Two year,Bank transfer,66.0,$24.41,4.0,No
+CU-10363,2019-03-14,North,Two year,Electronic check,27.0,$39.00,5.0,Yes
+CU-10089,2023-03-18,North,Month-to-month,Bank transfer,,$49.42,3.0,No
+CU-10023,2021-03-17,North,Month-to-month,-,49.0,$33.00,0.0,No
+CU-10608,2019-01-27,South,Month-to-month,Card,29.0,$51.79,2.0,Yes
+CU-10079,2020-02-23,East,month to month,Mailed check,39.0,$35.35,1.0,No
+CU-10125,2021-01-06,NORTH,One year,Bank transfer,38.0,$63.34,3.0,No
+CU-10704,2021-07-16,West,Two year,Mailed check,26.0,$76.54,2.0,No
+CU-10242,2019-08-29,East,month to month,Card,64.0,$38.58,1.0,No
+CU-10370,2023-12-02,East,Two year,Electronic check,10.0,$73.39,1.0,No
+CU-10683,2020-01-08,North,month to month,Card,30.0,$61.26,1.0,No
+CU-10326,2019-09-02,North,Month-to-month,Electronic check,68.0,$55.11,5.0,Yes
+CU-10579,2022-11-08,West,Two year,Electronic check,,$39.44,4.0,No
+CU-10657,2022-10-02,South,One year,Electronic check,,,3.0,No
+CU-10504,2023-12-25,NORTH,Two year,Mailed check,59.0,$61.12,2.0,No
+CU-10408,2021-11-18,East,Two year,Electronic check,45.0,$38.17,3.0,No
+CU-10123,23 Jan 2019,North,One year,Card,18.0,$106.39,1.0,No
+CU-10081,2021-02-28,West,Two year,Bank transfer,38.0,,2.0,No
+CU-10468,2024-03-16,South,Month-to-month,-,52.0,$66.51,2.0,No
+CU-10231,2023-01-10,North,Month-to-month,Electronic check,30.0,$56.77,7.0,Yes
+CU-10501,2023-03-07,South,Month-to-month,Electronic check,20.0,$31.24,3.0,Yes
+CU-10037,2022-11-14,East,Month-to-month,Card,23.0,$61.70,0.0,Yes
+CU-10140,2023-12-05,South,Month-to-month,Mailed check,71.0,$72.06,4.0,No
+CU-10546,06 Jun 2022,North,Two year,Bank transfer,13.0,$68.14,2.0,Yes
+CU-10637,2019-06-25,West,One year,Electronic check,35.0,$48.09,2.0,Yes
+CU-10236,2024-03-27,East,Month-to-month,Mailed check,38.0,$56.49,1.0,No
+CU-10416,2023-12-03,West,Month-to-month,Bank transfer,52.0,$85.81,0.0,
+CU-10765,2020-11-22,South,Two year,Bank transfer,1.0,$94.57,3.0,No
+CU-10688,2024-06-07,South,Month-to-month,Mailed check,49.0,$87.77,1.0,Yes
+CU-10604,2021-08-24,South,month to month,Electronic check,29.0,$30.31,1.0,Yes
+CU-10621,2020-01-08, East ,Month-to-month,Card,55.0,$83.58,0.0,No
+CU-10792,2020-02-25,West,Month-to-month,Electronic check,25.0,$59.69,1.0,No
+CU-10583,2022-02-14,North,Month-to-month,Electronic check,3.0,$62.96,1.0,Yes
+CU-10673,2020-02-02,East,Two year,Bank transfer,63.0,$68.02,1.0,No
+CU-10332,2019-09-24, West ,Month-to-month,Card,46.0,$71.55,2.0,Yes
+CU-10269,2020-02-26,South,Month-to-month,Bank transfer,25.0,$56.71,2.0,Yes
+CU-10337,2019-10-22,East,Two year,Mailed check,33.0,$57.03,0.0,Yes
+CU-10091,2023-03-05,North,Two year,Card,56.0,$47.85,2.0,No
+CU-10080,2023-11-02,West,Month-to-month,Electronic check,30.0,$82.50,0.0,Yes
+CU-10703,2021-12-07,South,Month-to-month,Card,5.0,$65.61,1.0,Yes

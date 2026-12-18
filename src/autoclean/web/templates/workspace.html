@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }}: AutoClean AI{% endblock %}
+{% block body_class %}page-workspace{% endblock %}
+
+{% block main %}
+<div class="ws" data-project-id="{{ project.id }}">
+  <header class="ws-head">
+    <div>
+      <h1 class="ws-title">{{ project.name }}</h1>
+      <p class="ws-meta" data-meta>Loading…</p>
+    </div>
+    <div class="ws-actions">
+      <a class="btn btn-quiet" data-report-link hidden href="{{ url_for('pages.report', project_id=project.id) }}" target="_blank" rel="noopener">Open full report</a>
+    </div>
+  </header>
+
+  <nav class="stepper" aria-label="Steps">
+    <ol>
+      <li><button type="button" data-step="explore"><span class="step-n">1</span>Explore</button></li>
+      <li><button type="button" data-step="clean"><span class="step-n">2</span>Clean</button></li>
+      <li><button type="button" data-step="model"><span class="step-n">3</span>Model</button></li>
+      <li><button type="button" data-step="export"><span class="step-n">4</span>Export</button></li>
+    </ol>
+  </nav>
+
+  <div class="job" data-job hidden role="status" aria-live="polite">
+    <div class="meter-track"><div class="meter-fill" data-job-fill></div></div>
+    <p data-job-message>Working…</p>
+  </div>
+  <div class="alert alert-error" data-error hidden role="alert"></div>
+
+  <section class="ws-panel" data-panel="records" hidden aria-labelledby="records-title">
+    <h2 id="records-title">Which records should become rows?</h2>
+    <p class="lede">This file has more than one list of repeating items. Pick the one you want to analyse; nested fields become columns.</p>
+    <div class="record-options" data-record-options></div>
+  </section>
+
+  <section class="ws-panel" data-panel="explore" hidden aria-labelledby="explore-title">
+    <div class="panel-head">
+      <div>
+        <h2 id="explore-title">The data as uploaded</h2>
+        <p class="lede">Read this first: it explains every suggestion in the next step.</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-goto="clean">Review the fixes</button>
+    </div>
+    <h3 class="ac-section-title">First rows</h3>
+    <div class="sheet-wrap" data-preview="raw"></div>
+    <div class="fragment" data-fragment="eda-raw"></div>
+  </section>
+
+  <section class="ws-panel" data-panel="clean" hidden aria-labelledby="clean-title">
+    <div class="panel-head">
+      <div>
+        <h2 id="clean-title">Review the fixes</h2>
+        <p class="lede">Each card is one step. Untick what you don’t want, pick another method if you prefer, then apply. Steps run top to bottom on the original upload, so you can change your mind and apply again.</p>
+      </div>
+    </div>
+    <div class="advice" data-advice></div>
+    <div class="clean-layout">
+      <div class="fixes" data-fixes></div>
+      <aside class="plan-bar" aria-label="Apply the selected steps">
+        <p class="plan-count" data-selected-count>0 steps selected</p>
+        <button type="button" class="btn btn-primary" data-apply disabled>Apply selected steps</button>
+        <div class="plan-tools">
+          <button type="button" class="link-button" data-select="all">Select all</button>
+          <button type="button" class="link-button" data-select="none">Clear</button>
+        </div>
+        <button type="button" class="link-button" data-regenerate>Check the data again</button>
+      </aside>
+    </div>
+
+    <div class="clean-result" data-clean-result hidden>
+      <div class="panel-head">
+        <h2>What changed</h2>
+        <button type="button" class="btn btn-primary" data-goto="model">Continue to modelling</button>
+      </div>
+      <div class="fragment" data-fragment="cleaning"></div>
+      <h3 class="ac-section-title">First rows after cleaning</h3>
+      <div class="sheet-wrap" data-preview="clean"></div>
+      <details class="profile-details" data-clean-profile>
+        <summary>Show the full profile of the cleaned data</summary>
+        <div class="fragment" data-fragment="eda-clean"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="ws-panel" data-panel="model" hidden aria-labelledby="model-title">
+    <div class="panel-head">
+      <div>
+        <h2 id="model-title">Train a baseline model</h2>
+        <p class="lede">Pick the column you want to predict. AutoClean proposes how to prepare every other column; adjust it, then compare models on data they have not seen.</p>
+      </div>
+    </div>
+    <div class="target-picker">
+      <label for="target-select">Column to predict</label>
+      <div class="inline">
+        <select id="target-select" data-target></select>
+        <button type="button" class="btn btn-primary" data-build-plan>Plan the preparation</button>
+      </div>
+      <p class="hint" data-target-reason></p>
+    </div>
+
+    <div class="ml-plan" data-ml-plan hidden>
+      <h3 class="ac-section-title">How each column will be prepared</h3>
+      <div class="advice" data-ml-notes></div>
+      <div class="scroll-x">
+        <table class="data-table plan-table">
+          <thead>
+            <tr>
+              <th scope="col">Column</th>
+              <th scope="col">Use</th>
+              <th scope="col">Signal</th>
+              <th scope="col">Missing values</th>
+              <th scope="col">Encoding</th>
+              <th scope="col">Scaling</th>
+              <th scope="col">Why</th>
+            </tr>
+          </thead>
+          <tbody data-plan-rows></tbody>
+        </table>
+      </div>
+      <div class="train-options">
+        <fieldset>
+          <legend>Models to compare</legend>
+          <div class="model-checks" data-model-checks></div>
+        </fieldset>
+        <label class="field">Rows held out for testing
+          <select data-test-size>
+            <option value="0.2">20%</option>
+            <option value="0.25">25%</option>
+            <option value="0.3">30%</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary" data-train>Train and compare</button>
+      </div>
+    </div>
+
+    <div class="ws-training" data-training hidden>
+      <h3 class="ac-section-title">Results</h3>
+      <div class="fragment" data-fragment="training"></div>
+    </div>
+  </section>
+
+  <section class="ws-panel" data-panel="export" hidden aria-labelledby="export-title">
+    <h2 id="export-title">Take it with you</h2>
+    <p class="lede">Everything is generated from the steps you approved, so you can repeat them on next month’s file.</p>
+    <ul class="downloads" data-downloads></ul>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('pages.asset', name='report.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/workspace.js') }}"></script>
+{% endblock %}

@@ -25,8 +25,8 @@ MAX_EXAMPLES = 5
 _MAX_TEXT = 80
 
 
-def _fmt(value: object) -> str | None:
-    """Canonical text form used both to compare values and to show them."""
+def _fmt(value: object, digits: int = 12) -> str | None:
+    """Canonical text form used to compare values (and, rounded, to show them)."""
     if is_missing(value):
         return None
     if isinstance(value, (bool, np.bool_)):
@@ -35,11 +35,17 @@ def _fmt(value: object) -> str | None:
         return str(int(value))
     if isinstance(value, (float, np.floating)):
         number = float(value)
-        return str(int(number)) if number.is_integer() and abs(number) < 1e15 else repr(number)
+        if number.is_integer() and abs(number) < 1e15:
+            return str(int(number))
+        return f"{number:.{digits}g}"
     if isinstance(value, pd.Timestamp):
-        return value.isoformat()
+        return value.date().isoformat() if value == value.normalize() else value.isoformat(sep=" ")
     text = str(value)
     return text if len(text) <= _MAX_TEXT else text[: _MAX_TEXT - 1] + "…"
+
+
+def _show(value: object) -> str | None:
+    return _fmt(value, digits=6)
 
 
 def _same_number(before: str, after: str) -> bool:
@@ -115,11 +121,13 @@ def _diff(
                 kind = "changed"
             if len(result.examples) < MAX_EXAMPLES:
                 result.examples.append(
-                    ChangeExample(row=int(row) + 1, before=b, after=a, kind=kind)
+                    ChangeExample(
+                        row=int(row) + 1, before=_show(b_raw), after=_show(a_raw), kind=kind
+                    )
                 )
 
     for row in removed_rows[: max(0, MAX_EXAMPLES - len(result.examples))]:
-        value = _fmt(before.at[row, column]) if column and column in before.columns else None
+        value = _show(before.at[row, column]) if column and column in before.columns else None
         result.examples.append(ChangeExample(row=int(row) + 1, before=value, kind="removed"))
 
     result.message = _message(op, step, before, after, result)
