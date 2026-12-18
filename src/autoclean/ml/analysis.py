@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_selection import mutual_info_classif, mutual_info_regression
 
-from autoclean.cleaning.ops import is_number, parse_number
+from autoclean.cleaning.ops import is_number, numbers_from_text
 from autoclean.ml.models import TargetSuggestion, TaskType
 from autoclean.profiling import DatasetProfile
 
@@ -91,7 +91,7 @@ def _encode_for_mi(series: pd.Series) -> tuple[np.ndarray, bool]:
     if is_number(series):
         values = series.astype("float64")
         return values.fillna(values.median()).fillna(0).to_numpy(), False
-    parsed = series.map(parse_number)
+    parsed = numbers_from_text(series)
     if parsed.notna().mean() > 0.9:
         return parsed.fillna(parsed.median()).fillna(0).to_numpy(dtype="float64"), False
     codes = series.map(lambda v: str(v)).astype("category").cat.codes
@@ -120,7 +120,7 @@ def feature_importance(
                 y = y_raw.map(str).astype("category").cat.codes.to_numpy()
                 scores = mutual_info_classif(X, y, discrete_features=discrete, random_state=0)
             else:
-                y = pd.to_numeric(y_raw.map(parse_number), errors="coerce").to_numpy(
+                y = pd.to_numeric(numbers_from_text(y_raw), errors="coerce").to_numpy(
                     dtype="float64"
                 )
                 mask = np.isfinite(y)

@@ -85,6 +85,10 @@ class MapParams(_Params):
         return self
 
 
+class NumberParams(_Params):
+    decimal: Literal[".", ","] = "."
+
+
 class DatetimeParams(_Params):
     unit: Literal["s", "ms"] | None = None
     dayfirst: bool = False
@@ -165,8 +169,8 @@ OPERATIONS: dict[str, Operation] = {
         _op("strip_whitespace", "Trim whitespace", "whitespace", "column", TEXT, NoParams, ops.strip_whitespace),
         _op("change_case", "Change text case", "labels", "column", TEXT, CaseParams, ops.change_case),
         _op("map_values", "Standardize labels", "labels", "column", TEXT, MapParams, ops.map_values),
-        _op("to_numeric", "Convert to number", "types", "column", TEXT, NoParams, ops.to_numeric),
-        _op("to_integer", "Convert to whole number", "types", "column", frozenset({"text", "numeric"}), NoParams, ops.to_integer),
+        _op("to_numeric", "Convert to number", "types", "column", TEXT, NumberParams, ops.to_numeric),
+        _op("to_integer", "Convert to whole number", "types", "column", frozenset({"text", "numeric"}), NumberParams, ops.to_integer),
         _op("to_datetime", "Convert to date/time", "types", "column", frozenset({"text", "numeric"}), DatetimeParams, ops.to_datetime),
         _op("to_boolean", "Convert to true/false", "types", "column", frozenset({"text", "numeric"}), NoParams, ops.to_boolean),
         _op("fill_mean", "Fill with mean", "missing", "column", NUM, NoParams, ops.fill_mean),

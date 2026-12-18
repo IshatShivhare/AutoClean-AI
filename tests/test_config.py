@@ -36,6 +36,14 @@ def test_settings_ai_disabled_even_with_key():
     assert settings.ai_available is False
 
 
+def test_dotenv_is_read_from_the_working_directory(tmp_path, monkeypatch):
+    (tmp_path / ".env").write_text("AUTOCLEAN_MAX_UPLOAD_MB=7\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("AUTOCLEAN_MAX_UPLOAD_MB", "1")  # registers cleanup of what .env sets
+    monkeypatch.delenv("AUTOCLEAN_MAX_UPLOAD_MB")
+    assert Settings.from_env().max_upload_mb == 7
+
+
 def test_settings_rejects_bad_values():
     with pytest.raises(ValueError):
         Settings.from_env({"AUTOCLEAN_AI_ENABLED": "maybe"})

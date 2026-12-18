@@ -41,6 +41,6 @@ def test_missing_file_is_a_clean_error(tmp_path, capsys):
 def test_check_ai_without_key(monkeypatch, capsys):
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.setattr("autoclean.config.load_dotenv", lambda **_: None)
+    monkeypatch.setattr("autoclean.config.load_dotenv", lambda *_, **__: None)
     assert main(["check-ai"]) == 1
     assert "No Gemini API key" in capsys.readouterr().out

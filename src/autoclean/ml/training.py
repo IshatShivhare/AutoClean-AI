@@ -54,7 +54,7 @@ def _dummy(task, seed):
 
 def _forest(task, seed):
     cls = RandomForestClassifier if task == "classification" else RandomForestRegressor
-    return cls(n_estimators=200, min_samples_leaf=2, random_state=seed)
+    return cls(n_estimators=200, min_samples_leaf=2, random_state=seed, n_jobs=-1)
 
 
 def _hist_gb(task, seed):
@@ -79,6 +79,7 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
 }  # fmt: skip
 
 PRIMARY = {"classification": ("f1_macro", "Macro F1"), "regression": ("r2", "R²")}
+CV_MAX_ROWS = 50_000  # cross-validation runs on a sample above this; final fit uses every row
 
 
 def _test_metrics(task: str, model: Pipeline, X, y) -> dict[str, float]:
@@ -142,6 +143,14 @@ def train_models(
         warnings_list.append(
             "Too few rows for cross-validation; models are compared on the test split only."
         )
+    cv_X, cv_y = prepared.X_train, prepared.y_train
+    if cv is not None and len(cv_y) > CV_MAX_ROWS:
+        cv_X = cv_X.sample(CV_MAX_ROWS, random_state=plan.random_state)
+        cv_y = cv_y.loc[cv_X.index]
+        warnings_list.append(
+            f"Cross-validation used a random sample of {CV_MAX_ROWS:,} training rows to keep "
+            "training fast; final models are fitted on every training row."
+        )
 
     for number, key in enumerate(keys):
         spec = MODEL_REGISTRY[key]
@@ -157,8 +166,8 @@ def train_models(
                 if cv is not None:
                     cv_scores = cross_val_score(
                         model,
-                        prepared.X_train,
-                        prepared.y_train,
+                        cv_X,
+                        cv_y,
                         cv=cv,
                         scoring=metric,
                         error_score="raise",

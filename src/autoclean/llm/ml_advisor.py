@@ -48,19 +48,22 @@ class MLAdviceResult:
     notes: list[str] = field(default_factory=list)
 
 
-def build_ml_prompt(plan: MLPlan, rows: int) -> str:
+def build_ml_prompt(plan: MLPlan, rows: int, *, share_samples: bool = False) -> str:
+    """Column names and statistics only; notes (which can quote class labels) need consent."""
     context = {
         "target": plan.target,
         "task": plan.task,
         "rows": rows,
+        "minority_class_share": plan.minority_share,
         "features": [
             f.model_dump(include={"name", "kind", "include", "reason", "imputer", "encoder",
                                   "scaler", "cardinality", "missing_pct", "importance"})
             for f in plan.features
         ],
         "allowed_models": [k for k, s in MODEL_REGISTRY.items() if plan.task in s.tasks],
-        "rule_notes": plan.notes,
     }  # fmt: skip
+    if share_samples:
+        context["rule_notes"] = plan.notes
     return "ML preparation plan:\n" + json.dumps(context, indent=1, default=str)
 
 
@@ -105,11 +108,17 @@ def apply_ml_advice(plan: MLPlan, advice: AIMLAdvice) -> tuple[MLPlan, int]:
     return updated, discarded
 
 
-def advise_ml_plan(plan: MLPlan, rows: int, llm: LLMClient | None) -> MLAdviceResult:
+def advise_ml_plan(
+    plan: MLPlan, rows: int, llm: LLMClient | None, *, share_samples: bool = False
+) -> MLAdviceResult:
     if llm is None:
         return MLAdviceResult(plan=plan, used_ai=False)
     try:
-        advice = llm.generate(build_ml_prompt(plan, rows), AIMLAdvice, system=SYSTEM_PROMPT)
+        advice = llm.generate(
+            build_ml_prompt(plan, rows, share_samples=share_samples),
+            AIMLAdvice,
+            system=SYSTEM_PROMPT,
+        )
     except LLMError as exc:
         return MLAdviceResult(
             plan=plan,

@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 
 DEFAULT_MODEL = "gemini-flash-latest"
 _TRUE = {"1", "true", "yes", "on"}
@@ -44,6 +44,7 @@ class Settings:
     gemini_model: str = DEFAULT_MODEL
     ai_enabled: bool = True
     ai_calls_per_hour: int = 30
+    ai_calls_per_hour_total: int = 300
     llm_timeout_s: int = 60
     sample_values_per_column: int = 30
     max_upload_mb: int = 100
@@ -62,7 +63,8 @@ class Settings:
     def from_env(cls, env: Mapping[str, str] | None = None) -> Settings:
         """Build settings from ``env`` (defaults to ``os.environ`` plus a .env file)."""
         if env is None:
-            load_dotenv(override=False)
+            # Look for .env starting from the directory the command runs in.
+            load_dotenv(find_dotenv(usecwd=True), override=False)
             env = os.environ
         key = env.get("GEMINI_API_KEY") or env.get("GOOGLE_API_KEY") or None
         return cls(
@@ -72,6 +74,7 @@ class Settings:
             gemini_model=env.get("AUTOCLEAN_GEMINI_MODEL") or DEFAULT_MODEL,
             ai_enabled=_bool(env.get("AUTOCLEAN_AI_ENABLED"), True),
             ai_calls_per_hour=_int(env.get("AUTOCLEAN_AI_CALLS_PER_HOUR"), 30),
+            ai_calls_per_hour_total=_int(env.get("AUTOCLEAN_AI_CALLS_PER_HOUR_TOTAL"), 300),
             llm_timeout_s=_int(env.get("AUTOCLEAN_LLM_TIMEOUT_S"), 60, minimum=1),
             sample_values_per_column=_int(env.get("AUTOCLEAN_SAMPLE_VALUES"), 30),
             max_upload_mb=_int(env.get("AUTOCLEAN_MAX_UPLOAD_MB"), 100, minimum=1),

@@ -1,4 +1,5 @@
 import pandas as pd
+import pytest
 
 from autoclean.cleaning import CleaningPlan, apply_plan
 from autoclean.cleaning.operations import CATEGORY_ORDER
@@ -67,6 +68,19 @@ def test_placeholder_whitespace_empty_and_high_missing():
     assert city_missing.affected == 2 and "placeholders" in city_missing.issue
     assert found[("missing", "sparse")].operation == "drop_column"
     assert ("missing", "empty") not in found
+
+
+def test_yes_no_column_with_many_gaps_is_not_filled_with_false():
+    """Regression: 'fill with Unknown' on a yes/no column silently became False."""
+    from autoclean.cleaning import ops
+
+    df = pd.DataFrame({"flag": ["yes", "no", "yes"] * 20 + [None] * 40})
+    suggestion = by_key(detect_issues(profile_frame(df)))[("missing", "flag")]
+    assert suggestion.operation == "fill_mode"
+    booleans = ops.to_boolean(df, "flag")
+    assert ops.fill_constant(booleans, "flag", "no")["flag"].sum() == 40
+    with pytest.raises(ValueError, match="true or false"):
+        ops.fill_constant(booleans, "flag", "Unknown")
 
 
 def test_clean_data_gets_no_suggestions():

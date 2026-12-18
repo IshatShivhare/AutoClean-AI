@@ -215,9 +215,17 @@ function renderParams(container, suggestion, operation) {
   } else if (operation === "replace_placeholders") {
     fields.push(h("label", { class: "field" }, "Treat these as missing (comma separated)",
       h("input", { type: "text", "data-param": "tokens", value: (params.tokens || []).join(", ") })));
+  } else if (operation === "to_numeric" || operation === "to_integer") {
+    const select = h("select", { "data-param": "decimal" },
+      h("option", { value: ".", selected: params.decimal !== "," }, "Point: 1,234.50"),
+      h("option", { value: ",", selected: params.decimal === "," }, "Comma: 1.234,50"));
+    fields.push(h("label", { class: "field" }, "Decimal mark", select));
   }
   container.replaceChildren(...fields);
-  container.dataset.hidden = params.unit ? JSON.stringify({ unit: params.unit }) : "";
+  // Keep settings that have no editor (for example a timestamp unit) so applying never drops them.
+  const edited = new Set([...container.querySelectorAll("[data-param]")].map((el) => el.dataset.param));
+  const hidden = Object.fromEntries(Object.entries(params).filter(([key]) => !edited.has(key)));
+  container.dataset.hidden = operation === "map_values" ? "" : JSON.stringify(hidden);
 }
 
 function readParams(card) {
@@ -355,13 +363,31 @@ async function applyFixes() {
     showError(`Enter a value to fill '${invalid.column}' with, or choose another method.`);
     return;
   }
-  if (state.stages.training && !window.confirm("Applying again replaces the cleaned data and clears the model results. Continue?")) return;
+  if ((state.stages.ml_plan || state.stages.training)
+      && !window.confirm("Applying again replaces the cleaned data and clears the model plan and results. Continue?")) return;
   const ok = await run(`/api/projects/${projectId}/clean`, { steps }, "Cleaning applied.");
   if (!ok) return;
-  ["cleaning", "eda-clean", "training"].forEach((name) => loaded.delete(name));
-  mlPlan = null;
+  ["cleaning", "eda-clean"].forEach((name) => loaded.delete(name));
+  resetModelUI();
   await showCleanResult(true);
+  const details = $("[data-clean-profile]");
+  if (details.open) await loadFragment("eda-clean", true);
   $("[data-clean-result]").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/** The cleaned data changed: forget the old targets, plan and results. */
+function resetModelUI() {
+  mlPlan = null;
+  loaded.delete("targets");
+  loaded.delete("training");
+  $("[data-target]").replaceChildren();
+  $("[data-target-reason]").textContent = "";
+  $("[data-ml-plan]").hidden = true;
+  $("[data-plan-rows]").replaceChildren();
+  $("[data-ml-notes]").replaceChildren();
+  $("[data-model-checks]").replaceChildren();
+  $("[data-training]").hidden = true;
+  $('[data-fragment="training"]').replaceChildren();
 }
 
 // -------------------------------------------------------------------- model
@@ -443,7 +469,7 @@ async function loadModel() {
       const t = suggested.get(select.value);
       $("[data-target-reason]").textContent = t ? t.reason : "Not a typical target; AutoClean will still try.";
     };
-    select.addEventListener("change", describe);
+    select.onchange = describe; // replaced, not stacked, when targets reload
     loaded.add("targets");
     if (state.stages.ml_plan) {
       const { plan } = await api(`/api/projects/${projectId}/ml/plan`);
@@ -510,6 +536,9 @@ function wire() {
     window.scrollTo({ top: 0 });
   }));
   $("[data-apply]").addEventListener("click", applyFixes);
+  $("[data-clean-profile]").addEventListener("toggle", (event) => {
+    if (event.target.open) loadFragment("eda-clean").catch((error) => showError(error.message));
+  });
   $("[data-regenerate]").addEventListener("click", async () => {
     const ok = await run(`/api/projects/${projectId}/suggestions`, undefined, "Suggestions refreshed.");
     if (ok) await loadClean(true);

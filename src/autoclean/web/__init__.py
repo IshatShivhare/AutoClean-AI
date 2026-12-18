@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
+import os
 import secrets
 import threading
 from dataclasses import dataclass
 from datetime import timedelta
 from functools import cache
+from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 from werkzeug.exceptions import HTTPException
@@ -40,6 +43,29 @@ def configure_logging(level: str) -> None:
     if not root.handlers:
         logging.basicConfig(format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("autoclean").setLevel(level)
+
+
+def _stored_secret(data_dir: Path) -> str:
+    """Without AUTOCLEAN_SECRET_KEY, generate one once and keep it next to the data,
+    so restarts (for example of a container with a data volume) keep sessions valid."""
+    path = data_dir / ".secret_key"
+    try:
+        if path.exists():
+            secret = path.read_text(encoding="utf-8").strip()
+            if len(secret) >= 32:
+                return secret
+        data_dir.mkdir(parents=True, exist_ok=True)
+        secret = secrets.token_hex(32)
+        path.write_text(secret, encoding="utf-8")
+        with contextlib.suppress(OSError):
+            os.chmod(path, 0o600)
+        logger.info(
+            "Generated a session secret in %s (set AUTOCLEAN_SECRET_KEY to override).", path
+        )
+        return secret
+    except OSError:
+        logger.warning("Could not store a session secret; sessions reset when the server restarts.")
+        return secrets.token_hex(32)
 
 
 def _start_purger(store: ProjectStore, retention_hours: int) -> None:
@@ -75,12 +101,8 @@ def create_app(
         from werkzeug.middleware.proxy_fix import ProxyFix
 
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
-    if not settings.secret_key:
-        logger.warning(
-            "AUTOCLEAN_SECRET_KEY is not set; sessions reset whenever the server restarts."
-        )
     app.config.update(
-        SECRET_KEY=settings.secret_key or secrets.token_hex(32),
+        SECRET_KEY=settings.secret_key or _stored_secret(Path(settings.data_dir)),
         MAX_CONTENT_LENGTH=settings.max_upload_mb * 1024 * 1024,
         SESSION_COOKIE_NAME="autoclean_session",
         SESSION_COOKIE_HTTPONLY=True,

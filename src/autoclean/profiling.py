@@ -17,12 +17,14 @@ from pydantic import BaseModel, Field
 
 from autoclean.cleaning.ops import (
     DEFAULT_PLACEHOLDERS,
+    detect_decimal,
     is_missing,
     is_number,
     is_text,
     normalize_label,
     parse_number,
 )
+from autoclean.util import compact_number
 
 ColumnKindName = Literal[
     "numeric", "categorical", "text", "datetime", "boolean", "identifier", "empty", "constant"
@@ -99,6 +101,8 @@ class ColumnProfile(BaseModel):
     inferred_ratio: float | None = None
     unparseable_examples: list[str] = Field(default_factory=list)
     unparseable: int = 0
+    decimal: Literal[".", ","] = "."
+    mixed_decimals: bool = False
     dayfirst: bool = False
     placeholder_count: int = 0
     placeholder_values: list[str] = Field(default_factory=list)
@@ -143,17 +147,6 @@ def _f(value) -> float | None:
     return None if not np.isfinite(number) else round(number, 6)
 
 
-def _compact(number: float) -> str:
-    magnitude = abs(number)
-    if magnitude >= 1e9:
-        return f"{number / 1e9:.3g}B"
-    if magnitude >= 1e6:
-        return f"{number / 1e6:.3g}M"
-    if magnitude >= 1e4:
-        return f"{number / 1e3:.3g}k"
-    return f"{number:.4g}"
-
-
 def looks_like_identifier(name: str) -> bool:
     return bool(
         _ID_SUFFIX.search(name) or _ID_CAMEL.search(name) or name.lower() in {"id", "index"}
@@ -167,7 +160,9 @@ def _numeric_histogram(values: pd.Series) -> Histogram | None:
     unique = finite.nunique()
     bins = int(min(20, max(1, unique)))
     counts, edges = np.histogram(finite, bins=bins)
-    labels = [f"{_compact(edges[i])}–{_compact(edges[i + 1])}" for i in range(len(counts))]
+    labels = [
+        f"{compact_number(edges[i])}–{compact_number(edges[i + 1])}" for i in range(len(counts))
+    ]
     return Histogram(labels=labels, counts=[int(c) for c in counts])
 
 
@@ -259,14 +254,22 @@ def _infer_text(values: pd.Series, cp: ColumnProfile) -> None:
         return
 
     has_digit = sample.str.contains(r"\d", regex=True)
-    parsed = sample.map(parse_number)
+    decimal = detect_decimal(sample.tolist())
+    if decimal is None:
+        # Both '3,5' and '3.5' appear: converting either way would corrupt some values.
+        cp.mixed_decimals = True
+        return
+    parsed = sample.map(lambda v: parse_number(v, decimal))
     numeric_ok = parsed.notna() & has_digit
     leading_zero_codes = (sample.str.match(r"^0\d") & ~sample.str.contains(r"[.,]")).mean() > 0.5
     ratio = float(numeric_ok.mean())
     if ratio >= 0.9 and not leading_zero_codes:
         cp.inferred, cp.inferred_ratio = "numeric", round(ratio, 3)
+        cp.decimal = decimal
         cp.unparseable_examples = sample[~numeric_ok].head(3).tolist()
-        all_ok = texts.map(parse_number).notna() & texts.str.contains(r"\d", regex=True)
+        all_ok = texts.map(lambda v: parse_number(v, decimal)).notna() & texts.str.contains(
+            r"\d", regex=True
+        )
         cp.unparseable = int((~all_ok).sum())
         return
 
@@ -327,13 +330,15 @@ def _warnings(cp: ColumnProfile) -> list[str]:
     if cp.kind == "constant":
         out.append("Same value in every row")
     if cp.inferred == "numeric":
-        out.append("Numbers stored as text")
+        out.append("Numbers stored as text" + (" (decimal commas)" if cp.decimal == "," else ""))
     elif cp.inferred == "datetime":
         out.append("Dates stored as text")
     elif cp.inferred in ("epoch_s", "epoch_ms"):
         out.append("Looks like Unix timestamps")
     elif cp.inferred == "boolean":
         out.append("Yes/no values stored as text")
+    if cp.mixed_decimals:
+        out.append("Mixed decimal marks (both 3,5 and 3.5 style)")
     if cp.placeholder_count:
         out.append(f"{cp.placeholder_count} placeholder value(s)")
     if cp.whitespace_issues:
@@ -392,7 +397,7 @@ def profile_column(name: str, series: pd.Series, total_rows: int) -> ColumnProfi
     elif text_column and cp.kind not in ("identifier", "constant"):
         _infer_text(non_missing, cp)
         if cp.inferred == "numeric":
-            cp.numeric = _numeric_summary(non_missing.map(parse_number))
+            cp.numeric = _numeric_summary(non_missing.map(lambda v: parse_number(v, cp.decimal)))
         elif cp.inferred == "datetime":
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
@@ -430,6 +435,27 @@ def _correlations(df: pd.DataFrame, columns: list[ColumnProfile]) -> Correlation
     )
 
 
+def _scale_to_full_table(columns: list[ColumnProfile], missing: pd.Series, rows: int) -> None:
+    """Use exact missing counts from the full table and scale sample-based counts to match,
+    so every share (missing, placeholders, outliers) is relative to the same row count."""
+    for cp in columns:
+        sample_count = cp.count
+        cp.missing = int(missing[cp.name])
+        cp.missing_pct = round(cp.missing / rows, 4) if rows else 0.0
+        cp.count = rows - cp.missing
+        scale = cp.count / sample_count if sample_count else 0.0
+        cp.placeholder_count = round(cp.placeholder_count * scale)
+        cp.unparseable = round(cp.unparseable * scale)
+        cp.whitespace_issues = round(cp.whitespace_issues * scale)
+        if cp.numeric:
+            cp.numeric.outliers = round(cp.numeric.outliers * scale)
+        for top in cp.top_values:
+            top.count = round(top.count * scale)
+        for group in cp.variant_groups:
+            group.rows = round(group.rows * scale)
+        cp.warnings = _warnings(cp)
+
+
 def profile_frame(df: pd.DataFrame, *, max_rows: int = MAX_PROFILE_ROWS) -> DatasetProfile:
     """Profile ``df``. Tables larger than ``max_rows`` are sampled for statistics."""
     rows = len(df)
@@ -439,11 +465,8 @@ def profile_frame(df: pd.DataFrame, *, max_rows: int = MAX_PROFILE_ROWS) -> Data
     except TypeError:
         duplicates = int(df.astype(str).duplicated().sum())
     columns = [profile_column(str(name), sample[name], len(sample)) for name in df.columns]
-    if sample is not df:  # exact missing counts on the full table
-        missing = df.isna().sum()
-        for cp in columns:
-            cp.missing = int(missing[cp.name])
-            cp.missing_pct = round(cp.missing / rows, 4) if rows else 0.0
+    if sample is not df:
+        _scale_to_full_table(columns, df.isna().sum(), rows)
     missing_cells = int(df.isna().sum().sum())
     total_cells = rows * df.shape[1]
     profile = DatasetProfile(

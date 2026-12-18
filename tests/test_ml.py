@@ -100,6 +100,17 @@ def test_tiny_cleaned_sample_still_trains(messy_df):
     assert any("noisy" in n for n in plan.notes)
 
 
+def test_large_training_sets_cross_validate_on_a_sample(churn_df, monkeypatch):
+    import autoclean.ml.training as training
+
+    monkeypatch.setattr(training, "CV_MAX_ROWS", 100)
+    plan = build_ml_plan(churn_df, profile_frame(churn_df), "churn")
+    plan.models = ["dummy", "logistic"]
+    result, _ = train_models(split_data(churn_df, plan), plan)
+    assert any("random sample of 100" in w for w in result.warnings)
+    assert result.rows_train == 320  # the final fit still uses every training row
+
+
 def test_rare_classes_fall_back_to_random_split(churn_df):
     df = churn_df.copy()
     df.loc[df.index[0], "churn"] = "Maybe"  # a single-member class

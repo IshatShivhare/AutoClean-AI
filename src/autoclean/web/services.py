@@ -45,7 +45,8 @@ class Services:
         self.store = store
         self.settings = settings
         self.llm_factory = llm_factory
-        self.limiter = RateLimiter(settings.ai_calls_per_hour)
+        self.limiter = RateLimiter(settings.ai_calls_per_hour)  # per browser session
+        self.total_limiter = RateLimiter(settings.ai_calls_per_hour_total)  # whole server
 
     # --------------------------------------------------------------- loading
 
@@ -70,7 +71,7 @@ class Services:
         llm = self.llm_factory()
         if llm is None:
             return None, []
-        if not self.limiter.allow(project.owner):
+        if not self.limiter.allow(project.owner) or not self.total_limiter.allow("*"):
             return None, [
                 "The hourly AI limit was reached, so these suggestions are rule-based only."
             ]
@@ -132,7 +133,8 @@ class Services:
             share_samples=project.share_samples,
             sample_values=self.settings.sample_values_per_column,
         )
-        self.store.invalidate(project.id, "suggestions")
+        # Suggestions are advice only: cleaned data and models do not depend on them.
+        self.store.path(project.id, "suggestions.json").unlink(missing_ok=True)
         self.store.write_json(
             project.id,
             "suggestions.json",
@@ -173,7 +175,7 @@ class Services:
         llm, notes = self._llm(project)
         if llm is not None:
             progress(0.5, "Asking Gemini to review the plan")
-        advice = advise_ml_plan(plan, len(df), llm)
+        advice = advise_ml_plan(plan, len(df), llm, share_samples=project.share_samples)
         plan = advice.plan.model_copy(update={"notes": [*advice.plan.notes, *notes, *advice.notes]})
         self.store.invalidate(project.id, "ml_plan")
         self.store.write_json(project.id, "ml_plan.json", plan)

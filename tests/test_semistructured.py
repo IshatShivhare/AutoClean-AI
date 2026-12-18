@@ -63,6 +63,13 @@ def test_xml_records_and_attributes(tmp_path):
     assert df.loc[0, "tag"] == '["x", "y"]'
 
 
+def test_xml_odd_record_path_is_a_clear_error(tmp_path):
+    path = write(tmp_path, "r.xml", "<root><item>a</item><item>b</item></root>")
+    for bad in ("/root/[", "/root/item[@x='1']", "/root/*"):
+        with pytest.raises(ValueError, match="not found"):
+            flatten(path, bad)
+
+
 def test_xml_entity_expansion_is_rejected(tmp_path):
     bomb = """<?xml version="1.0"?>
     <!DOCTYPE lolz [<!ENTITY lol "lol"><!ENTITY lol2 "&lol;&lol;&lol;">]>

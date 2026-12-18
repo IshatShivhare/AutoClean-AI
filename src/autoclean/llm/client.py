@@ -109,6 +109,10 @@ class RateLimiter:
             return False
         now = time.monotonic()
         with self._lock:
+            if len(self._calls) > 1000:  # forget sessions with no recent calls
+                stale = [k for k, c in self._calls.items() if not c or now - c[-1] > self.period_s]
+                for k in stale:
+                    del self._calls[k]
             calls = self._calls[key]
             while calls and now - calls[0] > self.period_s:
                 calls.popleft()

@@ -57,6 +57,7 @@ class MLPlan(BaseModel):
     notes: list[str] = Field(default_factory=list)
     source: Literal["rules", "ai"] = "rules"
     summary: str | None = None
+    minority_share: float | None = None
 
     def included(self) -> list[FeatureSpec]:
         return [f for f in self.features if f.include]

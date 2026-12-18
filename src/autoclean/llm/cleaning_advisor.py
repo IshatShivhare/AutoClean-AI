@@ -163,6 +163,14 @@ def _effective_kinds(cp: ColumnProfile) -> set[str]:
     return effective
 
 
+def allowed_categories(operation: str) -> set[str]:
+    """Categories a suggestion using ``operation`` may be filed under."""
+    op = get_operation(operation)
+    if op is None:
+        return set()
+    return {op.category, "missing"} if op.name == "drop_column" else {op.category}
+
+
 def _resolve(mapping: dict[str, str]) -> dict[str, str]:
     """Follow chains like a->b, b->c so every source lands on its final target."""
     by_norm = {normalize_label(k): v for k, v in mapping.items()}
@@ -187,8 +195,8 @@ def _to_suggestion(
     share_samples: bool,
 ) -> Suggestion | None:
     op = get_operation(item.operation)
-    if op is None:
-        return None
+    if op is None or item.category not in allowed_categories(op.name):
+        return None  # a mismatched category would replace an unrelated step and break the order
     if op.scope == "dataset":
         column = None
     else:

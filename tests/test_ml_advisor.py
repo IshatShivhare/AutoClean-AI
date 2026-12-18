@@ -52,3 +52,18 @@ def test_prompt_has_no_cell_values(plan, churn_df):
     prompt = build_ml_prompt(plan, len(churn_df))
     assert "City1" not in prompt and "Month-to-month" not in prompt
     assert "contract" in prompt and "allowed_models" in prompt
+
+
+def test_class_labels_reach_gemini_only_with_consent(churn_df, fake_llm_factory):
+    """Regression: the imbalance note named the rare class and was always sent."""
+    df = churn_df.copy()
+    df.loc[df.index[:20], "churn"] = "RareDiseaseXYZ"
+    plan = build_ml_plan(df, profile_frame(df), "churn")
+    assert any("RareDiseaseXYZ" in note for note in plan.notes)  # shown to the user
+    assert plan.minority_share == pytest.approx(0.05)
+    private = build_ml_prompt(plan, len(df))
+    assert "RareDiseaseXYZ" not in private and "minority_class_share" in private
+    assert "RareDiseaseXYZ" in build_ml_prompt(plan, len(df), share_samples=True)
+    llm = fake_llm_factory({AIMLAdvice: AIMLAdvice(summary="ok")})
+    advise_ml_plan(plan, len(df), llm)
+    assert "RareDiseaseXYZ" not in llm.prompts[0]

@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, OneToOneFeatureMixin, TransformerMixin
 
-from autoclean.cleaning.ops import is_missing, parse_number
+from autoclean.cleaning.ops import detect_decimal, is_missing, parse_number
 
 _PARTS = ("year", "month", "day", "dayofweek", "quarter", "is_weekend", "hour")
 
@@ -22,16 +22,26 @@ def _frame(X) -> pd.DataFrame:
 
 
 class NumberParser(OneToOneFeatureMixin, TransformerMixin, BaseEstimator):
-    """Turn numeric-looking values (including text like '$1,200') into floats."""
+    """Turn numeric-looking values (including text like '$1,200' or '3,50') into floats.
+
+    The decimal mark of text columns is detected when fitting and reused afterwards.
+    """
 
     def fit(self, X, y=None):
         X = _frame(X)
         self.n_features_in_ = X.shape[1]
         self.feature_names_in_ = np.asarray([str(c) for c in X.columns], dtype=object)
+        self.decimals_ = {}
+        for column in X.columns:
+            series = X[column]
+            if not pd.api.types.is_numeric_dtype(series) and not pd.api.types.is_bool_dtype(series):
+                sample = series.dropna().drop_duplicates().head(5000).tolist()
+                self.decimals_[str(column)] = detect_decimal(sample) or "."
         return self
 
     def transform(self, X):
         X = _frame(X)
+        decimals = getattr(self, "decimals_", {})
         out = pd.DataFrame(index=X.index)
         for column in X.columns:
             series = X[column]
@@ -40,7 +50,8 @@ class NumberParser(OneToOneFeatureMixin, TransformerMixin, BaseEstimator):
             elif pd.api.types.is_numeric_dtype(series):
                 out[column] = pd.to_numeric(series, errors="coerce").astype("float64")
             else:
-                out[column] = series.map(parse_number).astype("float64")
+                decimal = decimals.get(str(column), ".")
+                out[column] = series.map(lambda v, d=decimal: parse_number(v, d)).astype("float64")
         return out
 
 

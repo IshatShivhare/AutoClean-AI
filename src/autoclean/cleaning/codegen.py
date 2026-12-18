@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import inspect
 import pprint
+import re
 from datetime import UTC, datetime
 
 from pydantic import ValidationError
@@ -27,15 +28,66 @@ def run_step(df, func, column=None, **params):
         return df
 
 
+def sniff_delimiter(text):
+    """The delimiter that appears most often in the header line (quotes ignored)."""
+    header = next((line for line in text.splitlines() if line.strip()), "")
+    counts = dict.fromkeys(",;\\t|", 0)
+    quoted = False
+    for char in header:
+        if char == '"':
+            quoted = not quoted
+        elif not quoted and char in counts:
+            counts[char] += 1
+    best = max(counts, key=counts.get)
+    return best if counts[best] else ","
+
+
+def tidy_columns(df):
+    """Non-empty, unique column names, named the same way AutoClean names them."""
+    names, seen = [], {}
+    for position, column in enumerate(df.columns):
+        name = str(column).strip() or f"column_{position + 1}"
+        if name.startswith("Unnamed: ") and df[column].isna().all():
+            name = f"column_{position + 1}"
+        base = name
+        while name in seen:
+            seen[base] += 1
+            name = f"{base}_{seen[base]}"
+        seen.setdefault(name, 0)
+        names.append(name)
+    df = df.copy()
+    df.columns = names
+    return df
+
+
 def read_any(path):
+    """Read CSV/TSV (encoding and delimiter detected), Excel, Parquet or JSON Lines."""
     lower = path.lower()
     if lower.endswith((".xlsx", ".xls")):
-        return pd.read_excel(path)
+        return tidy_columns(pd.read_excel(path))
     if lower.endswith(".parquet"):
-        return pd.read_parquet(path)
-    if lower.endswith((".tsv", ".tab")):
-        return pd.read_csv(path, sep="\\t")
-    return pd.read_csv(path)
+        return tidy_columns(pd.read_parquet(path))
+    if lower.endswith((".json", ".xml")):
+        raise SystemExit("Nested JSON/XML must be flattened first: run this script on raw_data.csv from the bundle.")
+    if lower.endswith((".jsonl", ".ndjson")):
+        with open(path, encoding="utf-8-sig") as handle:
+            records = [json.loads(line) for line in handle if line.strip()]
+        df = pd.json_normalize(records, sep=".")
+        for column in df.columns:
+            df[column] = df[column].map(
+                lambda v: json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v
+            )
+        return tidy_columns(df)
+    with open(path, "rb") as handle:
+        raw = handle.read()
+    for encoding in ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            text = raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+        sep = "\\t" if lower.endswith((".tsv", ".tab")) else sniff_delimiter(text[:65536])
+        return tidy_columns(pd.read_csv(io.StringIO(text), sep=sep, low_memory=False))
+    raise SystemExit(f"Could not decode {path}")
 '''
 
 
@@ -44,6 +96,16 @@ def _ops_source() -> str:
     # Drop the module docstring; the script has its own.
     tree_start = source.find('"""', 3)
     return source[tree_start + 3 :].lstrip("\n")
+
+
+def _doc_text(value: str) -> str:
+    """Make untrusted text safe inside the script's docstring (no quotes, escapes or newlines)."""
+    return re.sub(r"[^\w .,()\[\]\-]", "_", str(value))[:120]
+
+
+def _comment_text(value: str) -> str:
+    """Untrusted text for a single-line comment: repr() escapes line breaks."""
+    return repr(str(value))
 
 
 def _call(name: str, column: str | None, kwargs: dict) -> str:
@@ -60,8 +122,14 @@ def plan_to_script(
     *,
     input_name: str = "raw_data.csv",
     output_name: str = "cleaned_data.csv",
+    note: str | None = None,
 ) -> str:
-    """Return the source of a script that reproduces ``plan``."""
+    """Return the source of a script that reproduces ``plan``.
+
+    Every user-controlled string (column names, file names, parameter values)
+    reaches the script either through ``repr()`` in code or through a strict
+    filter in comments and the docstring, so it can never become code.
+    """
     generated = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
         '"""Reproduce the cleaning steps approved in AutoClean AI.',
@@ -70,9 +138,13 @@ def plan_to_script(
         "Requires pandas and numpy.",
         "",
         "Usage:",
-        f"    python clean_data.py [input file, default {input_name}] [output, default {output_name}]",
+        f"    python clean_data.py [input file, default {_doc_text(input_name)}]"
+        f" [output, default {_doc_text(output_name)}]",
+        *([""] + [_doc_text(line) for line in note.splitlines()] if note else []),
         '"""',
         "",
+        "import io",
+        "import json",
         "import sys",
         "",
         _ops_source().rstrip(),
@@ -95,7 +167,7 @@ def plan_to_script(
         except ValidationError:
             lines.append(f"    # {number}. skipped: invalid settings for {op.name}")
             continue
-        target = f" — {step.column}" if step.column else ""
+        target = f" — {_comment_text(step.column)}" if step.column else ""
         lines.append(f"    # {number}. {op.label}{target}")
         column = step.column if op.scope == "column" else None
         lines.append(_call(op.func.__name__, column, op.kwargs(params)))

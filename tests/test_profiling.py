@@ -86,6 +86,25 @@ def test_correlations_and_sampling():
     assert corr.matrix[0][1] > 0.95
 
 
+def test_sampled_profile_keeps_counts_consistent():
+    """Regression: on sampled tables the missing share was inflated (30% looked like 68%)."""
+    from autoclean.cleaning.rules import detect_issues
+
+    rng = np.random.default_rng(1)
+    n = 5000
+    x = rng.normal(50, 10, n)
+    x[rng.choice(n, 1500, replace=False)] = np.nan
+    city = np.array(["Pune", "Delhi"] * (n // 2), dtype=object)
+    city[rng.choice(n, 500, replace=False)] = "-"
+    profile = profile_frame(pd.DataFrame({"x": x, "city": city}), max_rows=1000)
+    col = profile.column("x")
+    assert (col.missing, col.count, col.missing_pct) == (1500, 3500, 0.3)
+    assert 350 <= profile.column("city").placeholder_count <= 650
+    found = {(s.category, s.column): s for s in detect_issues(profile)}
+    assert found[("missing", "x")].operation in ("fill_mean", "fill_median")
+    assert "(30%)" in found[("missing", "x")].issue
+
+
 def test_identifier_names():
     assert looks_like_identifier("CustomerID")
     assert looks_like_identifier("order_id")

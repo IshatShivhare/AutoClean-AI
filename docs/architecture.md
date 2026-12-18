@@ -50,6 +50,8 @@ flowchart LR
 
 **Rules first, AI second.** Deterministic rules produce every suggestion, so the app is fully usable offline and is testable. Gemini only refines: picking a better method, explaining it, or merging semantic label variants. Its output must match a schema whose operation names are an enum. It is then checked again against the real column names, the actual values (for label mappings) and the column kinds each operation accepts. Anything that does not fit is discarded and counted, and the user is told.
 
+**Decimal marks.** Text numbers are checked for their decimal mark per column. `3,50` and `1.234,50` mean a decimal comma, `2.5` and `1,234.5` a decimal point, and `1,234` is ambiguous and ignored. Columns that mix both styles are flagged and not converted automatically, because either reading would corrupt some values.
+
 **Explicit order.** Suggestions come in a fixed category order: structure, placeholders, whitespace, types, labels, duplicates, missing values, outliers. Each step prepares the next: placeholders become missing before the missing values are filled, and text becomes numbers before outliers are measured. The executor runs steps exactly in the order shown. Label mappings match case-, space- and punctuation-insensitively, so they stay correct whatever ran before them.
 
 **Always from the original upload.** Applying a plan re-runs it on `raw.parquet`, never on the previous result, so applying again is predictable.
@@ -62,14 +64,16 @@ flowchart LR
 
 ## Security model
 
-- **Ownership.** Each browser gets a random owner id in a signed, HttpOnly, SameSite=Lax session cookie. Projects and jobs are visible only to their owner; anything else returns 404.
+- **Ownership.** Each browser gets a random owner id in a signed, HttpOnly, SameSite=Lax session cookie. Projects and jobs are visible only to their owner; anything else returns 404. Without `AUTOCLEAN_SECRET_KEY`, the signing key is generated once and stored in the data folder, so restarts keep sessions valid.
 - **Routing.** Project and job ids are UUIDs, routed with Flask's `uuid` converter and re-validated before any path is built, so ids cannot traverse directories.
 - **CSRF.** Every state-changing `/api/` request must carry `X-Requested-With: AutoClean`. Browsers cannot add that header cross-site without a CORS preflight, which the app does not allow.
 - **XSS.** Templates autoescape. Browser code inserts untrusted text with `textContent` only. Server-rendered fragments are the only HTML inserted, and they are escaped at render time.
 - **Headers.** `Content-Security-Policy` allows only same-origin scripts, styles and fonts, with no inline code. The downloadable report has its own CSP that allows only its inline CSS and JS. `nosniff`, `Referrer-Policy`, `X-Frame-Options` and `Permissions-Policy` are also set.
 - **Uploads.** There is a size limit, an extension allow-list, and the stored filename is fixed (`source.<ext>`). The original name is only displayed. XML is parsed with `defusedxml`, which blocks entity expansion.
 - **Retention.** A background thread deletes projects untouched for `AUTOCLEAN_RETENTION_HOURS`.
-- **AI.** Calls are rate-limited per session. Cell values are sent only with the project's consent.
+- **AI.** Calls are rate-limited per session and for the whole server. Cell values (including class labels quoted in plan notes) are sent only with the project's consent.
+- **Trusted plan fields.** When training, the server takes the target, task and column kinds from the plan it built itself. Only the editable choices (include, imputer, encoder, scaler, models, test size) come from the browser.
+- **Exported scripts.** Column names, file names and parameter values reach `clean_data.py` only through `repr()` in code or a strict filter in comments and the docstring, so a crafted header cannot become code.
 
 ## Adding a cleaning operation
 

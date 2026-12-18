@@ -32,9 +32,11 @@ DEFAULT_PLACEHOLDERS = (
 
 _TRUE_WORDS = {"true", "t", "yes", "y", "1", "on"}
 _FALSE_WORDS = {"false", "f", "no", "n", "0", "off"}
-_NUMBER_DECORATION = re.compile(r"[\s,%'$€£¥₹₩₽¢]")
-_CURRENCY_CODE = re.compile(r"^[A-Z]{3}(?=[\d.+\-])|(?<=[\d.])[A-Z]{3}$")
+_NUMBER_DECORATION = re.compile(r"[\s%'$€£¥₹₩₽¢]")
+_CURRENCY_CODE = re.compile(r"^[A-Z]{3}(?=[\d.,+\-])|(?<=[\d.,])[A-Z]{3}$")
 _PLAIN_NUMBER = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
+_COMMA_DECIMAL = re.compile(r"^[+-]?(?:\d{1,3}(?:\.\d{3})+|\d+),(\d+)$")
+_DOT_DECIMAL = re.compile(r"^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)\.(\d+)$")
 
 
 # ----------------------------------------------------------------- helpers
@@ -63,11 +65,20 @@ def normalize_label(value):
     return re.sub(r"[\W_]+", "", str(value).casefold())
 
 
-def parse_number(value):
+def _bare_number_text(value):
+    text = str(value).strip()
+    negative = text.startswith("(") and text.endswith(")")
+    if negative:
+        text = text[1:-1]
+    return _CURRENCY_CODE.sub("", _NUMBER_DECORATION.sub("", text)), negative
+
+
+def parse_number(value, decimal="."):
     """Parse '$1,250.50', '(30)', '45%', 'USD 7', ' 7 ' into floats.
 
-    Only currency symbols/codes, thousands separators, percent signs and spaces
-    are removed; anything else (for example 'City12' or '12kg') becomes NaN.
+    ``decimal`` is the decimal mark: with "," the value '1.234,50' reads as
+    1234.5. Only currency symbols/codes, thousands separators, percent signs and
+    spaces are removed; anything else (for example 'City12' or '12kg') becomes NaN.
     """
     if is_missing(value):
         return np.nan
@@ -75,15 +86,43 @@ def parse_number(value):
         return float(value)
     if isinstance(value, (int, float, np.integer, np.floating)):
         return float(value)
-    text = str(value).strip()
-    negative = text.startswith("(") and text.endswith(")")
-    if negative:
-        text = text[1:-1]
-    text = _CURRENCY_CODE.sub("", _NUMBER_DECORATION.sub("", text))
+    text, negative = _bare_number_text(value)
+    # Drop thousands separators, then make the decimal mark a point.
+    text = text.replace(".", "").replace(",", ".") if decimal == "," else text.replace(",", "")
     if not _PLAIN_NUMBER.match(text):
         return np.nan
     number = float(text)
     return -abs(number) if negative else number
+
+
+def detect_decimal(values):
+    """Return the decimal mark used by text numbers: '.', ',' or None if both appear.
+
+    Only unambiguous values count: '3,50' or '1.234,5' mean a decimal comma,
+    '2.5' or '1,234.5' mean a decimal point. '1,234' could be either and is ignored.
+    """
+    comma = point = 0
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        text, _ = _bare_number_text(value)
+        match = _COMMA_DECIMAL.match(text)
+        if match and (len(match.group(1)) != 3 or "." in text):
+            comma += 1
+            continue
+        match = _DOT_DECIMAL.match(text)
+        if match and (len(match.group(1)) != 3 or "," in text):
+            point += 1
+    if comma and point:
+        return None
+    return "," if comma else "."
+
+
+def numbers_from_text(series):
+    """Parse a text column into floats, detecting whether it uses decimal commas."""
+    sample = series.dropna().drop_duplicates().head(5000).tolist()
+    decimal = detect_decimal(sample) or "."
+    return series.map(lambda v: parse_number(v, decimal))
 
 
 def _require_number(series, operation):
@@ -196,18 +235,19 @@ def map_values(df, column, mapping, match="normalized"):
 # ------------------------------------------------------------------- types
 
 
-def to_numeric(df, column):
+def to_numeric(df, column, decimal="."):
     """Convert text such as '$1,200.50' to numbers; unparseable values become missing."""
     series = df[column]
     if is_number(series):
         return df
-    return _with_column(df, column, pd.to_numeric(series.map(parse_number), errors="coerce"))
+    numbers = series.map(lambda v: parse_number(v, decimal))
+    return _with_column(df, column, pd.to_numeric(numbers, errors="coerce"))
 
 
-def to_integer(df, column):
+def to_integer(df, column, decimal="."):
     """Convert to whole numbers (rounded), keeping missing values as missing."""
     series = df[column]
-    numbers = series if is_number(series) else series.map(parse_number)
+    numbers = series if is_number(series) else series.map(lambda v: parse_number(v, decimal))
     numbers = pd.to_numeric(numbers, errors="coerce").astype("float64")
     return _with_column(df, column, numbers.round().astype("Int64"))
 
@@ -295,7 +335,12 @@ def fill_constant(df, column, value):
     elif pd.api.types.is_datetime64_any_dtype(series):
         value = pd.to_datetime(value)
     elif pd.api.types.is_bool_dtype(series):
-        value = str(value).strip().casefold() in _TRUE_WORDS
+        word = str(value).strip().casefold()
+        if word not in _TRUE_WORDS and word not in _FALSE_WORDS:
+            raise ValueError(
+                f"'{column}' holds true/false values; fill with true or false, not '{value}'."
+            )
+        value = word in _TRUE_WORDS
     else:
         value = str(value)
     return _with_column(df, column, series.fillna(value))

@@ -326,8 +326,31 @@ def make_ml_plan(project_id):
 def train(project_id):
     project = owned_project(project_id)
     _require_clean(project)
-    plan = MLPlan.model_validate(_json_body().get("plan"))
-    return _start(project, "training", _ctx().services.train, plan)
+    stored = _ctx().services.ml_plan(project.id)
+    if stored is None:
+        raise UserError("Plan the preparation first.")
+    edited = MLPlan.model_validate(_json_body().get("plan"))
+    return _start(project, "training", _ctx().services.train, merge_plan_edits(stored, edited))
+
+
+EDITABLE_FEATURE_FIELDS = ("include", "imputer", "encoder", "scaler", "date_parts")
+
+
+def merge_plan_edits(stored: MLPlan, edited: MLPlan) -> MLPlan:
+    """Take only the user-editable choices from the browser; target, task and column kinds
+    always come from the plan the server built."""
+    if edited.target != stored.target:
+        raise UserError("The target changed since the plan was made. Plan the preparation again.")
+    edits = {f.name: f for f in edited.features}
+    features = [
+        spec.model_copy(update={k: getattr(edits[spec.name], k) for k in EDITABLE_FEATURE_FIELDS})
+        if spec.name in edits
+        else spec
+        for spec in stored.features
+    ]
+    return stored.model_copy(
+        update={"features": features, "models": edited.models, "test_size": edited.test_size}
+    )
 
 
 def register_api_errors(app) -> None:

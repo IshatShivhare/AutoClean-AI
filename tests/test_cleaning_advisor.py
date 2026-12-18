@@ -92,6 +92,22 @@ def test_invalid_ai_items_are_discarded(setup, fake_llm_factory):
     }
 
 
+def test_ai_category_must_match_its_operation(setup, fake_llm_factory):
+    """Regression: a fill step filed under 'types' replaced the to_numeric step and ran too early."""
+    df, profile, rules = setup
+    reply = advice(
+        item(column="Monthly_Spend", category="types", operation="fill_median"),
+        item(column="Plan", category="missing", operation="drop_column", reasoning="Mostly noise."),
+    )
+    result = advise_cleaning(
+        df, profile, rules, fake_llm_factory({AICleaningAdvice: reply}), share_samples=True
+    )
+    found = {(s.column, s.category): s for s in result.suggestions}
+    assert result.discarded == 1
+    assert found[("Monthly_Spend", "types")].operation == "to_numeric"
+    assert found[("Plan", "missing")].operation == "drop_column"
+
+
 def test_ai_can_override_a_rule_choice(setup, fake_llm_factory):
     df, profile, rules = setup
     reply = advice(

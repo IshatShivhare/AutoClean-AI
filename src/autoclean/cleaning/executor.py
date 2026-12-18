@@ -106,9 +106,11 @@ def _diff(
         result.dtype_after = str(after[column].dtype)
         old = before.loc[after.index, column]
         new = after[column]
+        converting = op.category == "types"
         for row, b_raw, a_raw in zip(after.index, old.tolist(), new.tolist(), strict=True):
             b, a = _fmt(b_raw), _fmt(a_raw)
-            if b == a or (b is not None and a is not None and _same_number(b, a)):
+            reformatted = converting and b is not None and a is not None and _same_number(b, a)
+            if b == a or reformatted:
                 continue
             if b is None:
                 result.filled += 1

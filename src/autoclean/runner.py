@@ -92,7 +92,7 @@ def run_pipeline(
                 f"Target '{target}' not found after cleaning. Suggested targets: {options}"
             )
         ml_plan = build_ml_plan(cleaned, clean_profile, target)
-        ml_advice = advise_ml_plan(ml_plan, len(cleaned), llm)
+        ml_advice = advise_ml_plan(ml_plan, len(cleaned), llm, share_samples=share_samples)
         notes += ml_advice.notes
         ml_plan, fixes = validate_plan(ml_advice.plan, cleaned)
         notes += fixes

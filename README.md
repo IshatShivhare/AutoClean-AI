@@ -10,7 +10,7 @@ Gemini is optional. Built-in rules find and fix most problems on their own. With
 
 ## What it does
 
-- **Reads** CSV and TSV (delimiter and encoding detection), Excel, JSON Lines, Parquet, and nested JSON or XML, where it finds the repeating records for you.
+- **Reads** CSV and TSV (delimiter and encoding detection, decimal commas such as `3,50`), Excel, JSON Lines, Parquet, and nested JSON or XML, where it finds the repeating records for you.
 - **Profiles** every column: kind, missing values, distribution, top values and correlations, plus problems such as numbers or dates stored as text, Unix timestamps, placeholders like `N/A` or `-`, stray spaces, labels spelled several ways, duplicates and outliers.
 - **Suggests fixes** in a sensible order, each with its reason and alternatives. You can untick a fix, switch its method or edit a label mapping.
 - **Applies** the approved steps to the original upload and shows what each step changed, with examples marked up like proofreading corrections.
@@ -74,7 +74,8 @@ Every setting is an environment variable; a `.env` file in the working directory
 | `AUTOCLEAN_GEMINI_MODEL` | `gemini-flash-latest` | Any Gemini model that supports JSON output. |
 | `AUTOCLEAN_AI_ENABLED` | `true` | Switches AI assistance off even when a key is set. |
 | `AUTOCLEAN_AI_CALLS_PER_HOUR` | `30` | Gemini calls allowed per browser session per hour. |
-| `AUTOCLEAN_SECRET_KEY` | random at each start | Signs session cookies. **Set this in production**, or sessions reset on restart. |
+| `AUTOCLEAN_AI_CALLS_PER_HOUR_TOTAL` | `300` | Gemini calls allowed per hour across the whole server. |
+| `AUTOCLEAN_SECRET_KEY` | generated once | Signs session cookies. If unset, a key is generated and kept in the data folder. Set it explicitly when running more than one instance. |
 | `AUTOCLEAN_COOKIE_SECURE` | `false` | Set to `true` when the app is served over HTTPS. |
 | `AUTOCLEAN_TRUST_PROXY` | `false` | Honour `X-Forwarded-*` headers behind a reverse proxy or hosting platform. |
 | `AUTOCLEAN_DATA_DIR` | `data` | Where projects and job state are stored. |
@@ -110,7 +111,7 @@ ruff format --check src tests samples
 python samples/make_samples.py               # regenerate the demo datasets
 ```
 
-CI runs the tests on Python 3.11 to 3.13 with both pandas 2.2 and the latest pandas, and builds the Docker image.
+CI runs the tests on Python 3.11, 3.12 and 3.13 with the latest pandas, and on Python 3.11 with pandas 2.2, then builds and starts the Docker image.
 
 ```text
 src/autoclean/

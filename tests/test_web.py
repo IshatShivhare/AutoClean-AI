@@ -89,9 +89,16 @@ def test_full_journey(client, messy_csv):
     assert targets
     assert post(client, f"/api/projects/{pid}/ml/plan", {"target": "Status"}).status_code == 202
     plan = client.get(f"/api/projects/{pid}/ml/plan").json["plan"]
+    # The browser may only change editable choices; kinds and task come from the server.
+    plan["task"] = "regression"
+    customer = next(f for f in plan["features"] if f["name"] == "CustomerID")
+    customer.update(kind="numeric", include=True)
     trained = post(client, f"/api/projects/{pid}/ml/train", {"plan": plan})
     assert trained.status_code == 202, trained.json
     assert trained.json["project"]["stages"]["training"]
+    used = client.get(f"/api/projects/{pid}/ml/plan").json["plan"]
+    assert used["task"] == "classification"
+    assert next(f for f in used["features"] if f["name"] == "CustomerID")["include"] is False
     assert "Model comparison" in client.get(f"/p/{pid}/fragments/training").get_data(as_text=True)
 
     bundle = client.get(f"/p/{pid}/download/bundle.zip")
@@ -107,6 +114,10 @@ def test_full_journey(client, messy_csv):
     report = client.get(f"/p/{pid}/report")
     assert "unsafe-inline" in report.headers["Content-Security-Policy"]
     assert "The data after cleaning" in report.get_data(as_text=True)
+
+    # Checking the data again only refreshes the advice; results are kept.
+    rechecked = post(client, f"/api/projects/{pid}/suggestions")
+    assert rechecked.json["project"]["stages"]["training"] is True
 
     # Re-applying cleaning clears the model results that depended on the old data.
     again = post(client, f"/api/projects/{pid}/clean", {"steps": steps[:1]})
@@ -220,6 +231,29 @@ def test_ai_respects_project_choice_and_rate_limit(tmp_path, messy_csv, fake_llm
     off = upload(client, messy_csv, ai_enabled=False).json["project"]["id"]
     post(client, f"/api/projects/{off}/suggestions")
     assert llm.prompts == []
+
+
+def test_server_wide_ai_cap(tmp_path, messy_csv, fake_llm_factory):
+    llm = fake_llm_factory({AICleaningAdvice: AICleaningAdvice(summary="ok")})
+    client = make_app(tmp_path, llm=llm, ai_calls_per_hour_total=0).test_client()
+    pid = upload(client, messy_csv, ai_enabled=True).json["project"]["id"]
+    post(client, f"/api/projects/{pid}/suggestions")
+    assert "hourly AI limit" in client.get(f"/api/projects/{pid}/suggestions").json["notes"][0]
+    assert llm.prompts == []
+
+
+def test_session_secret_survives_a_restart(tmp_path):
+    """Without AUTOCLEAN_SECRET_KEY a key is generated once and reused, so sessions persist."""
+    settings = Settings(data_dir=tmp_path / "data")
+
+    def start():
+        return create_app(
+            settings, llm_factory=lambda: None, synchronous_jobs=True, start_background=False
+        )
+
+    first, second = start(), start()
+    assert first.config["SECRET_KEY"] == second.config["SECRET_KEY"]
+    assert len(first.config["SECRET_KEY"]) >= 32
 
 
 def test_delete_project(client, messy_csv, app):

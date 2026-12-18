@@ -86,5 +86,8 @@ def test_formatting():
     assert fmt_num(12900) == "12.9K"
     assert fmt_num(4_200_000) == "4.2M"
     assert fmt_num(None) == "—"
+    assert fmt_num(123_456_789) == "123.5M"  # regression: was '1.2e+02M'
+    assert fmt_num(999_999) == "1M"  # regression: was '1e+03K'
+    assert fmt_num(0.0123) == "0.0123"
     assert fmt_pct(0.004) == "<1%"
     assert fmt_pct(0.256, 1) == "25.6%"

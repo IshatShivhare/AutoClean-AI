@@ -19,7 +19,7 @@ from sklearn.preprocessing import (
     TargetEncoder,
 )
 
-from autoclean.cleaning.ops import is_missing, parse_number
+from autoclean.cleaning.ops import is_missing, numbers_from_text
 from autoclean.ml.models import DEFAULT_DATE_PARTS, FeatureSpec, MLDataError, MLPlan
 from autoclean.ml.transformers import DateTimeFeatures, NumberParser, TextValues
 
@@ -95,7 +95,7 @@ class PreparedData:
 
 def prepare_target(series: pd.Series, task: str) -> pd.Series:
     if task == "regression":
-        return pd.to_numeric(series.map(parse_number), errors="coerce").astype("float64")
+        return pd.to_numeric(numbers_from_text(series), errors="coerce").astype("float64")
     return series.map(lambda v: np.nan if is_missing(v) else str(v)).astype(object)
 
 

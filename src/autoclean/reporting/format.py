@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import math
 
+from autoclean.util import compact_number
+
 
 def _finite(value) -> bool:
     try:
@@ -16,23 +18,9 @@ def fmt_int(value) -> str:
     return f"{int(value):,}" if _finite(value) else "—"
 
 
-def fmt_num(value, digits: int = 3) -> str:
+def fmt_num(value) -> str:
     """Compact, readable number: 1,284 · 12.9K · 4.2M · 0.0123."""
-    if not _finite(value):
-        return "—"
-    number = float(value)
-    magnitude = abs(number)
-    if magnitude >= 1e9:
-        return f"{number / 1e9:.{digits - 1}g}B"
-    if magnitude >= 1e6:
-        return f"{number / 1e6:.{digits - 1}g}M"
-    if magnitude >= 1e4:
-        return f"{number / 1e3:.{digits}g}K"
-    if number.is_integer():
-        return f"{int(number):,}"
-    if magnitude >= 100:
-        return f"{number:,.1f}"
-    return f"{number:.{digits}g}"
+    return compact_number(value) if _finite(value) else "—"
 
 
 def fmt_metric(value, digits: int = 3) -> str:

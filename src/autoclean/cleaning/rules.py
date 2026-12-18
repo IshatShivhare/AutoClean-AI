@@ -116,14 +116,30 @@ def _missing(cp: ColumnProfile) -> Suggestion | None:
     if cp.is_numeric_like:
         return _numeric_missing(cp, count, share, issue)
     if cp.kind == "datetime" or cp.inferred in ("datetime", "epoch_s", "epoch_ms"):
-        operation = "drop_missing_rows" if share <= 0.05 else "fill_forward"
+        few = share <= 0.05
         return _suggest(
             "missing",
             cp.name,
             issue,
-            operation,
-            "Dates are hard to guess; dropping a few rows is usually safer than inventing dates.",
+            "drop_missing_rows" if few else "fill_forward",
+            "Dates are hard to guess, so with only a few gaps it is safer to drop those rows."
+            if few
+            else "Too many rows would be lost by dropping them, so each gap takes the previous "
+            "row's date. This works best when rows are in time order; check that first.",
             alternatives=["drop_missing_rows", "fill_forward", "fill_backward", "fill_mode"],
+            affected=count,
+        )
+    if cp.kind == "boolean" or cp.inferred == "boolean":
+        return _suggest(
+            "missing",
+            cp.name,
+            issue,
+            "fill_mode",
+            "A yes/no column can only hold true or false, so gaps take the more common answer. "
+            "Drop those rows instead if guessing would bias the result.",
+            alternatives=["drop_missing_rows", "fill_constant"],
+            alt_params={"fill_constant": {"value": "false"}},
+            severity="high" if share > 0.2 else "medium",
             affected=count,
         )
     if share < 0.3:
@@ -160,14 +176,21 @@ def _types(cp: ColumnProfile) -> Suggestion | None:
             (t.value for t in cp.top_values if not t.value.replace(".", "").isdigit()), None
         )
         alternatives = ["to_integer"] if cp.numeric and cp.numeric.integers_only else []
+        comma = cp.decimal == ","
+        params = {"decimal": ","} if comma else {}
         return _suggest(
             "types",
             cp.name,
-            "Numbers stored as text" + (f" (e.g. '{example}')" if example else ""),
+            ("Numbers stored as text with a decimal comma" if comma else "Numbers stored as text")
+            + (f" (e.g. '{example}')" if example else ""),
             "to_numeric",
             "Text numbers cannot be summed, averaged or used by models. Currency symbols, "
-            "thousands separators and spaces are removed." + note,
+            "thousands separators and spaces are removed."
+            + (" Commas are read as the decimal mark, so '3,50' becomes 3.5." if comma else "")
+            + note,
             alternatives=alternatives,
+            params=params,
+            alt_params={"to_integer": dict(params)} if alternatives else None,
             severity="high",
             affected=cp.count,
         )

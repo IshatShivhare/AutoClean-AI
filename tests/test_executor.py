@@ -81,6 +81,13 @@ def test_drop_column_then_later_step_is_skipped(messy_df):
     assert [s.status for s in result.steps] == ["applied", "skipped"]
 
 
+def test_whitespace_around_numbers_counts_as_a_change():
+    """Regression: ' 42 ' -> '42' was reported as 'nothing needed changing'."""
+    df = pd.DataFrame({"x": [" 42 ", "7", " 3"]})
+    _, result = apply_plan(df, plan({"operation": "strip_whitespace", "column": "x"}))
+    assert result.steps[0].status == "applied" and result.steps[0].cells_changed == 2
+
+
 def test_input_frame_is_untouched(messy_df):
     before = messy_df.copy()
     apply_plan(

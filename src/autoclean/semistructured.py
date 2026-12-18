@@ -10,6 +10,7 @@ Record paths:
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -19,6 +20,7 @@ import pandas as pd
 from defusedxml import ElementTree as SafeET
 
 _MAX_DEPTH = 12
+_XML_NAME = re.compile(r"^[A-Za-z_][\w.\-]*$")
 _SCAN_ITEMS = 500
 
 
@@ -238,7 +240,7 @@ def flatten(path: str | Path, record_path: str) -> pd.DataFrame:
     if suffix == ".xml":
         root = _parse_xml(path)
         tags = [t for t in record_path.strip("/").split("/") if t]
-        if not tags or tags[0] != root.tag:
+        if not tags or tags[0] != root.tag or not all(_XML_NAME.match(t) for t in tags):
             raise ValueError(f"Record path '{record_path}' was not found in the file.")
         records = [root] if len(tags) == 1 else root.findall("./" + "/".join(tags[1:]))
         if not records:

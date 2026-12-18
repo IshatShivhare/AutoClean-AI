@@ -134,7 +134,13 @@ def build_ml_plan(
         stratify=task == "classification",
         models=list(DEFAULT_MODELS[task]),
         notes=_notes(df, target, task),
+        minority_share=_minority_share(df[target]) if task == "classification" else None,
     )
+
+
+def _minority_share(target: pd.Series) -> float | None:
+    shares = target.dropna().map(str).value_counts(normalize=True)
+    return round(float(shares.iloc[-1]), 4) if len(shares) > 1 else None
 
 
 def validate_plan(plan: MLPlan, df: pd.DataFrame) -> tuple[MLPlan, list[str]]:

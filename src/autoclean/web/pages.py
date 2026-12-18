@@ -116,7 +116,18 @@ def download(project_id, name: str):
             "application/json",
         )
     if name == "clean_data.py" and (plan := services.cleaning_plan(project.id)):
-        script = plan_to_script(plan, input_name=project.name, output_name=f"{stem}_cleaned.csv")
+        if project.source_ext in ("json", "xml"):
+            script = plan_to_script(
+                plan,
+                input_name="raw_data.csv",
+                output_name=f"{stem}_cleaned.csv",
+                note="The source was nested JSON/XML, flattened into a table first. "
+                "Run this script on raw_data.csv from the zip bundle.",
+            )
+        else:
+            script = plan_to_script(
+                plan, input_name=project.name, output_name=f"{stem}_cleaned.csv"
+            )
         return file(script.encode(), "clean_data.py", "text/x-python")
     if name == "report.html" and store.stages(project.id)["raw"]:
         return file(services.report_html(project).encode(), f"{stem}_report.html", "text/html")

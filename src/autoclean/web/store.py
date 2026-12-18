@@ -203,10 +203,12 @@ class ProjectStore:
         cutoff = time.time() - max_age_s
         with self._db() as db:
             rows = db.execute("SELECT id FROM projects WHERE updated_at < ?", (cutoff,)).fetchall()
+        removed = 0
         for row in rows:
             if self.active_job(row["id"]) is None:
                 self.delete_project(row["id"])
-        return len(rows)
+                removed += 1
+        return removed
 
     # ----------------------------------------------------------------- files
 

@@ -25,6 +25,13 @@ A rewrite of the original prototype into an installable, tested application.
 
 ### Fixed
 
+- Numbers written with a decimal comma (`3,50`, `1.234,50`) are detected per column and converted correctly; columns that mix both styles are flagged instead of guessed.
+- Column and file names can no longer inject code into the exported cleaning script, and the script now reads the same files the app reads (encoding and delimiter detection, JSON Lines).
+- On large (sampled) tables, missing-value shares were overstated and could trigger a `drop_column` suggestion.
+- Filling a yes/no column with a word like "Unknown" silently produced `False`; it now asks for true or false, and yes/no columns default to the most common value.
+- AI review of the ML plan could quote a class label to Gemini without consent.
+- AI suggestions filed under the wrong category could replace an unrelated step and break the order.
+- After re-applying cleaning, the Model step kept showing the old plan; the cleaned-data profile section never loaded; "Check the data again" deleted results.
 - Text cleaning turned missing values into the strings `"None"` and `"nan"`, so later fill steps did nothing.
 - Cleaning steps were re-sorted so case changes ran before label mapping, and mappings stopped matching.
 - Responses from Gemini wrapped in a code fence without a trailing newline failed to parse.
