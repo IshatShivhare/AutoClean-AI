@@ -1,129 +1,139 @@
-# AutoClean AI: AI-Driven Data Cleaning & ML Preparation Studio
+# AutoClean AI
 
-**AutoClean AI is a state-of-the-art, AI-powered web application designed to automate the complex process of data cleaning and machine learning preparation. By leveraging the latest Google Gemini 2.5 Flash models, it transforms raw, messy datasets into clean, analysis-ready data through an interactive, transparent, and intelligent workflow.**
+Find what’s wrong with a spreadsheet, approve every fix, and leave with clean data, a report of every change and a baseline model.
 
----
+![Reviewing proposed fixes: each card shows the problem, the fix, its settings and the reason](docs/images/clean.png)
 
-## 🚀 The Vision
-In modern data science, the majority of time is consumed by data preparation—a process that is often manual, error-prone, and a major bottleneck to achieving reliable insights. 
+AutoClean profiles a table, proposes cleaning steps with a reason for each, and applies only the ones you approve. Every change is recorded: which values changed, which became missing, which rows were removed. It then prepares the data for machine learning with a scikit-learn pipeline you can inspect and edit, compares baseline models fairly, and exports everything, including a Python script that repeats the cleaning on next month’s file.
 
-**AutoClean AI** serves as your **AI Data Engineer**, providing a sophisticated interface where users collaborate with an AI agent to identify data quality issues, apply advanced normalization, and prepare features for machine learning models.
+Gemini is optional. Built-in rules find and fix most problems on their own. With an API key, Gemini also reviews the suggestions and merges labels that mean the same thing (“US” and “United States”). Its answers are checked against the real columns and values before you see them.
 
-## ✨ Key Features
+## What it does
 
-- **Multi-Format Ingestion:** Seamlessly handles CSV, Excel (XLSX, XLS), TSV, JSON, and XML files.
-- **Automated EDA Reports:** Automatically generates comprehensive, interactive HTML profiling reports using `ydata-profiling`, providing deep insights into distributions, correlations, and missing values.
-- **Advanced AI Reasoning:** Utilizes **Google Gemini 2.5 Flash** to analyze data profiles and generate intelligent cleaning plans with detailed reasoning for every suggested operation.
-- **Intelligent Label Normalization:** Automatically identifies and maps inconsistent categorical values (e.g., standardizing "USA", "U.S.A.", and "US" into "United States").
-- **Semi-Structured Data Flattening:** Discovers schemas for complex JSON/XML files and utilizes AI to suggest optimal record paths for flattening into tabular formats.
-- **Full ML Preparation Pipeline:**
-    - **Target Suggestion:** AI-powered analysis to recommend the most suitable target columns for classification or regression.
-    - **Feature Importance:** Calculates Mutual Information scores to identify the most predictive features.
-    - **Automated Preprocessing:** Generates and executes plans for encoding (One-Hot, Label), scaling (Standard, MinMax, Robust), and temporal feature engineering.
-- **Deterministic Execution:** A robust cleaning engine applies approved plans using stable, reproducible pandas operations.
+- **Reads** CSV and TSV (delimiter and encoding detection), Excel, JSON Lines, Parquet, and nested JSON or XML, where it finds the repeating records for you.
+- **Profiles** every column: kind, missing values, distribution, top values and correlations, plus problems such as numbers or dates stored as text, Unix timestamps, placeholders like `N/A` or `-`, stray spaces, labels spelled several ways, duplicates and outliers.
+- **Suggests fixes** in a sensible order, each with its reason and alternatives. You can untick a fix, switch its method or edit a label mapping.
+- **Applies** the approved steps to the original upload and shows what each step changed, with examples marked up like proofreading corrections.
+- **Prepares data for ML**: per-column imputation, encoding (one-hot, ordinal or target), scaling and date features, all fitted on the training split only.
+- **Trains baselines**: logistic or ridge regression, random forest and gradient boosting. Each is cross-validated and compared with a model that learns nothing, with test metrics, permutation importance and a confusion matrix.
+- **Exports** cleaned data, a self-contained HTML report, the cleaning plan (JSON), a standalone pandas script, the fitted pipeline (`model.joblib`) and model-ready train/test files.
 
-## 🛠 Technology Stack
+![Model results: comparison with a baseline, feature importance and confusion matrix](docs/images/model.png)
 
-- **Backend:** Python 3.9+, Flask, Pandas, NumPy, Scikit-learn
-- **AI Engine:** Google Gemini 2.5 Flash API (`google-generativeai`)
-- **EDA Engine:** `ydata-profiling` (formerly Pandas Profiling)
-- **Frontend:** Modern HTML5, CSS3 (Glassmorphism & Vibrant UI), Vanilla JavaScript
-- **Environment:** `python-dotenv` for secure configuration
+## Quick start
 
----
+Requires Python 3.11 or newer.
 
-## 📁 Project Structure
+```bash
+git clone https://github.com/IshatShivhare/AutoClean-AI.git
+cd AutoClean-AI
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e .
+python -m autoclean serve          # open http://127.0.0.1:8000
+```
+
+On the home page, choose **Open the sample customer file** to try it without your own data.
+
+To turn on Gemini, copy `.env.example` to `.env` and set `GOOGLE_API_KEY` (create one in [Google AI Studio](https://aistudio.google.com/)). Check that it works with:
+
+```bash
+python -m autoclean check-ai
+```
+
+### Docker
+
+```bash
+docker compose up --build          # open http://localhost:8000
+```
+
+Projects are kept in the `autoclean-data` volume. Settings in `.env` are picked up automatically.
+
+### Command line
+
+```bash
+# EDA report for any file
+python -m autoclean profile data.csv -o report.html
+
+# Profile, apply the suggested cleaning, train for a target and write a bundle
+python -m autoclean run data.csv --target churn -o bundle.zip
+
+# Re-apply a plan exported from the app to a new file
+python -m autoclean clean new_data.csv --plan cleaning_plan.json -o cleaned.csv
+```
+
+`run` uses the built-in rules plus Gemini when it is configured. Add `--no-ai` to skip Gemini, or `--share-samples` to let it see example values (needed for label merging).
+
+## Configuration
+
+Every setting is an environment variable; a `.env` file in the working directory also works.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `GOOGLE_API_KEY` | not set | Gemini API key. Without it, AI review is off. |
+| `AUTOCLEAN_GEMINI_MODEL` | `gemini-flash-latest` | Any Gemini model that supports JSON output. |
+| `AUTOCLEAN_AI_ENABLED` | `true` | Switches AI assistance off even when a key is set. |
+| `AUTOCLEAN_AI_CALLS_PER_HOUR` | `30` | Gemini calls allowed per browser session per hour. |
+| `AUTOCLEAN_SECRET_KEY` | random at each start | Signs session cookies. **Set this in production**, or sessions reset on restart. |
+| `AUTOCLEAN_COOKIE_SECURE` | `false` | Set to `true` when the app is served over HTTPS. |
+| `AUTOCLEAN_TRUST_PROXY` | `false` | Honour `X-Forwarded-*` headers behind a reverse proxy or hosting platform. |
+| `AUTOCLEAN_DATA_DIR` | `data` | Where projects and job state are stored. |
+| `AUTOCLEAN_MAX_UPLOAD_MB` | `100` | Upload size limit. |
+| `AUTOCLEAN_RETENTION_HOURS` | `24` | Projects untouched for this long are deleted. `0` keeps them. |
+| `AUTOCLEAN_JOB_WORKERS` | `2` | Threads for profiling, AI calls and training. |
+| `AUTOCLEAN_LOG_LEVEL` | `INFO` | Log level for the `autoclean` loggers. |
+| `PORT` | `8000` | Port used by `serve` (set automatically by most hosting platforms). |
+
+## Privacy
+
+- Uploads stay on the server that runs AutoClean, are visible only to the browser session that uploaded them, and are deleted after `AUTOCLEAN_RETENTION_HOURS`.
+- With AI review on, Gemini receives column names and summary statistics. Example values (up to 30 per text column) are sent only if the project opts in. With AI review off, nothing is sent anywhere.
+
+## How it works
+
+1. **Load** the file into a table (Parquet is used between steps, so column types survive).
+2. **Profile** every column and flag problems.
+3. **Suggest** fixes with deterministic rules; optionally let Gemini review them. AI output is validated against the real columns, values and operations.
+4. **Clean** by running the approved steps in order on the original upload, recording what each step changed.
+5. **Model**: split first, then fit the preprocessing and models on the training rows only.
+6. **Export** the data, report, plan, script and pipeline.
+
+[docs/architecture.md](docs/architecture.md) covers the modules, the data flow, the security model and how to add a new cleaning operation.
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+pytest                                       # offline: AI calls are faked
+ruff check src tests samples
+ruff format --check src tests samples
+python samples/make_samples.py               # regenerate the demo datasets
+```
+
+CI runs the tests on Python 3.11 to 3.13 with both pandas 2.2 and the latest pandas, and builds the Docker image.
 
 ```text
-AutoClean AI/
-├── backend/                # Flask Backend Application
-│   ├── app.py              # Main entry point & API routes
-│   ├── config.py           # Application configuration
-│   ├── requirements.txt    # Python dependencies
-│   ├── core/               # Core Data Processing Logic
-│   │   ├── agent.py        # Gemini AI Integration (Cleaning & Flattening)
-│   │   ├── cleaner.py      # Deterministic cleaning execution engine
-│   │   ├── discoverer.py   # XML/JSON schema discovery
-│   │   ├── flattener.py    # Semi-structured data flattener
-│   │   └── profiler.py     # Data profiling & ydata-profiling integration
-│   ├── ml/                 # Machine Learning Preparation Module
-│   │   ├── ml_agent.py     # AI for ML preparation plans
-│   │   ├── ml_pipeline.py  # ML workflow orchestration
-│   │   ├── ml_processing.py# ML-specific data transformations
-│   │   └── ml_profiler.py  # Feature importance & ML data analysis
-│   └── uploads/            # Secure storage for processed files
-└── frontend/               # Modern Web Interface
-    ├── static/             # Assets (CSS, JS)
-    │   ├── styles.css      # Premium UI styling
-    │   ├── script.js       # Core frontend logic
-    │   └── ml_preparation.js # ML workflow logic
-    └── templates/          # Jinja2 HTML Templates
-        ├── index.html      # Landing & Upload Studio
-        ├── data_cleaning.html # Interactive Cleaning Workspace
-        ├── ml_preparation.html # ML Readiness Lab
-        └── about.html      # Project Documentation
+src/autoclean/
+  io.py, semistructured.py   file loading; JSON/XML record discovery and flattening
+  profiling.py               column profiles and issue detection
+  cleaning/                  operations, rules, executor, script export
+  llm/                       Gemini client, cleaning advisor, ML advisor
+  ml/                        target suggestions, plans, pipelines, training
+  reporting/                 SVG charts, HTML fragments, standalone report
+  web/                       Flask app: project store, jobs, API, pages, UI assets
+  cli.py, runner.py, bundle.py
+tests/                       pytest suite
+samples/                     demo datasets and the script that generates them
 ```
 
----
+On Windows, if Smart App Control blocks the `autoclean.exe` launcher, use `python -m autoclean` instead; the two are equivalent.
 
-## ⚙️ Setup and Local Installation
+## Ideas for later
 
-### Prerequisites
-- Python 3.9+
-- Google Gemini API Key (obtained from [Google AI Studio](https://aistudio.google.com/))
+- Accounts and shared projects (sessions are anonymous today).
+- Reading straight from databases such as Postgres or BigQuery.
+- Hyperparameter search and text features for free-text columns.
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/your-username/autoclean-ai.git
-cd autoclean-ai
-```
+## License
 
-### 2. Setup Backend Environment
-```bash
-# Navigate to backend directory
-cd backend
-
-# Create and activate virtual environment
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-source venv/bin/activate
-
-# Install core dependencies
-pip install -r requirements.txt
-```
-
-### 3. Configure API Keys
-Create a `.env` file in the `backend/` directory:
-```env
-GOOGLE_API_KEY="YOUR_GEMINI_API_KEY_HERE"
-```
-
-### 4. Launch the Studio
-```bash
-python app.py
-```
-*The application will be live at `http://localhost:5000`*
-
----
-
-## 🔄 The AutoClean AI Workflow
-
-1.  **Ingestion & Discovery:** Upload tabular or semi-structured data. For JSON/XML, the AI suggests the best record path to flatten the data.
-2.  **Automated Profiling:** The system generates a comprehensive `eda_report.html` and a structured data quality profile.
-3.  **AI Consultation:** Gemini 2.5 Flash analyzes the profile to propose a multi-step cleaning plan, including outlier detection, missing value strategies, and label normalization.
-4.  **Interactive Refinement:** Users review, edit, and approve individual cleaning steps in the interactive workspace.
-5.  **Clean Execution:** The engine applies the approved operations, logging every change for full auditability.
-6.  **ML Readiness Lab:** Select a target variable, view feature importance, and let the AI generate an optimized preprocessing pipeline (scaling, encoding, engineering) to produce model-ready data.
-
----
-
-## 🔮 Roadmap
-- **Custom Transformers:** Allow users to inject custom Python snippets into the cleaning pipeline.
-- **Model Training Integration:** One-click baseline model training (AutoML) after data preparation.
-- **Database Connectors:** Direct integration with Snowflake, BigQuery, and Postgres.
-- **Collaborative Cleaning:** Multi-user support for large-scale data preparation projects.
-
-## 📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT, see [LICENSE](LICENSE). The bundled Atkinson Hyperlegible fonts are licensed under the SIL Open Font License; see `src/autoclean/web/static/fonts/`.

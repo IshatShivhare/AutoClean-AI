@@ -231,6 +231,14 @@ def test_delete_project(client, messy_csv, app):
     assert client.get(f"/api/projects/{pid}").status_code == 404
 
 
+def test_proxy_headers_are_trusted_only_when_enabled(tmp_path):
+    from werkzeug.middleware.proxy_fix import ProxyFix
+
+    assert not isinstance(make_app(tmp_path / "a").wsgi_app, ProxyFix)
+    assert isinstance(make_app(tmp_path / "b", trust_proxy=True).wsgi_app, ProxyFix)
+    assert Settings.from_env({"AUTOCLEAN_TRUST_PROXY": "true"}).trust_proxy is True
+
+
 def test_retention_purge(app, client, messy_csv):
     store = app.extensions["autoclean"].store
     pid = upload(client, messy_csv).json["project"]["id"]

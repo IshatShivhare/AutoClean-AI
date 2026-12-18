@@ -20,7 +20,7 @@ def test_generated_script_reproduces_the_executor(tmp_path, messy_df):
     script = tmp_path / "clean_data.py"
     script.write_text(plan_to_script(plan), encoding="utf-8")
     run = subprocess.run(
-        [sys.executable, "-I", str(script), str(raw), str(tmp_path / "out.csv")],
+        [sys.executable, "-P", str(script), str(raw), str(tmp_path / "out.csv")],
         capture_output=True,
         text=True,
         cwd=tmp_path,

@@ -50,6 +50,7 @@ class Settings:
     retention_hours: int = 24
     job_workers: int = 2
     cookie_secure: bool = False
+    trust_proxy: bool = False
     log_level: str = "INFO"
 
     @property
@@ -77,5 +78,6 @@ class Settings:
             retention_hours=_int(env.get("AUTOCLEAN_RETENTION_HOURS"), 24),
             job_workers=_int(env.get("AUTOCLEAN_JOB_WORKERS"), 2, minimum=1),
             cookie_secure=_bool(env.get("AUTOCLEAN_COOKIE_SECURE"), False),
+            trust_proxy=_bool(env.get("AUTOCLEAN_TRUST_PROXY"), False),
             log_level=(env.get("AUTOCLEAN_LOG_LEVEL") or "INFO").upper(),
         )

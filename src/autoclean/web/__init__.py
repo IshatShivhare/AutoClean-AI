@@ -71,6 +71,10 @@ def create_app(
     configure_logging(settings.log_level)
     app = Flask(__name__, static_folder="static", template_folder="templates")
     app.json.sort_keys = False  # keep registry order (models, operations) as defined
+    if settings.trust_proxy:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     if not settings.secret_key:
         logger.warning(
             "AUTOCLEAN_SECRET_KEY is not set; sessions reset whenever the server restarts."
