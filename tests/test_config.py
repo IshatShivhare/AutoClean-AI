@@ -36,6 +36,16 @@ def test_settings_ai_disabled_even_with_key():
     assert settings.ai_available is False
 
 
+def test_settings_repr_hides_secrets():
+    settings = Settings.from_env(
+        {"GOOGLE_API_KEY": "gemini-secret-value", "AUTOCLEAN_SECRET_KEY": "cookie-secret-value"}
+    )
+    text = repr(settings)
+    assert "gemini-secret-value" not in text
+    assert "cookie-secret-value" not in text
+    assert "gemini_model" in text  # the rest is still shown
+
+
 def test_dotenv_is_read_from_the_working_directory(tmp_path, monkeypatch):
     (tmp_path / ".env").write_text("AUTOCLEAN_MAX_UPLOAD_MB=7\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)

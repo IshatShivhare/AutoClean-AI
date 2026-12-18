@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import find_dotenv, load_dotenv
@@ -39,8 +39,9 @@ class Settings:
     """All tunable settings. Defaults are safe for local development."""
 
     data_dir: Path = Path("data")
-    secret_key: str | None = None
-    gemini_api_key: str | None = None
+    # Kept out of repr() so a logged or printed Settings never shows them.
+    secret_key: str | None = field(default=None, repr=False)
+    gemini_api_key: str | None = field(default=None, repr=False)
     gemini_model: str = DEFAULT_MODEL
     ai_enabled: bool = True
     ai_calls_per_hour: int = 30

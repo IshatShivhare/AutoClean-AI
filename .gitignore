@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+.secret_key
 .vscode/
 .idea/
 
