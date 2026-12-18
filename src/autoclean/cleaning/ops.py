@@ -32,7 +32,9 @@ DEFAULT_PLACEHOLDERS = (
 
 _TRUE_WORDS = {"true", "t", "yes", "y", "1", "on"}
 _FALSE_WORDS = {"false", "f", "no", "n", "0", "off"}
-_NUMBER_JUNK = re.compile(r"[^0-9eE+\-.]")
+_NUMBER_DECORATION = re.compile(r"[\s,%'$€£¥₹₩₽¢]")
+_CURRENCY_CODE = re.compile(r"^[A-Z]{3}(?=[\d.+\-])|(?<=[\d.])[A-Z]{3}$")
+_PLAIN_NUMBER = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
 
 
 # ----------------------------------------------------------------- helpers
@@ -62,7 +64,11 @@ def normalize_label(value):
 
 
 def parse_number(value):
-    """Parse '$1,250.50', '(30)', '45%', ' 7 ' into floats; anything else becomes NaN."""
+    """Parse '$1,250.50', '(30)', '45%', 'USD 7', ' 7 ' into floats.
+
+    Only currency symbols/codes, thousands separators, percent signs and spaces
+    are removed; anything else (for example 'City12' or '12kg') becomes NaN.
+    """
     if is_missing(value):
         return np.nan
     if isinstance(value, (bool, np.bool_)):
@@ -71,13 +77,12 @@ def parse_number(value):
         return float(value)
     text = str(value).strip()
     negative = text.startswith("(") and text.endswith(")")
-    cleaned = _NUMBER_JUNK.sub("", text.replace(",", ""))
-    if not cleaned or cleaned in {"-", "+", ".", "e", "E"}:
+    if negative:
+        text = text[1:-1]
+    text = _CURRENCY_CODE.sub("", _NUMBER_DECORATION.sub("", text))
+    if not _PLAIN_NUMBER.match(text):
         return np.nan
-    try:
-        number = float(cleaned)
-    except ValueError:
-        return np.nan
+    number = float(text)
     return -abs(number) if negative else number
 
 
