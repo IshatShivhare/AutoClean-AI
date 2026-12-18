@@ -1,0 +1,18 @@
+CustomerID,FirstName,Age,Country,Status,Plan,Monthly_Spend,Join_Date,Last_Login_Time
+101,Alice,34,USA,Active,Gold,150.50,2022-01-15,1642204800
+102,Bob,,Canada,Inactive,Silver,75.00,2021-03-22,1616371200
+103,Charlie,45,U.S.A,Active,Gold,"$210,000",2020-05-30,1590806400
+104,Diana,28,CA,active,Bronze,50.25,2023-08-10,1691625600
+101,Alice,34,USA,Active,Gold,150.50,2022-01-15,1642204800
+105,Evan,150,Mexico,Inactive,Silver,80.00,12/05/2022,1669939200
+106,Fiona,41,United States,active,Platinum,300.00,2019-11-01,1572566400
+107,George,39,Canada,Pending,N/A,95.75,2021-07-19,1626652800
+108,Hannah,29,USA,Active,Gold,160.00,2023-02-28,1677542400
+109,Ian,33,U.S.A,,Gold,145.00,2022-09-05,1662336000
+110,Jessica,52,CA,Inactive,Bronze,45.50,2018-06-12,1528761600
+111,Kevin,26,Mexico,Active,Silver,85.20,"Mar 3, 2023",1677801600
+112,Laura,48,United States,pending,Platinum,,2017-10-20,1508457600
+113,Mason,31,USA,Active,Gold,155.00,2022-04-14,1649894400
+114,Nora,36,Canada,active,Silver,78.90,2021-08-01,1627776000
+115,Oscar,65,U.S.A.,Pending,Gold,5000.00,2020-02-20,1582156800
+

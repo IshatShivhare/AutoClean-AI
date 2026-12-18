@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoclean-ai"
+version = "2.0.0"
+description = "Data cleaning, EDA and ML preparation studio with optional Gemini assistance"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ishat Shivhare" }]
+keywords = ["data-cleaning", "eda", "machine-learning", "pandas", "scikit-learn", "gemini"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: Flask",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "flask>=3.0,<4",
+    "jinja2>=3.1,<4",
+    "waitress>=3.0,<4",
+    "pandas>=2.2,<4",
+    "numpy>=1.26,<3",
+    "scikit-learn>=1.5,<2",
+    "pyarrow>=15",
+    "openpyxl>=3.1,<4",
+    "xlrd>=2.0,<3",
+    "pydantic>=2.7,<3",
+    "google-genai>=1.20,<4",
+    "python-dotenv>=1.0,<2",
+    "defusedxml>=0.7,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+autoclean = "autoclean.cli:main"
+
+[project.urls]
+Repository = "https://github.com/IshatShivhare/AutoClean-AI"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+autoclean = [
+    "web/templates/*.html",
+    "web/templates/**/*.html",
+    "web/static/**/*",
+    "reporting/templates/*",
+    "reporting/static/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "error::FutureWarning:autoclean.*",
+    "ignore::DeprecationWarning:google.*",
+]
+
+[tool.coverage.run]
+source = ["autoclean"]
+branch = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/autoclean/cleaning/operations.py" = ["E501"]
