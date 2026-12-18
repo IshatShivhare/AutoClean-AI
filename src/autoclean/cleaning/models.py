@@ -30,6 +30,7 @@ class Suggestion(BaseModel):
     operation: str
     alternatives: list[str] = Field(default_factory=list)
     params: dict[str, Any] = Field(default_factory=dict)
+    alt_params: dict[str, dict[str, Any]] = Field(default_factory=dict)
     reasoning: str = ""
     source: Literal["rules", "ai"] = "rules"
     severity: Literal["high", "medium", "low"] = "medium"
